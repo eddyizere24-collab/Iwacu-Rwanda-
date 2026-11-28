@@ -45,6 +45,12 @@ const SAFE_TOKEN_ALIASES: Readonly<Record<string, string>> = {
   histroy: "history",
   historry: "history",
   commemorationn: "commemoration",
+  ishuli: "ishuri",
+  amashuli: "amashuri",
+  mugitondo: "mu gitondo",
+  kumugoroba: "ku mugoroba",
+  kumanywa: "ku manywa",
+  kukazi: "ku kazi",
 };
 
 function fold(value: string): string {
