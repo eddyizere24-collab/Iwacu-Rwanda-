@@ -2,6 +2,8 @@
 // Order: stored phrase audio (public/voice/rw) -> our server route -> Pindo directly from the phone.
 // It does not depend on any voice installed in the browser.
 
+import { toSpokenKinyarwanda } from "./rw-spoken-text";
+
 // Fixed Kinyarwanda phrases are recorded once and stored with the website (public/voice/rw): instant, offline-safe, no daily limit.
 let phraseManifestPromise: Promise<Record<string, string>> | null = null;
 export function loadPhraseManifest(): Promise<Record<string, string>> {
@@ -104,7 +106,7 @@ export function unlockRwAudio(): void {
 }
 
 export function speakKinyarwanda(text: string): RwSpeech {
-  const chunks = makeSpeechChunks(text, 200);
+  const chunks = makeSpeechChunks(toSpokenKinyarwanda(text), 200);
   const urls = chunks.map((part) => fetchKinyarwandaAudioUrl(part));
   let stopped = false;
   let finishCurrent: (() => void) | null = null;

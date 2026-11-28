@@ -68,6 +68,22 @@ export function normalizeSpokenText(value: string): string {
     .trim();
 }
 
+// Verbs and grammar words that carry a Kinyarwanda sentence. Rwandans often drop French or
+// English words into such a sentence; it is still Kinyarwanda. None of these is a French or
+// English word, and place nouns are left out ("Who leads umurenge wa X" stays English).
+const RW_FRAME_WORDS = new Set([
+  "ndashaka", "nshaka", "ndifuza", "mbwira", "mumbwire", "nyereka", "mfasha", "kumenya", "kubona",
+  "guhamagara", "ndi", "uri", "turi", "mfite", "mufite", "afite", "nde", "iki", "he", "ryari",
+  "gute", "ese", "mbese", "wa", "ya", "ku", "mu", "kandi", "ariko", "cyane", "ubu", "uyu",
+  "wanjye", "yanjye", "cyanjye", "nkeneye",
+]);
+
+function hasKinyarwandaFrame(normalized: string): boolean {
+  const found = new Set(normalized.split(" ").filter((word) => RW_FRAME_WORDS.has(word)));
+  // "he" is also an English word, so it never counts on its own with just one other.
+  return found.size - (found.has("he") ? 1 : 0) >= 2;
+}
+
 /**
  * Detects a likely language from the recognized words. This deliberately returns
  * null when evidence is weak; it must not force a language switch on a guess.
@@ -76,6 +92,7 @@ export function normalizeSpokenText(value: string): string {
 export function detectSpokenLocale(text: string): Locale | null {
   const normalized = normalizeSpokenText(text);
   if (!normalized) return null;
+  if (hasKinyarwandaFrame(normalized)) return "rw";
 
   const scores = new Map<Locale, number>();
   for (const group of LANGUAGE_MARKERS) {

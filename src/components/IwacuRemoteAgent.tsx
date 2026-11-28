@@ -23,6 +23,7 @@ import {
 } from "@/lib/remote-agent/commands";
 import { pickVoice, type VoicePick } from "@/lib/remote-agent/voice-selection";
 import RW_PHRASES from "@/lib/remote-agent/rw-phrases.json";
+import { toSpokenKinyarwanda } from "@/lib/voice/rw-spoken-text";
 import { SILENT_WAV, fetchKinyarwandaAudioUrl, loadPhraseManifest, makeSpeechChunks } from "@/lib/voice/rw-speech";
 
 type SpeechAlternativeLike = { transcript: string; confidence?: number };
@@ -393,7 +394,9 @@ export function IwacuRemoteAgent() {
     const voice = pick.voice;
     if (sequence !== speechSequenceRef.current || !openRef.current) return;
     const usePindoKinyarwanda = outputLocale === "rw" && !voice;
-    const chunks = makeSpeechChunks(clean, usePindoKinyarwanda ? 850 : 420);
+    // Kinyarwanda voices read digits poorly, so they get words; the screen keeps the digits.
+    const spoken = outputLocale === "rw" ? toSpokenKinyarwanda(clean) : clean;
+    const chunks = makeSpeechChunks(spoken, usePindoKinyarwanda ? 850 : 420);
     speechQueueRef.current = chunks.slice(1);
     setAnswerText(clean);
 

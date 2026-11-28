@@ -48,3 +48,7 @@ test("store reports success only when the database confirms it", async () => {
   assert.equal(await storeAnswer("Malariya ni iki?", "Igisubizo", "rw", "ai", () => refused), false);
   assert.equal(await storeAnswer("Malariya ni iki?", "", "rw", "ai", () => ok), false);
 });
+
+test("spaced-out phone numbers are never stored", () => {
+  assert.equal(isStorableQuestion("Nimero 07 88 12 34 56 ni iya nde koko", false), false);
+});

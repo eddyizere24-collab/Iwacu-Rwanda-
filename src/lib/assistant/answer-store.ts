@@ -37,6 +37,8 @@ export function isStorableQuestion(query: string, hasHistory: boolean): boolean 
   if (trimmed.length < 8 || trimmed.length > 300) return false;
   if (/@/.test(trimmed)) return false;
   if (/\d{3,}/.test(trimmed)) return false;
+  // Phone or ID numbers typed in pairs or with spaces ("07 88 12 34 56").
+  if (/\d(?:[\s.()+-]*\d){6,}/.test(trimmed)) return false;
   if (/https?:\/\//i.test(trimmed)) return false;
   const norm = normalizeQuestion(trimmed);
   const words = norm.split(" ").filter(Boolean);

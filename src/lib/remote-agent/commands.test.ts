@@ -114,3 +114,13 @@ describe("remote agent keyword spotting", () => {
   });
 });
 
+
+describe("mixed speech", () => {
+  it("mixed speech built on a Kinyarwanda sentence stays Kinyarwanda", () => {
+  assert.equal(detectSpokenLocale("Je veux kumenya meya wa Gasabo"), "rw");
+  assert.equal(detectSpokenLocale("Please mbwira umuyobozi wa sector yanjye"), "rw");
+  assert.equal(detectSpokenLocale("Bonjour, ndashaka numero ya police"), "rw");
+  assert.equal(detectSpokenLocale("Bonjour, je veux voir le maire"), "fr");
+  assert.equal(detectSpokenLocale("Hello, I want to know where he is"), "en");
+});
+});

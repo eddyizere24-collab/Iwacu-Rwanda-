@@ -40,3 +40,7 @@ test("preserves valid nearby Kinyarwanda words instead of overcorrecting them", 
   assert.equal(normalizeAssistantQuery("Ninde uyobora aka karere?"), "ninde uyobora aka karere");
   assert.equal(normalizeAssistantQuery("Muri akahe karere?"), "muri akahe karere");
 });
+
+test("common spelling slips are normalized", () => {
+  assert.equal(normalizeAssistantQuery("amashuli afungura mugitondo"), "amashuri afungura mu gitondo");
+});
