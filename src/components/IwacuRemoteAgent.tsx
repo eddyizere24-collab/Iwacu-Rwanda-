@@ -24,6 +24,8 @@ import {
 import { pickVoice, type VoicePick } from "@/lib/remote-agent/voice-selection";
 import RW_PHRASES from "@/lib/remote-agent/rw-phrases.json";
 import { toSpokenKinyarwanda } from "@/lib/voice/rw-spoken-text";
+import { LearningConsent } from "@/components/LearningConsent";
+import { contributeQuestion } from "@/lib/learning/client";
 import { SILENT_WAV, fetchKinyarwandaAudioUrl, loadPhraseManifest, makeSpeechChunks } from "@/lib/voice/rw-speech";
 
 type SpeechAlternativeLike = { transcript: string; confidence?: number };
@@ -561,6 +563,8 @@ export function IwacuRemoteAgent() {
         { role: "assistant" as const, content: reply.answer_kiny.slice(0, 1200) },
       ].slice(-8);
       processingRef.current = false;
+      // Sends nothing unless the visitor switched learning on; emergencies are never kept.
+      if (!reply.emergency_contacts?.length) contributeQuestion(safeQuery, detectSpokenLocale(safeQuery) ?? localeRef.current);
 
       const activeLocale = localeRef.current;
       if (reply.intent === "out_of_scope") {
@@ -1277,6 +1281,7 @@ export function IwacuRemoteAgent() {
                 </ul>
               )}
             </div>
+            <LearningConsent locale={locale} />
           </section>
         </div>,
         portalTarget

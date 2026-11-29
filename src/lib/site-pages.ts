@@ -261,6 +261,10 @@ const rw: Record<SitePageKey, SitePageContent> = {
         body: "Ikibazo wandika muri Iwacu AI cyoherezwa kuri seriveri ya IWACU kugira ngo gisuzumwe kandi gisubizwe. Ikiganiro kigufi gishobora kugumana ubutumwa buheruka muri browser session kugira ngo gikomeze. Iyo optional AI model provider ifunguye ku ruhande rwa seriveri, ikibazo n'ubutumwa buheruka bishobora koherezwa kuri provider yatoranyijwe (Gemini, Groq cyangwa Vercel AI Gateway) kugira ngo ifashe kumva ikibazo. Ntukandike ijambo ry'ibanga, nimero y'irangamuntu cyangwa andi makuru y'ibanga.",
       },
       {
+        title: "Kwiga ku bushake",
+        body: "Iyo uburyo bwo kwiga bufunguye, ushobora guhitamo kwemera ko ibibazo ubaza Iwacu Agent bifasha Iwacu kwiga. Ntibikorwa utabyemeye, kandi kubyanga ntibikubuza gukoresha urubuga. Tubika amagambo y'ikibazo n'ururimi rwacyo, nta zina, konti, aho uri cyangwa ijwi. Nimero na email turabihisha, kandi ibibazo bifite amazina cyangwa ibintu byoroshye ku muntu ntitubibika; iyo mashini ishobora kwibeshya, ni yo mpamvu nyir'urubuga abisuzuma. Ibyanzwe birasibwa, ibitarasuzumwe bisibwa nyuma y'iminsi 90 igihe hari ibindi byinjiye. Kanda “Siba ibyo natanze” ubisibe.",
+      },
+      {
         title: "Aderesi ya interineti n'abatanga serivisi",
         body: "API zimwe zikoresha aderesi ya interineti mu gihe gito kugira ngo zigabanye ikoreshwa rirenze urugero. IWACU ikoresha Vercel mu kwakira urubuga na Supabase mu kubika amakuru ya serivisi. Izo serivisi zishobora gutunganya amakuru ya tekiniki akenewe mu kwakira no kurinda sisitemu, hakurikijwe igenamiterere n'amabwiriza yazo. Igenamiterere ry'igihe izo serivisi zibika logs rigomba kugenzurwa na nyir'urubuga.",
       },
@@ -544,6 +548,10 @@ const en: Record<SitePageKey, SitePageContent> = {
         body: "A question entered in Iwacu AI is sent to IWACU's server for processing and response. A short conversation may remain in the browser session so the discussion can continue. When an optional AI model provider is enabled on the server, the question and recent conversation turns may be sent to the selected provider (Gemini, Groq or Vercel AI Gateway) to help interpret the request. Do not enter passwords, identity numbers or other confidential information.",
       },
       {
+        title: "Opt-in learning",
+        body: "When learning is switched on, you can choose to let the questions you ask Iwacu Agent help IWACU learn. Nothing is kept unless you agree, and refusing does not limit the site. We keep the wording of the question and its language, with no name, account, location or audio. Numbers and email addresses are masked, and questions that give a name or touch sensitive personal matters are not kept; the filter can miss things, so the site owner reviews them. Rejected entries are deleted, and unreviewed ones are removed after 90 days when new entries arrive. Use “Delete what I shared” to remove yours.",
+      },
+      {
         title: "Internet address and service providers",
         body: "Some APIs use an internet address temporarily to limit excessive requests. IWACU uses Vercel to host the website and Supabase to store service data. These providers may process technical information needed to host and secure the service under their own settings and policies. The website owner must verify the providers' log-retention settings.",
       },
@@ -825,6 +833,10 @@ const fr: Record<SitePageKey, SitePageContent> = {
       {
         title: "Questions adressées à Iwacu AI",
         body: "Une question saisie dans Iwacu AI est envoyée au serveur d'IWACU pour traitement et réponse. Une courte conversation peut rester dans la session du navigateur afin de poursuivre l'échange. Lorsqu'un fournisseur de modèle IA facultatif est activé sur le serveur, la question et les derniers messages peuvent être transmis au fournisseur sélectionné (Gemini, Groq ou Vercel AI Gateway) pour aider à interpréter la demande. Ne saisissez pas de mots de passe, de numéros d'identité ni d'autres informations confidentielles.",
+      },
+      {
+        title: "Apprentissage facultatif",
+        body: "Lorsque l'apprentissage est activé, vous pouvez accepter que vos questions à Iwacu Agent aident IWACU à apprendre. Rien n'est conservé sans votre accord, et un refus ne limite pas le site. Nous gardons le texte de la question et sa langue, sans nom, compte, position ni son. Les numéros et adresses e-mail sont masqués, et les questions contenant un nom ou des sujets personnels sensibles ne sont pas conservées ; le filtre peut se tromper, le propriétaire du site les vérifie donc. Les entrées refusées sont supprimées, et celles non examinées le sont après 90 jours à l'arrivée de nouvelles entrées. « Supprimer mes données » efface les vôtres.",
       },
       {
         title: "Adresse Internet et prestataires",
