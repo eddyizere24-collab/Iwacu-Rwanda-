@@ -1,0 +1,51 @@
+name: Ikinyarwanda voice branch validation
+
+on:
+  push:
+    branches:
+      - verify/ikinyarwanda-voice-checks-20261129
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/lib/voice/**"
+      - "src/lib/remote-agent/**"
+      - "src/components/IwacuRemoteAgent.tsx"
+      - "src/components/IwacuRemoteAgent.test.ts"
+      - "package.json"
+      - ".github/workflows/ikinyarwanda-voice-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ikinyarwanda-voice-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-public-key
+      SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Kinyarwanda speech and accessibility tests
+        run: npm run test:accessibility
+      - name: Remote voice agent tests
+        run: npm run test:remote-agent
+      - name: Assistant regression tests
+        run: npm run test:assistant
+      - name: TypeScript
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Production build only (no deployment)
+        run: npm run build
