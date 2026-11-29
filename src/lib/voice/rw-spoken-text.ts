@@ -21,7 +21,14 @@ const NOUNS: Record<string, NounClass> = {
   ibigo: "bi", ibitaro: "bi", ibyumweru: "bi", ibirometero: "bi",
   intara: "n", inshuro: "n",
   uturere: "tu", utugari: "tu",
+  // The same nouns after "mu", "ku", "aba..." drop their first vowel.
+  bantu: "ba", bayobozi: "ba", baturage: "ba", mirenge: "mi", midugudu: "mi", myaka: "mi", minsi: "mi",
+  turere: "tu", tugari: "tu",
 };
+
+const ORDINALS = ["", "mbere", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "munani",
+  "cyenda", "cumi"];
+const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
 
 const TENS = ["", "icumi", "makumyabiri", "mirongo itatu", "mirongo ine", "mirongo itanu",
   "mirongo itandatu", "mirongo irindwi", "mirongo inani", "mirongo cyenda"];
@@ -110,7 +117,12 @@ function convert(text: string): string {
       (_, word: string, gap: string, code: string) => `${word}${gap}${digitWords(code)}`)
     // Dates.
     .replace(re(String.raw`(\d{1,2})/(\d{1,2})/(\d{4})`), (all, d: string, m: string, y: string) =>
-      MONTHS[Number(m)] ? `${numberToWords(Number(d))} ${MONTHS[Number(m)]} ${numberToWords(Number(y))}` : all)
+      MONTHS[Number(m)]
+        ? `${Number(d) === 1 ? "mbere" : numberToWords(Number(d))} ${MONTHS[Number(m)]} ${numberToWords(Number(y))}`
+        : all)
+    // "ku wa 1 Nyakanga" is the first of July, not "one July".
+    .replace(new RegExp(String.raw`\b(wa|itariki ya|tariki ya)(\s+)0?1(?=\s+(?:${MONTHS.slice(1).join("|")})\b)`, "giu"),
+      "$1$2mbere")
     // Clock times, including ranges.
     .replace(new RegExp(String.raw`(?:\bsaa\s+)?` + START + time + String.raw`\s*[-–]\s*` + time + END, "giu"),
       (_, h1: string, m1: string, h2: string, m2: string) =>
@@ -128,16 +140,54 @@ function convert(text: string): string {
     .replace(re(`(${NUMBER})\\s*kg`), (_, n: string) => `ibiro ${amountToWords(n, "bi")}`)
     .replace(re(`(${NUMBER})\\s*m`), (_, n: string) => `metero ${amountToWords(n, "n")}`)
     // Counted nouns, then every other number.
-    .replace(new RegExp(String.raw`\b(${Object.keys(NOUNS).join("|")})(\s+)(${NUMBER})` + END, "giu"),
+    .replace(new RegExp(String.raw`\b(${Object.keys(NOUNS).join("|")})(\s*:\s*|\s+)(${NUMBER})` + END, "giu"),
       (_, noun: string, gap: string, n: string) => `${noun}${gap}${amountToWords(n, NOUNS[noun.toLowerCase()])}`)
     .replace(re(`(${NUMBER})`), (_, n: string) => amountToWords(n));
 }
 
-export function toSpokenKinyarwanda(text: string): string {
-  if (!/\d/.test(text)) return text;
-  // Web and e-mail addresses are left exactly as written.
+// Place names such as "Nyakabanda II" or "Karambo Ya 1" are ordinals, not letters or counts.
+function placeOrdinals(text: string): string {
   return text
-    .split(/((?:https?:\/\/|www\.)\S+|\S+@\S+)/g)
-    .map((part, index) => (index % 2 ? part : convert(part)))
+    .replace(/(?<![\p{L}\p{N}])(\p{Lu}[\p{Ll}\p{M}]{2,}) +(VIII|VII|VI|IV|IX|III|II|I|V|X)(?![\p{L}\p{N}'’-])/gu,
+      (_, name: string, roman: string) => `${name} ya ${ORDINALS[ROMAN[roman]]}`)
+    .replace(/(?<![\p{L}\p{N}])(\p{Lu}[\p{Ll}\p{M}]{2,}) [Yy]a ([1-9]|10)(?=\s*(?:$|[,;:!?)\n]|\.(?!\d)))/gu,
+      (all, name: string, n: string) => (NOUNS[name.toLowerCase()] ? all : `${name} ya ${ORDINALS[Number(n)]}`));
+}
+
+// What the eye reads as a break must be heard as one: the voice only pauses at punctuation.
+function addPauses(text: string): string {
+  return text
+    .split(/\r?\n+/)
+    .map((line) => line.replace(/^\s*[-*•▪◦]\s+/u, "").trim())
+    .filter(Boolean)
+    .map((line, index, lines) => (index < lines.length - 1 && !/[.!?:;,]$/.test(line) ? `${line}.` : line))
+    .join(" ")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/\s*[·•›|→]\s*/gu, ", ")
+    .replace(/\s+[—–]\s+/gu, ", ")
+    .replace(/([.!?])\.+/g, "$1");
+}
+
+export function toSpokenKinyarwanda(text: string): string {
+  // Web and e-mail addresses are left exactly as written.
+  const parts = text.split(/((?:https?:\/\/|www\.)\S+|\S+@\S+)/g);
+  // All-capital brand words are otherwise spelled out letter by letter.
+  const plain = (part: string) => placeOrdinals(part.replace(/\bIWACU\b/g, "Iwacu").replace(/\bRWANDA\b/g, "Rwanda"));
+  const spoken = parts
+    .map((part, index) => (index % 2 ? part : /\d/.test(part) ? convert(plain(part)) : plain(part)))
     .join("");
+  return addPauses(spoken);
+}
+
+const LINKS: Record<string, [string, "wa" | "ka"]> = {
+  village: ["Umudugudu", "wa"], cell: ["Akagari", "ka"], sector: ["Umurenge", "wa"], district: ["Akarere", "ka"],
+};
+
+/** "Akarere ka Gasabo", "Akagari k'Akabahizi": how a Rwandan names a place aloud. */
+export function rwPlacePhrase(level: string, name: string): string {
+  if (level === "province") return /^(Intara|Umujyi)\b/i.test(name) ? name : `Intara ya ${name}`;
+  const link = LINKS[level];
+  if (!link) return name;
+  const [title, particle] = link;
+  return /^[aeiou]/i.test(name) ? `${title} ${particle[0]}'${name}` : `${title} ${particle} ${name}`;
 }

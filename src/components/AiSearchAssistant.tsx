@@ -26,6 +26,7 @@ import {
   type SpeechResultLike,
 } from "@/lib/voice/dictation-text";
 import { speakKinyarwanda, unlockRwAudio, type RwSpeech } from "@/lib/voice/rw-speech";
+import { toSpokenKinyarwanda } from "@/lib/voice/rw-spoken-text";
 
 interface AiSearchAssistantProps {
   location?: AssistantLocationContext | null;
@@ -689,7 +690,7 @@ export function AiSearchAssistant({
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(spokenText);
+    const utterance = new SpeechSynthesisUtterance(spokenLocale === "rw" ? toSpokenKinyarwanda(spokenText) : spokenText);
     utterance.voice = matchingVoice;
     utterance.lang = matchingVoice.lang;
     utterance.onend = () => {

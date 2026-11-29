@@ -6,6 +6,7 @@ import { useI18n } from "@/components/LocaleProvider";
 import { useAccessibilitySettings } from "@/components/AccessibilityProvider";
 import { PublicLeaderDirectory, levelName } from "@/components/PublicLeaderDirectory";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
+import { rwPlacePhrase } from "@/lib/voice/rw-spoken-text";
 import { loadLeaflet } from "@/lib/map/leaflet-loader";
 import { findVillageAt, isInsideRwandaWindow, type VillageFeature } from "@/lib/map/geometry";
 import {
@@ -790,7 +791,9 @@ export function IkaritaMap() {
   }
   const spokenPath = place
     ? [...(place.ancestors ?? []).filter((a) => a.level !== "country"), place]
-        .map((item) => levelTitle(item.level) + " " + displayName(item, locale)).reverse().join(", ")
+        .map((item) => (locale === "rw" && item.level !== "country"
+          ? rwPlacePhrase(item.level, displayName(item, locale))
+          : levelTitle(item.level) + " " + displayName(item, locale))).reverse().join(", ")
     : "";
 
   return (

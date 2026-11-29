@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
 import { speakKinyarwanda, unlockRwAudio, type RwSpeech } from "@/lib/voice/rw-speech";
+import { toSpokenKinyarwanda } from "@/lib/voice/rw-spoken-text";
 
 interface ReadAloudButtonProps {
   text: string;
@@ -107,7 +108,7 @@ export function ReadAloudButton({ text, label }: ReadAloudButtonProps) {
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(locale === "rw" ? toSpokenKinyarwanda(text) : text);
     utterance.voice = voice;
     utterance.lang = voice.lang;
     utterance.onend = () => {

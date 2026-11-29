@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { numberToWords, toSpokenKinyarwanda as say } from "./rw-spoken-text";
+import { numberToWords, rwPlacePhrase, toSpokenKinyarwanda as say } from "./rw-spoken-text";
 
 test("numbers agree with the noun being counted", () => {
   assert.equal(say("uturere 30"), "uturere mirongo itatu");
@@ -38,4 +38,36 @@ test("codes, addresses and text without digits are left alone", () => {
   assert.equal(say("Sura https://iwacu.rw/p/12 cyangwa a1@b.rw"), "Sura https://iwacu.rw/p/12 cyangwa a1@b.rw");
   assert.equal(say("Muraho neza."), "Muraho neza.");
   assert.equal(say("Umubare ni 3."), "Umubare ni gatatu.");
+});
+
+test("numbered place names are read as ordinals, not as letters", () => {
+  assert.equal(say("Nyakabanda II"), "Nyakabanda ya kabiri");
+  assert.equal(say("Umudugudu wa Rutagara I, Akagari ka Munanira I."),
+    "Umudugudu wa Rutagara ya mbere, Akagari ka Munanira ya mbere.");
+  assert.equal(say("Karambo Ya 1"), "Karambo ya mbere");
+  assert.equal(say("Site Mukura ya 2, Huye"), "Site Mukura ya kabiri, Huye");
+  assert.equal(say("Amafaranga ya 5."), "Amafaranga ya gatanu.");
+  assert.equal(say("ku wa 1 Nyakanga"), "ku wa mbere Nyakanga");
+  assert.equal(say("1/7/2026").startsWith("mbere Nyakanga"), true);
+});
+
+test("counted nouns agree even without their first vowel or after a colon", () => {
+  assert.equal(say("mu midugudu 5"), "mu midugudu itanu");
+  assert.equal(say("Imirenge: 35"), "Imirenge: mirongo itatu n'itanu");
+});
+
+test("lines, bullets and separators become pauses", () => {
+  assert.equal(say("Ibyo mukeneye\n- Indangamuntu\n- Ifoto"), "Ibyo mukeneye. Indangamuntu. Ifoto");
+  assert.equal(say("Gasabo › Umujyi wa Kigali"), "Gasabo, Umujyi wa Kigali");
+  assert.equal(say("IWACU RWANDA · AI"), "Iwacu Rwanda, AI");
+  assert.equal(say("Murakoze.. Mwirirwe."), "Murakoze. Mwirirwe.");
+});
+
+test("places are named the way a Rwandan says them", () => {
+  assert.equal(rwPlacePhrase("district", "Gasabo"), "Akarere ka Gasabo");
+  assert.equal(rwPlacePhrase("cell", "Akabahizi"), "Akagari k'Akabahizi");
+  assert.equal(rwPlacePhrase("sector", "Kimironko"), "Umurenge wa Kimironko");
+  assert.equal(rwPlacePhrase("village", "Amahoro"), "Umudugudu w'Amahoro");
+  assert.equal(rwPlacePhrase("province", "Umujyi wa Kigali"), "Umujyi wa Kigali");
+  assert.equal(rwPlacePhrase("province", "Intara y'Amajyepfo"), "Intara y'Amajyepfo");
 });
