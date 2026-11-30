@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AudioLines, Phone, X } from "lucide-react";
+import { AudioLines, Mic, Phone, X } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
 import { useSharedLocation } from "@/components/LocationProvider";
@@ -247,6 +247,7 @@ export function IwacuRemoteAgent() {
   const [answerText, setAnswerText] = useState("");
   const [callAction, setCallAction] = useState<PendingCall | null>(null);
   const [voiceError, setVoiceError] = useState("");
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const dialogRef = useAccessibleDialog(logOpen, () => setLogOpen(false));
   const longPressTimerRef = useRef<number | null>(null);
@@ -339,6 +340,7 @@ export function IwacuRemoteAgent() {
     speechSequenceRef.current += 1;
     speechQueueRef.current = [];
     speakingRef.current = false;
+    setIsSpeaking(false);
     currentSpeechChunkRef.current = "";
     speechBoundaryRef.current = 0;
 
@@ -389,6 +391,8 @@ export function IwacuRemoteAgent() {
 
     cancelSpeech(false);
     const sequence = speechSequenceRef.current;
+    // From here the microphone must stay closed until the answer has been spoken.
+    speakingRef.current = true;
     // Voice lists may be populated asynchronously. Wait briefly. A voice of the right language is
     // always used (pitch separates male and female when the phone does not label its voices).
     const gender = voiceGenderRef.current;
@@ -398,7 +402,8 @@ export function IwacuRemoteAgent() {
     const usePindoKinyarwanda = outputLocale === "rw" && !voice;
     // Kinyarwanda voices read digits poorly, so they get words; the screen keeps the digits.
     const spoken = outputLocale === "rw" ? toSpokenKinyarwanda(clean) : clean;
-    const chunks = makeSpeechChunks(spoken, usePindoKinyarwanda ? 850 : 420);
+    // Computer browsers cut long utterances off after about 15 seconds, so phone/computer voices get short parts.
+    const chunks = makeSpeechChunks(spoken, usePindoKinyarwanda ? 850 : 200);
     speechQueueRef.current = chunks.slice(1);
     setAnswerText(clean);
 
@@ -408,24 +413,28 @@ export function IwacuRemoteAgent() {
         : outputLocale === "fr"
           ? "Ce téléphone n'a aucune voix pour cette langue. La réponse reste disponible en texte."
           : "Iyi telefone nta jwi ifite muri uru rurimi. Igisubizo kiracyagaragara mu nyandiko.";
+      speakingRef.current = false;
       setVoiceError(message);
       setStatusText(message);
       return;
     }
 
-    speakingRef.current = true;
-    let micAllowed = false;
-    try { micAllowed = window.localStorage.getItem("iwacu-agent-mic-ok") === "1"; } catch { /* optional */ }
-    if (micAllowed && recognitionRef.current) {
-      // An open microphone makes phones play speech quietly: listen again the instant speech ends.
-      pausedForSpeechRef.current = true;
-      recognitionRef.current.abort();
+    setIsSpeaking(true);
+    // An open microphone makes phones play speech quietly and in pieces, and lets the agent hear itself:
+    // close it while speaking and listen again the instant speech ends. The button on screen interrupts.
+    pausedForSpeechRef.current = true;
+    const openMicrophone = recognitionRef.current;
+    if (openMicrophone) {
+      recognitionRef.current = null;
+      openMicrophone.abort();
     }
     setStatusText(outputLocale === "rw" ? "Ndavuga..." : outputLocale === "en" ? "Speaking..." : "Je parle...");
 
     const urlPromises = usePindoKinyarwanda
       ? chunks.map((part) => fetchKinyarwandaAudioUrl(part))
       : [];
+    // Give the phone a moment to switch from the microphone back to the loudspeaker, so the first words are whole.
+    if (openMicrophone) await new Promise((resolve) => window.setTimeout(resolve, 300));
 
     for (const chunk of chunks) {
       if (sequence !== speechSequenceRef.current || !openRef.current) break;
@@ -505,6 +514,7 @@ export function IwacuRemoteAgent() {
 
     if (sequence === speechSequenceRef.current) {
       speakingRef.current = false;
+      setIsSpeaking(false);
       currentSpeechChunkRef.current = "";
       speechQueueRef.current = [];
       activeSpeechResolveRef.current = null;
@@ -980,7 +990,7 @@ export function IwacuRemoteAgent() {
   }, [location.status, location.data, location.isLastKnown, handleApiQuestion, say]);
 
   const startListening = useCallback(() => {
-    if (!shouldListenRef.current || !openRef.current || recognitionRef.current) return;
+    if (!shouldListenRef.current || !openRef.current || recognitionRef.current || speakingRef.current) return;
     const Recognition = getSpeechRecognitionConstructor();
     if (!Recognition) {
       setVoiceError(LANGUAGES[localeRef.current].unavailable);
@@ -1021,7 +1031,7 @@ export function IwacuRemoteAgent() {
       }
     };
     recognition.onerror = (event) => {
-      recognitionRef.current = null;
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
       agentLog("rec_error", String(event.error));
       if (event.error === "not-allowed" || event.error === "service-not-allowed") {
         shouldListenRef.current = false;
@@ -1134,21 +1144,35 @@ export function IwacuRemoteAgent() {
     setOpen(true);
     let micKnown = false;
     try { micKnown = window.localStorage.getItem("iwacu-agent-mic-ok") === "1"; } catch { /* optional */ }
-    if (micKnown) {
-      // An open microphone makes phones play speech quietly and late: greet first, then listen.
-      const listenOnce = () => {
-        afterSpeechRef.current = null;
-        if (openRef.current && !recognitionRef.current) startListening();
-      };
-      afterSpeechRef.current = listenOnce;
-      // If speech cannot start or is cut short, listening must still begin.
-      window.setTimeout(listenOnce, 9000);
+    // An open microphone makes phones play speech quietly and in pieces: greet first, then listen.
+    const listenOnce = () => {
+      afterSpeechRef.current = null;
+      if (openRef.current && !recognitionRef.current) startListening();
+    };
+    afterSpeechRef.current = listenOnce;
+    // If speech cannot start at all, listening must still begin.
+    window.setTimeout(() => { if (!speakingRef.current && afterSpeechRef.current === listenOnce) listenOnce(); }, 9000);
+    const greet = async () => {
+      if (!micKnown) {
+        // First time: ask for the microphone from the tap, then close it again before speaking.
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach((track) => track.stop());
+        } catch { /* listening reports a refused microphone after the greeting */ }
+        if (!openRef.current) return;
+      }
       void speakText(greeting, localeRef.current);
-    } else {
-      // First time: start recognition from the tap so the browser can ask for the microphone.
-      startListening();
-      void speakText(greeting, localeRef.current);
-    }
+    };
+    void greet();
+  };
+
+  // "Stop, I want to talk": silences the agent and opens the microphone at once.
+  const interrupt = () => {
+    cancelSpeech(true);
+    afterSpeechRef.current = null;
+    pausedForSpeechRef.current = false;
+    setStatusText(LANGUAGES[localeRef.current].listening);
+    startListening();
   };
 
   const iconLabel = locale === "en" ? (open ? "Stop Iwacu Agent" : "Start Iwacu Agent: control the site by voice")
@@ -1201,13 +1225,23 @@ export function IwacuRemoteAgent() {
       </button>
       <span className="sr-only" role="status" aria-live="polite">{open ? statusText : ""}</span>
 
-      {portalTarget && open && !logOpen && (voiceError || callAction) && createPortal(
+      {portalTarget && open && !logOpen && (voiceError || callAction || isSpeaking) && createPortal(
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
           <div className="pointer-events-auto w-full max-w-sm space-y-2">
             {voiceError && (
               <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 shadow-lg">
                 {voiceError}
               </p>
+            )}
+            {isSpeaking && (
+              <button
+                type="button"
+                onClick={interrupt}
+                className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#174a31] px-4 text-base font-extrabold text-white shadow-lg ring-2 ring-[#FAD201]"
+              >
+                <Mic className="h-5 w-5" aria-hidden />
+                {locale === "en" ? "Stop, let me talk" : locale === "fr" ? "Stop, je veux parler" : "Ceceka, reka mvuge"}
+              </button>
             )}
             {callAction && (
               <div className="rounded-xl border border-[#e8c8c8] bg-[#fff7f7] p-3 shadow-lg">

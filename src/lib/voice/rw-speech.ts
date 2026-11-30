@@ -3,6 +3,7 @@
 // It does not depend on any voice installed in the browser.
 
 import { toSpokenKinyarwanda } from "./rw-spoken-text";
+import { boostWav } from "./loudness";
 
 // Fixed Kinyarwanda phrases are recorded once and stored with the website (public/voice/rw): instant, offline-safe, no daily limit.
 let phraseManifestPromise: Promise<Record<string, string>> | null = null;
@@ -15,7 +16,44 @@ export function loadPhraseManifest(): Promise<Record<string, string>> {
   return phraseManifestPromise;
 }
 
+// The whole voice file is downloaded and made louder before it plays: no gaps from a slow network.
+// If anything goes wrong, the original address is played as before.
+const loudAudio = new Map<string, Promise<string>>();
+async function toLoudAudioUrl(url: string): Promise<string> {
+  try {
+    const source = url.startsWith("/") ? url : "/api/remote-agent/tts/audio?src=" + encodeURIComponent(url);
+    const response = await fetch(source, { signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return url;
+    const louder = boostWav(await response.arrayBuffer());
+    return louder ? URL.createObjectURL(new Blob([louder], { type: "audio/wav" })) : url;
+  } catch {
+    return url;
+  }
+}
+
+function louderAudioUrl(url: string): Promise<string> {
+  let result = loudAudio.get(url);
+  if (!result) {
+    result = toLoudAudioUrl(url);
+    loudAudio.set(url, result);
+    // Keep memory small on cheap phones: forget the oldest voice files.
+    for (const [key, value] of loudAudio) {
+      if (loudAudio.size <= 40) break;
+      loudAudio.delete(key);
+      void value.then((old) => { if (old.startsWith("blob:")) URL.revokeObjectURL(old); });
+    }
+    // A failed attempt is tried again next time.
+    void result.then((value) => { if (value === url) loudAudio.delete(url); });
+  }
+  return result;
+}
+
 export async function fetchKinyarwandaAudioUrl(text: string): Promise<string | null> {
+  const url = await fetchKinyarwandaSourceUrl(text);
+  return url ? louderAudioUrl(url) : null;
+}
+
+async function fetchKinyarwandaSourceUrl(text: string): Promise<string | null> {
   const stored = (await loadPhraseManifest())[text.replace(/\s+/g, " ").trim()];
   if (stored) return stored;
   text = text.replace(/Iwacu Agent/gi, "Iwacu");
