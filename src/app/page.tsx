@@ -19,7 +19,6 @@ import { isLandmarksFeatureEnabled } from "@/lib/feature-flags";
 import { getLocationDisplayPath } from "@/lib/location-display-path";
 import {
   RotateCcw,
-  ShieldCheck,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -292,14 +291,6 @@ export default function HomePage() {
                 <VillagePicker onSelect={chooseVillage} />
               </div>
             </details>
-          </div>
-
-          {/* NCSA Law compliance note */}
-          <div className="mt-8 flex items-center justify-center gap-1.5 text-xs text-white/90 drop-shadow">
-            <ShieldCheck className="h-4 w-4 text-[#FAD201]" aria-hidden />
-            <span>
-              Amakuru yawe arinzwe (NCSA 058/2021)
-            </span>
           </div>
         </section>
       )}

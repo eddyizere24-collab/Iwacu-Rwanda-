@@ -24,8 +24,8 @@ export async function GET() {
     {
       status: degraded ? "degraded" : "ok",
       time: new Date().toISOString(),
-      service: "iwacu-rwanda-2",
-      checks,
+      // The public site does not say which services or settings it uses; test runs still see them.
+      ...(process.env.VERCEL_ENV === "production" ? {} : { service: "iwacu-rwanda-2", checks }),
     },
     { status: 200 }
   );

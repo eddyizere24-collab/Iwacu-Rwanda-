@@ -164,7 +164,7 @@ export function PrivacyModal({
             <strong className="text-foreground">Umutekano w&apos;urubuga:</strong> Mu kurinda urubuga gukoreshwa nabi, dukoresha aderesi ya interineti ya telefone yawe mu gihe gito gusa (rate limiting).
           </p>
           <p>
-            <strong className="text-foreground">Nimero z&apos;abayobozi:</strong> Zigaragara kuri bose mu rwego rwo korohereza umuturage kugera ku buyobozi, hubahirijwe amategeko y&apos;uburinzi bw&apos;amakuru bwite (NCSA Law No. 058/2021).
+            <strong className="text-foreground">Nimero z&apos;abayobozi:</strong> Zigaragara kuri bose mu rwego rwo korohereza umuturage kugera ku buyobozi.
           </p>
         </div>
 
