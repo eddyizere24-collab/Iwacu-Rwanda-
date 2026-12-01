@@ -266,7 +266,7 @@ const rw: Record<SitePageKey, SitePageContent> = {
       },
       {
         title: "Aderesi ya interineti n'abatanga serivisi",
-        body: "API zimwe zikoresha aderesi ya interineti mu gihe gito kugira ngo zigabanye ikoreshwa rirenze urugero. IWACU ikoresha Vercel mu kwakira urubuga na Supabase mu kubika amakuru ya serivisi. Izo serivisi zishobora gutunganya amakuru ya tekiniki akenewe mu kwakira no kurinda sisitemu, hakurikijwe igenamiterere n'amabwiriza yazo. Igenamiterere ry'igihe izo serivisi zibika logs rigomba kugenzurwa na nyir'urubuga.",
+        body: "API zimwe zikoresha aderesi ya interineti mu gihe gito kugira ngo zigabanye ikoreshwa rirenze urugero. IWACU ikoresha Vercel mu kwakira urubuga na Supabase na Neon mu kubika amakuru ya serivisi. Izo serivisi zishobora gutunganya amakuru ya tekiniki akenewe mu kwakira no kurinda sisitemu, hakurikijwe igenamiterere n'amabwiriza yazo. Igenamiterere ry'igihe izo serivisi zibika logs rigomba kugenzurwa na nyir'urubuga.",
       },
       {
         title: "Kwamamaza n'amatangazo",
@@ -553,7 +553,7 @@ const en: Record<SitePageKey, SitePageContent> = {
       },
       {
         title: "Internet address and service providers",
-        body: "Some APIs use an internet address temporarily to limit excessive requests. IWACU uses Vercel to host the website and Supabase to store service data. These providers may process technical information needed to host and secure the service under their own settings and policies. The website owner must verify the providers' log-retention settings.",
+        body: "Some APIs use an internet address temporarily to limit excessive requests. IWACU uses Vercel to host the website and Supabase and Neon to store service data. These providers may process technical information needed to host and secure the service under their own settings and policies. The website owner must verify the providers' log-retention settings.",
       },
       {
         title: "Advertising and advertising cookies",
@@ -840,7 +840,7 @@ const fr: Record<SitePageKey, SitePageContent> = {
       },
       {
         title: "Adresse Internet et prestataires",
-        body: "Certaines API utilisent temporairement une adresse Internet afin de limiter les demandes excessives. IWACU utilise Vercel pour héberger le site et Supabase pour stocker les données du service. Ces prestataires peuvent traiter les informations techniques nécessaires à l'hébergement et à la sécurité selon leurs propres paramètres et politiques. Le propriétaire du site doit vérifier les paramètres de conservation des journaux de ces prestataires.",
+        body: "Certaines API utilisent temporairement une adresse Internet afin de limiter les demandes excessives. IWACU utilise Vercel pour héberger le site et Supabase et Neon pour stocker les données du service. Ces prestataires peuvent traiter les informations techniques nécessaires à l'hébergement et à la sécurité selon leurs propres paramètres et politiques. Le propriétaire du site doit vérifier les paramètres de conservation des journaux de ces prestataires.",
       },
       {
         title: "Publicité et cookies publicitaires",
