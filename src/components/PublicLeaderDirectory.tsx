@@ -155,7 +155,7 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
   );
 }
 
-/** Same row size as LeaderRow: 52px avatar, three short lines. Initials until the owner supplies a photo file. */
+/** Same row size as LeaderRow: 52px avatar, three short lines. Initials until the owner supplies a photo file. Tap opens the profile. */
 function SeniorLeaderRow({ leader }: { leader: SeniorLeaderCard }) {
   const { locale } = useI18n();
   const lang = locale === "en" ? "en" : locale === "fr" ? "fr" : "rw";
@@ -165,24 +165,31 @@ function SeniorLeaderRow({ leader }: { leader: SeniorLeaderCard }) {
     : leader.unit[lang];
   return (
     <li className="flex items-center gap-3 px-3.5 py-2.5">
-      {leader.photo ? (
-        <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={leader.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+      <Link
+        href={"/abayobozi/bakuru/" + leader.id}
+        className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3"
+        aria-label={"Reba umwirondoro wa" + " " + leader.name}
+      >
+        {leader.photo ? (
+          <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={leader.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+          </div>
+        ) : (
+          <div
+            className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"
+            aria-hidden
+          >
+            {initials || <UserRound className="h-6 w-6" />}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-bold uppercase tracking-wide text-[#20603D]">{label}</p>
+          <p className="truncate text-base font-bold leading-tight text-[#10261C]">{leader.name}</p>
+          <p className="truncate text-xs text-[#4A5D54]">{leader.title[lang]}</p>
         </div>
-      ) : (
-        <div
-          className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"
-          aria-hidden
-        >
-          {initials || <UserRound className="h-6 w-6" />}
-        </div>
-      )}
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[11px] font-bold uppercase tracking-wide text-[#20603D]">{label}</p>
-        <p className="truncate text-base font-bold leading-tight text-[#10261C]">{leader.name}</p>
-        <p className="truncate text-xs text-[#4A5D54]">{leader.title[lang]}</p>
-      </div>
+        <ChevronRight className="h-5 w-5 shrink-0 text-[#8a978f]" aria-hidden />
+      </Link>
     </li>
   );
 }

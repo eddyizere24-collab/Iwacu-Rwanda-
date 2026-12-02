@@ -44,6 +44,11 @@ export default function HomePage() {
   const [activeLeaderScope, setActiveLeaderScope] = useState<string | null>(null);
   const focusLeadersAfterLocateRef = useRef(false);
 
+  // Wake the databases while the visitor is still waiting for the phone's location (CHANGED 2026-12-02 CLAUDE).
+  useEffect(() => {
+    void fetch("/api/warm", { cache: "no-store" }).catch(() => undefined);
+  }, []);
+
   // The map page hands a chosen place back here ("Koresha aha hantu nk'aho ndi").
   useEffect(() => {
     try {

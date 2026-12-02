@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { confidenceLabel } from "./confidence";
 import { mergeOfficeCards, sanitizePublicDirectory, scopeChain } from "./public-directory";
-import { NATIONAL_LEADER, REGIONAL_LEADERS, regionalLeaderForScope } from "./senior-leaders";
+import { NATIONAL_LEADER, REGIONAL_LEADERS, regionalLeaderForScope, seniorLeaderById } from "./senior-leaders";
 
 testCase("supported_probability is translated to words only at the approved thresholds", () => {
   assert.equal(confidenceLabel(0.8), "Byizewe");
@@ -135,4 +135,16 @@ testCase("senior leader cards never link photos from other websites and keep the
   assert.ok(component.includes('className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"'));
   assert.ok(component.includes('className="flex items-center gap-3 px-3.5 py-2.5"'));
   assert.ok(component.includes("<SeniorLeaderRow leader={NATIONAL_LEADER} />"));
+});
+
+testCase("President and province rows open their own static profile page", () => {
+  const component = readFileSync(resolve(process.cwd(), "src/components/PublicLeaderDirectory.tsx"), "utf8");
+  assert.ok(component.includes('"/abayobozi/bakuru/" + leader.id'));
+  const page = readFileSync(resolve(process.cwd(), "src/app/abayobozi/bakuru/[id]/page.tsx"), "utf8");
+  assert.ok(page.includes("generateStaticParams"));
+  assert.ok(page.includes("dynamicParams = false"));
+  for (const card of [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS)]) {
+    assert.ok(seniorLeaderById(card.id), card.id);
+  }
+  assert.equal(seniorLeaderById("nobody"), null);
 });

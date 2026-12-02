@@ -75,6 +75,22 @@ export const REGIONAL_LEADERS: Readonly<Record<string, SeniorLeaderCard>> = {
   },
 };
 
+export function allSeniorLeaders(): SeniorLeaderCard[] {
+  return [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS)];
+}
+
+export function seniorLeaderById(id: string): SeniorLeaderCard | null {
+  return allSeniorLeaders().find((leader) => leader.id === id) ?? null;
+}
+
+/** Public contact verified on the leader's own official website (only what is confirmed is listed). */
+export const VERIFIED_CONTACTS: Readonly<Record<string, Array<{ type: "office_phone" | "email" | "website"; label: string; value: string }>>> = {
+  "eastern-governor": [
+    { type: "office_phone", label: "Hamagara 3532", value: "3532" },
+    { type: "email", label: "Email", value: "info@easternprovince.gov.rw" },
+  ],
+};
+
 /** "RW-P2-D21-S2101" -> the Southern Province card. Country-level or unknown codes give null. */
 export function regionalLeaderForScope(scopeCode: string | null | undefined): SeniorLeaderCard | null {
   if (!scopeCode) return null;

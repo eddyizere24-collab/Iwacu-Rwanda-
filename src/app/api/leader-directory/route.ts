@@ -25,6 +25,11 @@ async function queryDirectory(candidates:Array<z.infer<typeof CandidateInput>>){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),2000);
   try{
+    // Both lookups start together (CHANGED 2026-12-02 CLAUDE); before, the second waited for the first.
+    const officeCodes=Array.from(new Set(candidates.flatMap(item=>scopeChain(item.scope_code)))).slice(0,12);
+    const officeCardsPromise=officeCodes.length
+      ?Promise.resolve(supabase.rpc("get_public_unit_leaders_v1",{p_scope_codes:officeCodes}).abortSignal(controller.signal)).then(result=>result,()=>null)
+      :Promise.resolve(null);
     const {data,error}=await supabase.rpc("get_leader_candidates_v2",{
       p_scope_codes:candidates.map(item=>item.scope_code),
     }).abortSignal(controller.signal);
@@ -40,11 +45,8 @@ async function queryDirectory(candidates:Array<z.infer<typeof CandidateInput>>){
     let payload=sanitizePublicDirectory(data,probabilities);
     // Office cards (typed by an office or loaded in bulk) fill places the registry has nobody for. Failure here never hides registry leaders.
     try{
-      const codes=Array.from(new Set(payload.candidates.flatMap(c=>scopeChain(c.place.scope_code)))).slice(0,12);
-      if(codes.length){
-        const cards=await supabase.rpc("get_public_unit_leaders_v1",{p_scope_codes:codes}).abortSignal(controller.signal);
-        if(!cards.error)payload=mergeOfficeCards(payload,cards.data);
-      }
+      const cards=await officeCardsPromise;
+      if(cards&&!cards.error)payload=mergeOfficeCards(payload,cards.data);
     }catch{/* keep the registry result */}
     return NextResponse.json({
       ...payload,
