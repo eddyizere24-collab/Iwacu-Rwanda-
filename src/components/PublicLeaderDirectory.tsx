@@ -382,7 +382,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
     if (!name) continue;
     const percent = level === activePlaceInfo?.level ? activePlaceInfo?.percent : undefined;
     if (found.length === 0) {
-      rows.push({ key: level + "-empty", level, placeName: name, placeNameEng: level === activePlaceInfo.level ? activePlaceInfo.name_eng : undefined, leader: null, percent, scopeCode });
+      rows.push({ key: level + "-empty", level, placeName: name, placeNameEng: level === activePlaceInfo?.level && activePlaceInfo ? activePlaceInfo.name_eng : undefined, leader: null, percent, scopeCode });
     } else {
       found.forEach((item, index) => {
         rows.push({
