@@ -9,6 +9,8 @@ import { useI18n } from "@/components/LocaleProvider";
 // CHANGED 2026-11-07 CLAUDE: chat-style list: one compact row per leader from district down to the chosen place
 // (small photo, place, name); an empty row keeps its place when nobody is registered yet; tap a row for the full profile.
 import type { PublicCandidate, PublicSharedLeader } from "@/lib/leaders/public-directory";
+// CHANGED 2026-12-02 CLAUDE: the President and the province head now open the list (same row size as every other row).
+import { NATIONAL_LEADER, regionalLeaderForScope, type SeniorLeaderCard } from "@/lib/leaders/senior-leaders";
 
 export type LeaderPlaceCandidate = {
   scope_code: string;
@@ -153,6 +155,38 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
   );
 }
 
+/** Same row size as LeaderRow: 52px avatar, three short lines. Initials until the owner supplies a photo file. */
+function SeniorLeaderRow({ leader }: { leader: SeniorLeaderCard }) {
+  const { locale } = useI18n();
+  const lang = locale === "en" ? "en" : locale === "fr" ? "fr" : "rw";
+  const initials = leader.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase();
+  const label = leader.level === "country"
+    ? (lang === "en" ? "Country" : lang === "fr" ? "Pays" : "Igihugu") + " · " + leader.unit[lang]
+    : leader.unit[lang];
+  return (
+    <li className="flex items-center gap-3 px-3.5 py-2.5">
+      {leader.photo ? (
+        <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={leader.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+        </div>
+      ) : (
+        <div
+          className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"
+          aria-hidden
+        >
+          {initials || <UserRound className="h-6 w-6" />}
+        </div>
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[11px] font-bold uppercase tracking-wide text-[#20603D]">{label}</p>
+        <p className="truncate text-base font-bold leading-tight text-[#10261C]">{leader.name}</p>
+        <p className="truncate text-xs text-[#4A5D54]">{leader.title[lang]}</p>
+      </div>
+    </li>
+  );
+}
+
 export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange, levelPlaces, heading }: Props) {
   const { locale } = useI18n();
   const [shownCandidates, setShownCandidates] = useState<PublicCandidate[]>([]);
@@ -258,6 +292,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
     }
   }
   const hasEmptyRow = rows.some((row) => row.leader === null);
+  const regionalLeader = regionalLeaderForScope(activePlaceInfo.scope_code);
 
   return (
     <div className="text-white">
@@ -268,6 +303,8 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
         </div>
 
         <ul className="divide-y divide-[#e3e9e3] overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(6,35,26,0.22)]">
+          <SeniorLeaderRow leader={NATIONAL_LEADER} />
+          {regionalLeader && <SeniorLeaderRow leader={regionalLeader} />}
           {rows.map((row) => (
             <LeaderRow key={row.key} row={row} onPhoto={setSelectedPhoto} />
           ))}

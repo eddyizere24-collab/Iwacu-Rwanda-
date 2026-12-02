@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { confidenceLabel } from "./confidence";
 import { mergeOfficeCards, sanitizePublicDirectory, scopeChain } from "./public-directory";
+import { NATIONAL_LEADER, REGIONAL_LEADERS, regionalLeaderForScope } from "./senior-leaders";
 
 testCase("supported_probability is translated to words only at the approved thresholds", () => {
   assert.equal(confidenceLabel(0.8), "Byizewe");
@@ -109,4 +110,29 @@ testCase("office cards fill empty places, never replace registry leaders, and ar
   assert.equal(mergeOfficeCards(withRegistry, cards).candidates[0].leaders[0].appointment_id, "real");
   assert.equal(mergeOfficeCards(base, "junk").candidates[0].leaders.length, 0);
   assert.deepEqual(scopeChain("RW-P5-D57-S5701-C570105"), ["RW-P5-D57", "RW-P5-D57-S5701", "RW-P5-D57-S5701-C570105"]);
+});
+
+testCase("the President opens every list and each province shows its own head", () => {
+  assert.equal(NATIONAL_LEADER.name, "Paul KAGAME");
+  assert.equal(NATIONAL_LEADER.title.rw, "Perezida wa Repubulika");
+  assert.deepEqual(Object.keys(REGIONAL_LEADERS), ["RW-P1", "RW-P2", "RW-P3", "RW-P4", "RW-P5"]);
+  assert.equal(regionalLeaderForScope("RW-P1-D11-S1101-C110101")?.id, "kigali-mayor");
+  assert.equal(regionalLeaderForScope("RW-P2-D21")?.name, "Alice KAYITESI");
+  assert.equal(regionalLeaderForScope("RW-P3")?.name, "NTIBITURA Jean Bosco");
+  assert.equal(regionalLeaderForScope("RW-P4-D41-S4101")?.name, "MUGABOWAGAHUNDE Maurice");
+  assert.equal(regionalLeaderForScope("RW-P5-D57")?.name, "Pudence RUBINGISA");
+  assert.equal(regionalLeaderForScope("RW"), null);
+  assert.equal(regionalLeaderForScope("RW-P6-D01"), null);
+  assert.equal(regionalLeaderForScope(null), null);
+});
+
+testCase("senior leader cards never link photos from other websites and keep the compact row size", () => {
+  for (const card of [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS)]) {
+    assert.ok(card.photo === null || card.photo.startsWith("/"), "photo must be a local file or null: " + card.id);
+    assert.ok(card.title.rw && card.title.en && card.title.fr && card.unit.rw);
+  }
+  const component = readFileSync(resolve(process.cwd(), "src/components/PublicLeaderDirectory.tsx"), "utf8");
+  assert.ok(component.includes('className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"'));
+  assert.ok(component.includes('className="flex items-center gap-3 px-3.5 py-2.5"'));
+  assert.ok(component.includes("<SeniorLeaderRow leader={NATIONAL_LEADER} />"));
 });
