@@ -43,9 +43,9 @@ export const NATIONAL_LEADER: SeniorLeaderCard = {
     { kind: "social", label: "Instagram · Paul Kagame", value: "https://www.instagram.com/paulkagame/" },
   ],
   note: {
-    rw: "Urubuga rwa Leta ntirwerekana nimero rusange y'ibiro bya Perezidansi. Nta nimero yatekerejweho cyangwa yakuwe ku rutonde rutizewe yashyizwemo.",
-    en: "The Government website does not publish a general Office of the President phone number. No unverified number has been added.",
-    fr: "Le site du Gouvernement ne publie pas de numéro général du Bureau du Président. Aucun numéro non vérifié n'a été ajouté.",
+    rw: "Icyicaro: Village Urugwiro, Kigali, Rwanda. Urubuga rwa Leta ntirwerekana nimero rusange y'ibiro bya Perezidansi. Nta nimero yatekerejweho cyangwa yakuwe ku rutonde rutizewe yashyizwemo.",
+    en: "Office: Village Urugwiro, Kigali, Rwanda. The Government website does not publish a general Office of the President phone number. No unverified number has been added.",
+    fr: "Siège : Village Urugwiro, Kigali, Rwanda. Le site du Gouvernement ne publie pas de numéro général du Bureau du Président. Aucun numéro non vérifié n'a été ajouté.",
   },
 };
 
