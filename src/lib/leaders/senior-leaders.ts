@@ -12,6 +12,8 @@ export type SeniorLeaderCard = {
   /** "country" or "province", used only for the small label above the name. */
   level: "country" | "province";
   photo: string | null;
+  /** Small 128px copy for the list row; falls back to `photo`. */
+  thumb?: string | null;
   sourceUrl: string;
 };
 
@@ -23,7 +25,8 @@ export const NATIONAL_LEADER: SeniorLeaderCard = {
   title: { rw: "Perezida wa Repubulika", en: "President of the Republic", fr: "Président de la République" },
   unit: { rw: "u Rwanda", en: "Rwanda", fr: "Rwanda" },
   level: "country",
-  photo: null,
+  photo: "/leaders/rwanda-president.jpg",
+  thumb: "/leaders/rwanda-president-thumb.jpg",
   sourceUrl: "https://www.gov.rw/president",
 };
 

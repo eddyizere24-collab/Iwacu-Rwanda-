@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import testCase from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { confidenceLabel } from "./confidence";
 import { mergeOfficeCards, sanitizePublicDirectory, scopeChain } from "./public-directory";
@@ -129,7 +129,13 @@ testCase("the President opens every list and each province shows its own head", 
 testCase("senior leader cards never link photos from other websites and keep the compact row size", () => {
   for (const card of [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS)]) {
     assert.ok(card.photo === null || card.photo.startsWith("/"), "photo must be a local file or null: " + card.id);
+    assert.ok(card.thumb == null || card.thumb.startsWith("/"), "thumb must be a local file or null: " + card.id);
     assert.ok(card.title.rw && card.title.en && card.title.fr && card.unit.rw);
+  }
+  assert.equal(NATIONAL_LEADER.photo, "/leaders/rwanda-president.jpg");
+  assert.equal(NATIONAL_LEADER.thumb, "/leaders/rwanda-president-thumb.jpg");
+  for (const f of [NATIONAL_LEADER.photo, NATIONAL_LEADER.thumb]) {
+    assert.ok(existsSync(resolve(process.cwd(), "public" + f)), "photo file must exist: " + f);
   }
   const component = readFileSync(resolve(process.cwd(), "src/components/PublicLeaderDirectory.tsx"), "utf8");
   assert.ok(component.includes('className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-[#FAD201] bg-[#e3ede4] text-base font-bold text-[#20603D]"'));

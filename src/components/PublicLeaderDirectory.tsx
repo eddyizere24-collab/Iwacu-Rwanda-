@@ -170,10 +170,10 @@ function SeniorLeaderRow({ leader }: { leader: SeniorLeaderCard }) {
         className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3"
         aria-label={"Reba umwirondoro wa" + " " + leader.name}
       >
-        {leader.photo ? (
+        {(leader.thumb ?? leader.photo) ? (
           <div className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={leader.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={(leader.thumb ?? leader.photo) as string} alt="" loading="lazy" className="h-full w-full object-cover" />
           </div>
         ) : (
           <div
