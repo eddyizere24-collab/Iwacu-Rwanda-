@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Loader2, UserRound, X } from "lucide-react";
+import { ChevronRight, Contact, Loader2, UserRound, X } from "lucide-react";
 import { LeaderFeedbackForm } from "@/components/LeaderFeedbackForm";
 import { useI18n } from "@/components/LocaleProvider";
 // CHANGED 2026-11-05 CLAUDE: restored full component after a placeholder push; added verification date and profile link; see docs/HANDOFF.md
