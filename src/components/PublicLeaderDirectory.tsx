@@ -176,7 +176,7 @@ function SeniorLeaderRow({
       <button
         type="button"
         onClick={() => onPhoto({ src: leader.photoUrl, alt: leader.name })}
-        className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted"
+        className="relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted"
         aria-label={"Reba ifoto ya " + leader.name}
       >
         <span className="absolute inset-0 flex items-center justify-center rounded-full bg-[#e3ede4] text-base font-bold text-[#20603D]" aria-hidden>
