@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { confidenceLabel } from "./confidence";
 import { mergeOfficeCards, sanitizePublicDirectory, scopeChain } from "./public-directory";
+import { NATIONAL_LEADER, regionalLeaderForScope } from "./senior-leaders";
 
 testCase("supported_probability is translated to words only at the approved thresholds", () => {
   assert.equal(confidenceLabel(0.8), "Byizewe");
@@ -109,4 +110,32 @@ testCase("office cards fill empty places, never replace registry leaders, and ar
   assert.equal(mergeOfficeCards(withRegistry, cards).candidates[0].leaders[0].appointment_id, "real");
   assert.equal(mergeOfficeCards(base, "junk").candidates[0].leaders.length, 0);
   assert.deepEqual(scopeChain("RW-P5-D57-S5701-C570105"), ["RW-P5-D57", "RW-P5-D57-S5701", "RW-P5-D57-S5701-C570105"]);
+});
+
+
+testCase("national and regional leader cards map to the correct Rwanda administrative area", () => {
+  assert.equal(NATIONAL_LEADER.name, "Paul KAGAME");
+  assert.equal(NATIONAL_LEADER.title.rw, "Perezida wa Repubulika");
+  assert.equal(NATIONAL_LEADER.photoUrl.startsWith("https://"), true);
+  assert.equal(NATIONAL_LEADER.contacts.some((contact) => contact.kind === "phone"), false);
+  assert.equal(
+    NATIONAL_LEADER.contacts.find((contact) => contact.kind === "email")?.label,
+    "Imeri rusange ya Guverinoma (ntabwo ari iyihariye ya Perezidansi)",
+  );
+
+  assert.equal(regionalLeaderForScope("RW-P1-D01-S0101-C010101")?.name, "Dusengiyumva Samuel");
+  assert.equal(regionalLeaderForScope("RW-P2-D01-S0101-C010101")?.name, "Alice KAYITESI");
+  assert.equal(regionalLeaderForScope("RW-P3-D01-S0101-C010101")?.name, "NTIBITURA Jean Bosco");
+  assert.equal(regionalLeaderForScope("RW-P4-D01-S0101-C010101")?.name, "MUGABOWAGAHUNDE Maurice");
+  assert.equal(regionalLeaderForScope("RW-P5-D01-S0101-C010101")?.name, "PUDENCE RUBINGISA");
+  assert.equal(regionalLeaderForScope("RW"), null);
+  assert.equal(regionalLeaderForScope("RW-P6-D01"), null);
+});
+
+testCase("senior leader cards reuse the existing compact 52px leader-row dimensions", () => {
+  const component = readFileSync(resolve(process.cwd(), "src/components/PublicLeaderDirectory.tsx"), "utf8");
+  assert.match(component, /h-\\[52px\\] w-\\[52px\\] shrink-0/);
+  assert.match(component, /px-3\\.5 py-2\\.5/);
+  assert.match(component, /<SeniorLeaderRow[\\s\\S]*leader=\{NATIONAL_LEADER\}/);
+  assert.match(component, /regionalLeaderForScope\(activePlaceInfo\.scope_code\)/);
 });
