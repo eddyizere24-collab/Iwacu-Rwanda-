@@ -134,8 +134,8 @@ testCase("national and regional leader cards map to the correct Rwanda administr
 
 testCase("senior leader cards reuse the existing compact 52px leader-row dimensions", () => {
   const component = readFileSync(resolve(process.cwd(), "src/components/PublicLeaderDirectory.tsx"), "utf8");
-  assert.match(component, /h-\\[52px\\] w-\\[52px\\] shrink-0/);
-  assert.match(component, /px-3\\.5 py-2\\.5/);
-  assert.match(component, /<SeniorLeaderRow[\\s\\S]*leader=\{NATIONAL_LEADER\}/);
-  assert.match(component, /regionalLeaderForScope\(activePlaceInfo\.scope_code\)/);
+  assert.ok(component.includes('className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted"'));
+  assert.ok(component.includes('className="flex items-center gap-3 px-3.5 py-2.5"'));
+  assert.ok(component.includes("leader={NATIONAL_LEADER}"));
+  assert.ok(component.includes("regionalLeaderForScope(activePlaceInfo.scope_code)"));
 });
