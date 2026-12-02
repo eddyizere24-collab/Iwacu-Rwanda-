@@ -169,7 +169,7 @@ function SeniorLeaderRow({
   onPhoto: (photo: { src: string; alt: string }) => void;
   onContact: (leader: SeniorLeaderCard) => void;
 }) {
-  const initials = leader.name.split(/\\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase();
+  const initials = leader.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase();
 
   return (
     <li className="flex items-center gap-3 px-3.5 py-2.5">
