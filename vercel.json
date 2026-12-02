@@ -16,5 +16,11 @@
       "gazetteer/*": false,
       "roads/*": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/internal/wake",
+      "schedule": "0 4 * * *"
+    }
+  ]
 }
