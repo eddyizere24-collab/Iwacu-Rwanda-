@@ -179,13 +179,16 @@ function SeniorLeaderRow({
         className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-[#FAD201] bg-muted"
         aria-label={"Reba ifoto ya " + leader.name}
       >
+        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-[#e3ede4] text-base font-bold text-[#20603D]" aria-hidden>
+          {initials}
+        </span>
         {/* Official public portrait from the relevant Government website. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={leader.photoUrl}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="relative h-full w-full object-cover"
           onError={(event) => {
             event.currentTarget.style.display = "none";
           }}
