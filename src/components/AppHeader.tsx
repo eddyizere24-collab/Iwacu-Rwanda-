@@ -57,7 +57,7 @@ export function AppHeader() {
   return (
     <>
       <header className="iwacu-header sticky top-0 z-40 border-b backdrop-blur-md">
-        <div className="mx-auto flex min-h-[60px] max-w-5xl items-center justify-between gap-2 px-3 py-1 sm:min-h-[66px] sm:px-6 sm:py-1.5">
+        <div className="mx-auto flex min-h-[52px] max-w-5xl items-center justify-between gap-2 px-3 py-1 sm:min-h-[56px] sm:px-6 sm:py-1.5">
           {/* Official IWACU RWANDA logo (concept 03), unchanged, on its own light plate. */}
           <Link
             href="/"
@@ -69,11 +69,11 @@ export function AppHeader() {
             }}
             className="iwacu-brand-link flex shrink-0 items-center select-none"
           >
-            <IwacuRwandaLogo className="box-content block h-[44px] w-auto rounded-lg bg-[#FDFCF8] p-1 shadow-[0_1px_6px_rgba(6,35,26,0.28)] sm:h-[46px]" />
+            <IwacuRwandaLogo className="box-content block h-[32px] w-auto rounded-md bg-[#FDFCF8] p-[3px] sm:h-[36px]" />
           </Link>
 
           {/* Navigation & Controls */}
-          <nav className="flex items-center gap-1.5 sm:gap-2">
+          <nav className="flex items-center gap-0.5 sm:gap-1">
             <Link
               href="/amenyesha"
               className="iwacu-header-control inline-flex items-center justify-center text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201]"
@@ -85,11 +85,11 @@ export function AppHeader() {
               title={unreadCount > 0 ? `${unreadCount} amamenyesha atarasomwa` : "Amamenyesha yawe"}
             >
               <span className="relative inline-flex">
-                <Bell className="h-5 w-5" aria-hidden />
+                <Bell className="h-[18px] w-[18px]" aria-hidden />
                 {unreadCount > 0 && (
                   <span
                     aria-label={`${unreadCount} ${"amamenyesha atarasomwa"}`}
-                    className="absolute -right-2 -top-2 inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-extrabold leading-none text-white shadow-sm"
+                    className="absolute -right-1.5 -top-1.5 inline-flex min-h-[14px] min-w-[14px] items-center justify-center rounded-full bg-red-600 px-[3px] text-[9px] font-bold leading-none text-white"
                   >
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
@@ -103,7 +103,7 @@ export function AppHeader() {
               aria-label="Ikarita"
               title="Ikarita"
             >
-              <MapIcon className="h-5 w-5" aria-hidden />
+              <MapIcon className="h-[18px] w-[18px]" aria-hidden />
             </Link>
 
             <IwacuRemoteAgent />
@@ -116,11 +116,11 @@ export function AppHeader() {
       <button
         type="button"
         onClick={() => setHelpOpen(true)}
-        className="iwacu-help-fab fixed bottom-4 right-4 z-[41] inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/30 bg-[#174a31] text-white shadow-[0_8px_24px_rgba(6,35,26,0.32)] transition-transform hover:-translate-y-0.5 hover:bg-[#20603d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201]"
+        className="iwacu-help-fab fixed bottom-4 right-4 z-[41] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#174a31] text-white shadow-[0_8px_24px_rgba(6,35,26,0.32)] transition-transform hover:-translate-y-0.5 hover:bg-[#20603d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201]"
         aria-label="Ubufasha"
         title="Ubufasha"
       >
-        <HelpCircle className="h-5 w-5" aria-hidden />
+        <HelpCircle className="h-[18px] w-[18px]" aria-hidden />
       </button>
 
       {/* Modals */}

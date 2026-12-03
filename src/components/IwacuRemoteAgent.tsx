@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AudioLines, Mic, Phone, X } from "lucide-react";
+import { Mic, Phone, X } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
 import { useSharedLocation } from "@/components/LocationProvider";
@@ -1213,7 +1213,7 @@ export function IwacuRemoteAgent() {
         onPointerLeave={cancelLongPress}
         onPointerCancel={cancelLongPress}
         onContextMenu={(event) => event.preventDefault()}
-        className={"iwacu-header-control relative inline-flex items-center justify-center text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201] " + (open ? "bg-white/25 ring-2 ring-[#FAD201]" : "")}
+        className={"iwacu-header-control relative inline-flex items-center justify-center text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201] " + (open ? "bg-white/20 ring-1 ring-[#FAD201]" : "")}
         aria-label={iconLabel}
         title={iconLabel}
         aria-pressed={open}
@@ -1221,7 +1221,7 @@ export function IwacuRemoteAgent() {
         {open && (
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[#FAD201]/30 motion-safe:animate-ping" />
         )}
-        <AudioLines className="relative h-5 w-5" aria-hidden />
+        <Mic className="relative h-[18px] w-[18px]" aria-hidden />
       </button>
       <span className="sr-only" role="status" aria-live="polite">{open ? statusText : ""}</span>
 

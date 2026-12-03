@@ -36,8 +36,8 @@ export function LocationButton({
         aria-busy={isLoading}
         aria-label={label}
         className={`
-          group relative inline-flex min-h-[48px] w-full max-w-[320px] items-center justify-center gap-2.5
-          rounded-full px-5 py-2.5 text-[15px] font-bold text-[#06231A]
+          group relative inline-flex min-h-[40px] w-full max-w-[250px] items-center justify-center gap-2
+          rounded-full px-4 py-2 text-[13px] font-bold text-[#06231A]
           bg-[#FAD201]
           shadow-[0_4px_12px_rgba(6,35,26,0.16)]
           transition-all duration-300
@@ -49,14 +49,14 @@ export function LocationButton({
         `}
       >
         {isLoading ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[#06231A]" aria-hidden />
+          <Loader2 className="h-4 w-4 animate-spin text-[#06231A]" aria-hidden />
         ) : (
           <div className="relative">
-            <RwandanSun size={22} glow={false} className="group-hover:rotate-45 transition-transform duration-500" />
+            <RwandanSun size={18} glow={false} className="group-hover:rotate-45 transition-transform duration-500" />
           </div>
         )}
 
-        <span className="tracking-tight text-[#06231A] text-[15px] sm:text-[15px]">
+        <span className="tracking-tight text-[#06231A] text-[13px] sm:text-[13px]">
           {label}
         </span>
       </button>

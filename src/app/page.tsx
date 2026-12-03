@@ -261,14 +261,12 @@ export default function HomePage() {
       </p>
       {/* 1. HERO PLACE CARD WITH RWANDAN SUN ("Rugo y'Izuba") */}
       {status === "idle" && (
-        <section className="photo-surface photo-hills relative overflow-hidden rounded-[28px] p-6 pb-8 sm:p-12 sm:pb-12 text-center shadow-[0_24px_64px_rgba(6,35,26,0.28)] mb-8">
-          {/* National Ribbon Accent */}
-          <div className="ribbon-rwanda absolute top-0 inset-x-0 h-1.5" aria-hidden />
+        <section className="photo-surface photo-hills relative overflow-hidden rounded-[24px] p-5 pb-6 sm:p-10 sm:pb-10 text-center shadow-[0_24px_64px_rgba(6,35,26,0.28)] mb-8">
 
           {/* Luminous Rwandan Sun ("Rugo y'Izuba") */}
-          <div className="mx-auto mb-6 flex items-center justify-center">
-            <div className="relative p-2 rounded-full sun-pulse">
-              <RwandanSun size={76} glow={true} />
+          <div className="mx-auto mb-4 flex items-center justify-center">
+            <div className="relative p-1 rounded-full sun-pulse">
+              <RwandanSun size={52} glow={true} />
             </div>
           </div>
 
@@ -279,7 +277,7 @@ export default function HomePage() {
           </h1>
 
           {/* D1 B3 & B4 Big Hero Location Button */}
-          <div className="mt-8 flex flex-col items-center justify-center">
+          <div className="mt-5 flex flex-col items-center justify-center">
             <LocationButton status={status} onClick={handleLocateClick} />
           </div>
           <div className="mx-auto mt-6 max-w-2xl space-y-4 text-left text-foreground">
@@ -289,7 +287,7 @@ export default function HomePage() {
               }} />
             </div>
             <details id="iwacu-village-list-picker" tabIndex={-1} className="scroll-mt-24 rounded-2xl border border-white/60 bg-white/95 p-3 text-left shadow-lg">
-              <summary className="cursor-pointer min-h-[44px] py-2 text-sm font-semibold">
+              <summary className="cursor-pointer min-h-[40px] py-2 text-[13px] font-semibold">
                 Si hano? Hindura (gukosora aho hantu)
               </summary>
               <div className="mt-3">
@@ -393,7 +391,6 @@ export default function HomePage() {
         <section className="space-y-4 animate-in fade-in duration-300">
           {/* One view: the place (photo header) and, right below it, its leaders. */}
           <div className="photo-surface photo-road relative overflow-hidden rounded-[28px] px-5 pb-6 pt-4 shadow-[0_24px_64px_rgba(6,35,26,0.28)] sm:px-10 sm:pb-8">
-            <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#FAD201]">
                 {displayPlace?.kind === "estimate" ? "Igereranyo cy'aho uri" : "Aho ibimenyetso byerekana"}

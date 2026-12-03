@@ -36,17 +36,17 @@ export function LanguageSwitcher() {
         aria-label="Hitamo ururimi"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="iwacu-header-control inline-flex flex-col items-center justify-center gap-0.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201]"
+        className="iwacu-header-control inline-flex !w-auto items-center justify-center gap-1 px-1.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD201]"
       >
-        <Globe2 className="h-[18px] w-[18px]" aria-hidden />
-        <span className="text-[10px] font-extrabold leading-none tracking-wide">{LOCALE_LABELS[locale].short}</span>
+        <Globe2 className="h-4 w-4" aria-hidden />
+        <span className="text-[11px] font-bold leading-none tracking-wide">{LOCALE_LABELS[locale].short}</span>
       </button>
       {open && (
         <>
           <div
             role="menu"
             aria-label="Hitamo ururimi"
-            className="iwacu-language-menu absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-emerald-900/10 bg-white p-1.5 text-[#10261C] shadow-[0_16px_42px_rgba(6,35,26,0.24)]"
+            className="iwacu-language-menu absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-emerald-900/10 bg-white p-1.5 text-[#10261C] shadow-[0_16px_42px_rgba(6,35,26,0.24)]"
           >
             <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#718077]">
               {locale === "rw" ? "Ururimi" : locale === "en" ? "Language" : "Langue"}
@@ -61,7 +61,7 @@ export function LanguageSwitcher() {
                   setLocale(item);
                   setOpen(false);
                 }}
-                className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                className="flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 text-left text-[13px] font-semibold transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
               >
                 <span>{LOCALE_LABELS[item].name}</span>
                 {locale === item && <Check className="h-4 w-4 text-[#20603D]" aria-hidden />}

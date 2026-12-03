@@ -268,10 +268,10 @@ export function MapPinPicker({
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 text-left shadow-sm">
+    <section className="rounded-2xl border border-border bg-card p-3 text-left shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-bold">
+          <h2 className="flex items-center gap-1.5 text-[13px] font-bold">
             <MapPin className="h-4 w-4 text-[#20603D]" aria-hidden />
             Hitamo aho uri ku ikarita
           </h2>
@@ -284,7 +284,7 @@ export function MapPinPicker({
           href={initialPoint && Number.isFinite(initialPoint.latitude) && Number.isFinite(initialPoint.longitude)
             ? "/ikarita?lat=" + initialPoint.latitude.toFixed(5) + "&lng=" + initialPoint.longitude.toFixed(5)
             : "/ikarita"}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold hover:bg-muted"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-semibold hover:bg-muted"
         >
           <MapPin className="h-4 w-4" aria-hidden />
           Fungura ikarita

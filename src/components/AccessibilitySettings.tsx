@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Eye, RotateCcw, X } from "lucide-react";
+import { Accessibility, RotateCcw, X } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
 import { useAccessibilitySettings, type TextScale } from "@/components/AccessibilityProvider";
 import { useAccessibleDialog } from "@/hooks/useAccessibleDialog";
@@ -45,7 +45,7 @@ export function AccessibilitySettings() {
         aria-haspopup="dialog"
         aria-expanded={open}
       >
-        <Eye className="h-5 w-5" aria-hidden />
+        <Accessibility className="h-[18px] w-[18px]" aria-hidden />
         <span className="sr-only">{t("Korohereza")}</span>
       </button>
 
