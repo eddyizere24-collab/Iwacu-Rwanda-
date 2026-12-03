@@ -75,7 +75,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
             <p className="mt-1 text-base text-white/95">{leader.title[lang]}</p>
             <p className="mt-1 text-sm text-white/85">{leader.unit[lang]}</p>
             <p className="mt-3 inline-flex items-center rounded-full bg-[#FAD201] px-3.5 py-1.5 text-[13px] font-bold text-[#06231A]">
-              Yemejwe ku wa {VERIFIED_ON}
+              Yemejwe ku wa {leader.verifiedOn ?? VERIFIED_ON}
             </p>
           </div>
         </div>

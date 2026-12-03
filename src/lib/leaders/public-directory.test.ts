@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { confidenceLabel } from "./confidence";
 import { mergeOfficeCards, sanitizePublicDirectory, scopeChain } from "./public-directory";
-import { NATIONAL_LEADER, REGIONAL_LEADERS, regionalLeaderForScope, seniorLeaderById } from "./senior-leaders";
+import { NATIONAL_LEADER, REGIONAL_LEADERS, allSeniorLeaders, regionalLeaderForScope, seniorLeaderById } from "./senior-leaders";
+import { LOCAL_UNIT_PHOTOS, localPhotoFor } from "./local-photos";
 
 testCase("supported_probability is translated to words only at the approved thresholds", () => {
   assert.equal(confidenceLabel(0.8), "Byizewe");
@@ -153,4 +154,31 @@ testCase("President and province rows open their own static profile page", () =>
     assert.ok(seniorLeaderById(card.id), card.id);
   }
   assert.equal(seniorLeaderById("nobody"), null);
+});
+
+testCase("City of Kigali shows its mayor, two vice mayors and the city manager, each with a local photo", () => {
+  const kigali = regionalLeaderForScope("RW-P1-D12-S1201");
+  assert.equal(kigali?.name, "Dusengiyumva Samuel");
+  assert.deepEqual(kigali?.deputies?.map((d) => d.id), ["kigali-vice-mayor-urbanization", "kigali-vice-mayor-socio-economic", "kigali-city-manager"]);
+  assert.equal(regionalLeaderForScope("RW-P2-D21")?.deputies, undefined);
+  for (const card of allSeniorLeaders()) {
+    if (card.id === "kigali-city-manager" || card.id.startsWith("kigali-")) {
+      assert.ok(card.photo && card.thumb, "photo and thumb for " + card.id);
+    }
+    for (const f of [card.photo, card.thumb]) {
+      if (f) assert.ok(f.startsWith("/") && existsSync(resolve(process.cwd(), "public" + f)), "file must exist: " + f);
+    }
+  }
+  assert.equal(seniorLeaderById("kigali-city-manager")?.name, "Kabahire Stella");
+});
+
+testCase("district mayor photos are shown only for the person they belong to", () => {
+  assert.equal(localPhotoFor("RW-P1-D13", "Mutsinzi Antoine")?.photo, "/leaders/kicukiro-mayor.jpg");
+  assert.equal(localPhotoFor("RW-P1-D13", "Antoine MUTSINZI")?.photo, "/leaders/kicukiro-mayor.jpg");
+  assert.equal(localPhotoFor("RW-P1-D13", "Someone Else"), null);
+  assert.equal(localPhotoFor("RW-P1-D12", "Mutsinzi Antoine"), null);
+  assert.equal(localPhotoFor(null, "Bayasese Bernard"), null);
+  for (const item of LOCAL_UNIT_PHOTOS) {
+    for (const f of [item.photo, item.thumb]) assert.ok(existsSync(resolve(process.cwd(), "public" + f)), "file must exist: " + f);
+  }
 });

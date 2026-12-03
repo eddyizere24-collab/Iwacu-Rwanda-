@@ -7,6 +7,7 @@ import { LeaderFeedbackForm } from "@/components/LeaderFeedbackForm";
 import { cookies } from "next/headers";
 import { normalizeLocale, translateText } from "@/lib/i18n";
 import { safeOfficeCard, type OfficeCard } from "@/lib/leaders/public-directory";
+import { localPhotoFor } from "@/lib/leaders/local-photos";
 
 // CHANGED 2026-11-07 CLAUDE: profile "room" for a place whose leader is not registered yet: same shape as a real
 // profile, with empty slots. If a leader has been registered meanwhile, go to that leader's profile.
@@ -93,6 +94,7 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
   if (found.leaderId) redirect("/abayobozi/" + found.leaderId);
   const { place, unitId } = found;
   const card = await loadOfficeCard(scopeCode);
+  const localPhoto = localPhotoFor(scopeCode, card?.display_name);
   const displayPlaceName = locale === "en" ? place.name_eng ?? place.name_kiny : place.name_kiny;
   const displayLevel = translateText(LEVELS[place.level] ?? place.level, locale);
 
@@ -109,12 +111,23 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
       <article className="mt-4 overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_18px_48px_rgba(6,35,26,0.16)]">
         <div className="photo-surface photo-canopy relative flex flex-col items-center gap-4 p-6 pt-8 sm:flex-row sm:items-start sm:p-8 sm:pt-10">
           <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
-          <div
-            className="flex h-[160px] w-[160px] shrink-0 items-center justify-center rounded-full border-4 border-white/90 bg-[#e3ede4] text-[#20603D] shadow-lg sm:h-[180px] sm:w-[180px]"
-            aria-hidden
-          >
-            <UserRound className="h-14 w-14" />
-          </div>
+          {localPhoto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={localPhoto.photo}
+              alt={"Ifoto ya " + (card?.display_name ?? "")}
+              width={180}
+              height={180}
+              className="h-[160px] w-[160px] shrink-0 rounded-full border-4 border-white/90 object-cover shadow-lg sm:h-[180px] sm:w-[180px]"
+            />
+          ) : (
+            <div
+              className="flex h-[160px] w-[160px] shrink-0 items-center justify-center rounded-full border-4 border-white/90 bg-[#e3ede4] text-[#20603D] shadow-lg sm:h-[180px] sm:w-[180px]"
+              aria-hidden
+            >
+              <UserRound className="h-14 w-14" />
+            </div>
+          )}
           <div className="min-w-0 flex-1 text-center sm:text-left">
             {card ? (
               <>

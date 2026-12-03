@@ -15,6 +15,10 @@ export type SeniorLeaderCard = {
   /** Small 128px copy for the list row; falls back to `photo`. */
   thumb?: string | null;
   sourceUrl: string;
+  /** Date this card was last checked against the official site, when different from VERIFIED_ON. */
+  verifiedOn?: string;
+  /** People shown right under this leader (for example the City of Kigali's vice mayors). */
+  deputies?: SeniorLeaderCard[];
 };
 
 export const VERIFIED_ON = "2026-12-02";
@@ -37,8 +41,53 @@ export const REGIONAL_LEADERS: Readonly<Record<string, SeniorLeaderCard>> = {
     title: { rw: "Meya w'Umujyi wa Kigali", en: "Mayor of the City of Kigali", fr: "Maire de la Ville de Kigali" },
     unit: { rw: "Umujyi wa Kigali", en: "City of Kigali", fr: "Ville de Kigali" },
     level: "province",
-    photo: null,
+    photo: "/leaders/kigali-mayor.jpg",
+    thumb: "/leaders/kigali-mayor-thumb.jpg",
     sourceUrl: "https://www.kigalicity.gov.rw",
+    verifiedOn: "2026-12-03",
+    deputies: [
+      {
+        id: "kigali-vice-mayor-urbanization",
+        name: "Dusabimana Fulgence",
+        title: {
+          rw: "Umuyobozi Wungirije w'Umujyi ushinzwe Imiturire n'Ibikorwa Remezo",
+          en: "Vice Mayor in Charge of Urbanization and Infrastructure",
+          fr: "Maire adjoint chargé de l'urbanisation et des infrastructures",
+        },
+        unit: { rw: "Umujyi wa Kigali", en: "City of Kigali", fr: "Ville de Kigali" },
+        level: "province",
+        photo: "/leaders/kigali-vice-mayor-urbanization.jpg",
+        thumb: "/leaders/kigali-vice-mayor-urbanization-thumb.jpg",
+        sourceUrl: "https://www.kigalicity.gov.rw",
+        verifiedOn: "2026-12-03",
+      },
+      {
+        id: "kigali-vice-mayor-socio-economic",
+        name: "Urujeni Martine",
+        title: {
+          rw: "Umuyobozi Wungirije w'Umujyi ushinzwe Ubukungu n'Imibereho Myiza y'Abaturage",
+          en: "Vice Mayor in Charge of Socio-Economic Affairs",
+          fr: "Maire adjointe chargée des affaires socio-économiques",
+        },
+        unit: { rw: "Umujyi wa Kigali", en: "City of Kigali", fr: "Ville de Kigali" },
+        level: "province",
+        photo: "/leaders/kigali-vice-mayor-socio-economic.jpg",
+        thumb: "/leaders/kigali-vice-mayor-socio-economic-thumb.jpg",
+        sourceUrl: "https://www.kigalicity.gov.rw",
+        verifiedOn: "2026-12-03",
+      },
+      {
+        id: "kigali-city-manager",
+        name: "Kabahire Stella",
+        title: { rw: "Umuyobozi Nshingwabikorwa w'Umujyi (City Manager)", en: "City Manager", fr: "City Manager de la Ville" },
+        unit: { rw: "Umujyi wa Kigali", en: "City of Kigali", fr: "Ville de Kigali" },
+        level: "province",
+        photo: "/leaders/kigali-city-manager.jpg",
+        thumb: "/leaders/kigali-city-manager-thumb.jpg",
+        sourceUrl: "https://www.kigalicity.gov.rw",
+        verifiedOn: "2026-12-03",
+      },
+    ],
   },
   "RW-P2": {
     id: "southern-governor",
@@ -79,7 +128,7 @@ export const REGIONAL_LEADERS: Readonly<Record<string, SeniorLeaderCard>> = {
 };
 
 export function allSeniorLeaders(): SeniorLeaderCard[] {
-  return [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS)];
+  return [NATIONAL_LEADER, ...Object.values(REGIONAL_LEADERS).flatMap((leader) => [leader, ...(leader.deputies ?? [])])];
 }
 
 export function seniorLeaderById(id: string): SeniorLeaderCard | null {

@@ -11,6 +11,7 @@ import { useI18n } from "@/components/LocaleProvider";
 import type { PublicCandidate, PublicSharedLeader } from "@/lib/leaders/public-directory";
 // CHANGED 2026-12-02 CLAUDE: the President and the province head now open the list (same row size as every other row).
 import { NATIONAL_LEADER, regionalLeaderForScope, type SeniorLeaderCard } from "@/lib/leaders/senior-leaders";
+import { localPhotoFor } from "@/lib/leaders/local-photos";
 
 export type LeaderPlaceCandidate = {
   scope_code: string;
@@ -74,8 +75,9 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
       : locale === "fr" ? leader.position.title_fra || leader.position.title_eng || leader.position.title_kiny
         : leader.position.title_kiny
     : "";
-  const thumb = leader ? storageUrl(leader.profile.thumbnail_key || leader.profile.photo_key) : null;
-  const full = leader ? storageUrl(leader.profile.photo_key) : null;
+  const local = leader ? localPhotoFor(row.scopeCode, leader.display_name) : null;
+  const thumb = leader ? storageUrl(leader.profile.thumbnail_key || leader.profile.photo_key) ?? local?.thumb ?? null : null;
+  const full = leader ? storageUrl(leader.profile.photo_key) ?? local?.photo ?? null : null;
   const initials = leader
     ? leader.display_name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase()
     : "";
@@ -312,6 +314,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
         <ul className="divide-y divide-[#e3e9e3] overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(6,35,26,0.22)]">
           <SeniorLeaderRow leader={NATIONAL_LEADER} />
           {regionalLeader && <SeniorLeaderRow leader={regionalLeader} />}
+          {regionalLeader?.deputies?.map((deputy) => <SeniorLeaderRow key={deputy.id} leader={deputy} />)}
           {rows.map((row) => (
             <LeaderRow key={row.key} row={row} onPhoto={setSelectedPhoto} />
           ))}
