@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+// Guards docs/DESIGN_SIZE_RULES.md (binding size rules). Change the rules page first, then this test.
+
+const ROOT = process.cwd();
+
+function sourceFiles(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) sourceFiles(path, out);
+    else if (path.endsWith(".tsx") && !path.endsWith(".test.tsx")) out.push(path);
+  }
+  return out;
+}
+
+const files = [...sourceFiles(join(ROOT, "src/app")), ...sourceFiles(join(ROOT, "src/components"))];
+
+test("the rules page and the AI-tool pointers exist", () => {
+  for (const file of ["docs/DESIGN_SIZE_RULES.md", "AGENTS.md", "CLAUDE.md"]) {
+    assert.ok(existsSync(join(ROOT, file)), `${file} is missing`);
+  }
+  assert.ok(readFileSync(join(ROOT, "CLAUDE.md"), "utf8").includes("docs/DESIGN_SIZE_RULES.md"));
+});
+
+test("size tokens exist in globals.css", () => {
+  const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+  for (const token of ["--iwacu-header-h", "--iwacu-header-icon", "--iwacu-header-hit", "--iwacu-primary-btn-h", "--iwacu-title-phone"]) {
+    assert.ok(css.includes(token), `${token} missing`);
+  }
+});
+
+test("no bare 30px+ headings: sizes above 28px start from the sm: breakpoint", () => {
+  const bare = /(^|[\s"'`])text-(3xl|4xl|5xl|6xl|7xl|8xl|9xl)(?=[\s"'`])/;
+  const offenders: string[] = [];
+  for (const file of files) {
+    readFileSync(file, "utf8").split("\n").forEach((line, index) => {
+      if (bare.test(line) && !line.includes("rounded-full")) offenders.push(`${file}:${index + 1}`);
+    });
+  }
+  assert.deepEqual(offenders, [], "use text-2xl sm:text-4xl instead of a bare text-3xl or larger");
+});
+
+test("no new text below 11px (ratchet: count may only go down)", () => {
+  let tiny = 0;
+  for (const file of files) {
+    tiny += (readFileSync(file, "utf8").match(/text-\[(8|9|10)px\]/g) ?? []).length;
+  }
+  assert.ok(tiny <= 52, `${tiny} uses of text under 11px; the limit is 52 and must only fall`);
+});
+
+test("header icons are bare: no box, border or stripe in the header", () => {
+  const header = readFileSync(join(ROOT, "src/components/AppHeader.tsx"), "utf8");
+  assert.ok(!header.includes("ribbon-rwanda"));
+  const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+  assert.ok(/\.iwacu-header::before \{\s*content: none;/.test(css));
+  assert.ok(/\.iwacu-header::after \{\s*content: none;/.test(css));
+  const start = css.lastIndexOf(".iwacu-header-control {", css.indexOf("width: var(--iwacu-header-hit);"));
+  const block = css.slice(start, css.indexOf("}", start));
+  assert.ok(block.includes("border: 0;") && block.includes("background: transparent;"));
+});
+
+test("header uses the accessibility figure and the microphone, not the eye or audio lines", () => {
+  const access = readFileSync(join(ROOT, "src/components/AccessibilitySettings.tsx"), "utf8");
+  const agent = readFileSync(join(ROOT, "src/components/IwacuRemoteAgent.tsx"), "utf8");
+  assert.ok(access.includes("<Accessibility ") && !access.includes("<Eye "));
+  assert.ok(agent.includes("<Mic className=\"relative") && !agent.includes("<AudioLines"));
+});

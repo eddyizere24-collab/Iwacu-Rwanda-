@@ -4,6 +4,8 @@ Civic technology platform that lets Rwandan citizens discover their exact admini
 
 **MVP Scope**: Gasabo District only.
 
+> **Design sizes are binding:** see [`docs/DESIGN_SIZE_RULES.md`](docs/DESIGN_SIZE_RULES.md) before changing any size, header, button or text.
+
 ## Stack
 
 - **Frontend**: Next.js 15 (App Router) · React 19 · Tailwind CSS · shadcn/ui · Lucide · Inter

@@ -81,7 +81,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
             </div>
           )}
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            <h1 className="font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">{leader.name}</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">{leader.name}</h1>
             <p className="mt-1 text-base text-white/95">{leader.title[lang]}</p>
             <p className="mt-1 text-sm text-white/85">{leader.unit[lang]}</p>
             <p className="mt-3 inline-flex items-center rounded-full bg-[#FAD201] px-3.5 py-1.5 text-[13px] font-bold text-[#06231A]">

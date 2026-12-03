@@ -131,7 +131,7 @@ export function DossierView({ scope }: { scope: string | null }) {
       <header className="photo-surface photo-hills relative overflow-hidden rounded-3xl p-6 text-white shadow-md sm:p-8">
         <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
         <p className="relative text-xs font-bold uppercase tracking-wider text-white/90">{t(levelKey(u.level))} · {t("code")} {u.scope_code}</p>
-        <h1 className="relative mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{title}</h1>
+        <h1 className="relative mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">{title}</h1>
         <p className="relative mt-3 text-sm text-white/85">{t("as_of")}: {asOf}</p>
       </header>
 

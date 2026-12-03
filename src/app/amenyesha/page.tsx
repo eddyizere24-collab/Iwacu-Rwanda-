@@ -148,7 +148,7 @@ export default function NotificationArchivePage() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FAD201]">
               IWACU RWANDA
             </p>
-            <h1 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            <h1 className="font-display text-2xl font-semibold leading-tight text-white sm:text-4xl">
               Amamenyesha yawe
             </h1>
           </div>

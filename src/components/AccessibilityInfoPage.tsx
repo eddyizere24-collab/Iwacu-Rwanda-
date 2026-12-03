@@ -176,7 +176,7 @@ export function AccessibilityInfoPage() {
       <header className="photo-surface photo-hills relative overflow-hidden rounded-[28px] p-6 shadow-[0_18px_48px_rgba(6,35,26,0.18)] sm:p-10">
         <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
         <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#FAD201]">{text.eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-5xl">{text.title}</h1>
+        <h1 className="mt-3 max-w-3xl text-2xl font-extrabold leading-tight text-white sm:text-4xl">{text.title}</h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/95 sm:text-base">{text.intro}</p>
       </header>
 

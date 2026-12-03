@@ -36,8 +36,8 @@ export function LocationButton({
         aria-busy={isLoading}
         aria-label={label}
         className={`
-          group relative inline-flex min-h-[40px] w-full max-w-[250px] items-center justify-center gap-2
-          rounded-full px-4 py-2 text-[13px] font-bold text-[#06231A]
+          group relative inline-flex min-h-[44px] w-full max-w-[260px] items-center justify-center gap-2
+          rounded-full px-4 py-2 text-sm font-bold text-[#06231A]
           bg-[#FAD201]
           shadow-[0_4px_12px_rgba(6,35,26,0.16)]
           transition-all duration-300
@@ -56,7 +56,7 @@ export function LocationButton({
           </div>
         )}
 
-        <span className="tracking-tight text-[#06231A] text-[13px] sm:text-[13px]">
+        <span className="tracking-tight text-[#06231A] text-sm">
           {label}
         </span>
       </button>

@@ -197,7 +197,7 @@ export default async function LeaderProfilePage({ params }: PageProps) {
           )}
 
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            <h1 className="font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">
+            <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">
               {leader.display_name}
             </h1>
             <p className="mt-1 text-base text-white/95">

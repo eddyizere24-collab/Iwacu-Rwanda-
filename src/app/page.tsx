@@ -287,7 +287,7 @@ export default function HomePage() {
               }} />
             </div>
             <details id="iwacu-village-list-picker" tabIndex={-1} className="scroll-mt-24 rounded-2xl border border-white/60 bg-white/95 p-3 text-left shadow-lg">
-              <summary className="cursor-pointer min-h-[40px] py-2 text-[13px] font-semibold">
+              <summary className="cursor-pointer min-h-[40px] py-2 text-sm font-semibold">
                 Si hano? Hindura (gukosora aho hantu)
               </summary>
               <div className="mt-3">
@@ -405,11 +405,11 @@ export default function HomePage() {
               </button>
             </div>
             {data.level === "country" && data.hierarchy.country?.name_kiny ? (
-              <h2 className="font-display mt-1 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl">
+              <h2 className="font-display mt-1 text-2xl font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
                 {data.hierarchy.country.name_kiny}
               </h2>
             ) : (displayPlace || activePlace) ? (
-              <h2 className="font-display mt-1 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl">
+              <h2 className="font-display mt-1 text-2xl font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
                 {displayPlace?.name_kiny ?? activePlace?.name_kiny}
               </h2>
             ) : null}

@@ -35,6 +35,20 @@ html {
   }
 }
 
+/* ---------- DESIGN SIZE TOKENS (binding: docs/DESIGN_SIZE_RULES.md) ----------
+   One place for the header and primary-control sizes. Change the rules page first, then these. */
+:root {
+  --iwacu-header-h: 52px;
+  --iwacu-header-h-md: 56px;
+  --iwacu-header-icon: 18px;
+  --iwacu-header-hit: 40px;
+  --iwacu-primary-btn-h: 44px;
+  --iwacu-secondary-btn-h: 40px;
+  --iwacu-title-phone: 1.375rem;
+  --iwacu-title-desktop: 2rem;
+  --iwacu-subtitle-phone: 0.9375rem;
+}
+
 /*
  * CHANGED 2026-11-06 CLAUDE: photo-led design system (real Rwandan photographs, self-hosted in
  * /public/images, no blur filters on full-screen layers). Replaces the remote hotlinked hills +
@@ -792,7 +806,7 @@ body {
 }
 
 .iwacu-header > div {
-  min-height: 52px;
+  min-height: var(--iwacu-header-h);
 }
 
 .iwacu-brand-link {
@@ -809,10 +823,10 @@ body {
 .iwacu-header-control {
   box-sizing: border-box;
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
-  min-width: 36px;
+  width: var(--iwacu-header-hit);
+  height: var(--iwacu-header-hit);
+  min-height: var(--iwacu-header-hit);
+  min-width: var(--iwacu-header-hit);
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -835,14 +849,14 @@ body {
 }
 
 .iwacu-hero-title-main {
-  font-size: clamp(1.1rem, 2.8vw, 1.6rem);
+  font-size: clamp(var(--iwacu-title-phone), 4.4vw, var(--iwacu-title-desktop));
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
 
 .iwacu-hero-title-accent {
-  font-size: clamp(0.8125rem, 1.5vw, 0.9375rem);
-  line-height: 1.4;
+  font-size: clamp(var(--iwacu-subtitle-phone), 1.6vw, 1.0625rem);
+  line-height: 1.45;
 }
 
 @media (max-width: 380px) {
@@ -856,10 +870,10 @@ body {
   }
 
   .iwacu-header-control {
-    min-height: 34px;
-    min-width: 34px;
-    width: 34px;
-    height: 34px;
+    min-height: 36px;
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
   }
 
   #main-content .photo-surface {
@@ -873,6 +887,6 @@ body {
 
 @media (min-width: 768px) {
   .iwacu-header > div {
-    min-height: 56px;
+    min-height: var(--iwacu-header-h-md);
   }
 }
