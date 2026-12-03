@@ -638,7 +638,8 @@ export async function runAssistant(request: AssistantRequest, dependencies: Assi
     });
     // Genocide-history answers stay exactly as reviewed and source-bound: a model never rewrites them.
     if (
-      knowledge.topic === "rwanda_official_history"
+      knowledge.topic === "president"
+      || knowledge.topic === "rwanda_official_history"
       || knowledge.topic === "kwibuka"
       || knowledge.topic.startsWith("genocide_")
     ) return deterministicReply;

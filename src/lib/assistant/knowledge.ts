@@ -2,8 +2,9 @@ import type { AssistantSource } from "./contracts";
 import { getSiteExplainerReply, isSiteExplainerTopic, resolveSiteExplainerTopic, type SiteExplainerTopic } from "./site-explainer";
 import { getRwandaHistoryReply, isRwandaHistoryTopic, resolveRwandaHistoryTopic, type RwandaHistoryTopic } from "./history-knowledge";
 import { getKigaliKnowledgeReply } from "./kigali-knowledge";
+import { getPresidentKnowledgeReply, resolvePresidentSubtopic } from "./president-knowledge";
 
-export type KnowledgeTopic = "iwacu_rwanda" | "rwanda" | "kigali" | "nyamasheke" | "rwanda_population" | "rwanda_geography" | "rwanda_languages" | "rwanda_symbols" | "rwanda_governance" | "rwanda_parliament" | "rwanda_basics" | "rwanda_culture" | RwandaHistoryTopic | SiteExplainerTopic;
+export type KnowledgeTopic = "iwacu_rwanda" | "rwanda" | "kigali" | "nyamasheke" | "rwanda_population" | "rwanda_geography" | "rwanda_languages" | "rwanda_symbols" | "rwanda_governance" | "rwanda_parliament" | "rwanda_basics" | "rwanda_culture" | "president" | RwandaHistoryTopic | SiteExplainerTopic;
 export type KnowledgeLanguage = "rw" | "en" | "fr";
 
 export interface CuratedKnowledgeReply {
@@ -90,6 +91,8 @@ export function resolveKnowledgeTopic(query: string, previousTopic?: KnowledgeTo
   // Questions about how the website itself works (location, leaders' data, privacy, accuracy...).
   const siteTopic = resolveSiteExplainerTopic(query);
   if (siteTopic) return siteTopic;
+  // The President himself: reviewed, source-bound answers (profile, family, struggle, elections, roles, official contacts).
+  if (resolvePresidentSubtopic(query, previousTopic)) return "president";
   const historyTopic = resolveRwandaHistoryTopic(query, isRwandaHistoryTopic(previousTopic) ? previousTopic : null);
   if (historyTopic) return historyTopic;
   const subject = questionSubject(value);
@@ -124,6 +127,11 @@ export function getCuratedKnowledgeReply(topic: KnowledgeTopic, query: string): 
     return { topic: history.topic, answer: history.answer, confidenceLabel: history.confidenceLabel, sources: history.sources, suggestions: history.suggestions };
   }
   if (topic === "kigali") return getKigaliKnowledgeReply(query);
+  if (topic === "president") {
+    const subtopic = resolvePresidentSubtopic(query, "president") ?? "profile";
+    const president = getPresidentKnowledgeReply(subtopic, query);
+    return { topic: "president", answer: president.answer, confidenceLabel: president.confidenceLabel, sources: president.sources, suggestions: president.suggestions };
+  }
   const language = languageOf(query);
   const value = normalize(query);
   if (topic === "iwacu_rwanda") {

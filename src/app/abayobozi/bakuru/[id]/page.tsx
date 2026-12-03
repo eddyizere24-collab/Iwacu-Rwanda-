@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Phone, Mail, UserRound } from "lucide-react";
 import { cookies } from "next/headers";
 import { normalizeLocale } from "@/lib/i18n";
+import { PRESIDENT_OFFICIAL_LINKS, presidentProfileSections } from "@/lib/assistant/president-knowledge";
 import { VERIFIED_CONTACTS, VERIFIED_ON, allSeniorLeaders, seniorLeaderById } from "@/lib/leaders/senior-leaders";
 
 // Profile of the President and of the head of a province (or the City of Kigali): same look as a district leader's page.
@@ -42,6 +43,15 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
   const lang = locale === "en" ? "en" : locale === "fr" ? "fr" : "rw";
   const initials = leader.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase();
   const contacts = VERIFIED_CONTACTS[leader.id] ?? [];
+  const isPresident = leader.id === "rwanda-president";
+  const presidentSections = isPresident ? presidentProfileSections() : [];
+  const officeLabel = { rw: "Aho akorera", en: "Office", fr: "Bureau" }[lang];
+  const officeText = "Village Urugwiro, Kacyiru, Kigali";
+  const noContactNote = {
+    rw: "Nimero ya telefone na email by'ibiro ntibitangazwa ku mbuga zemewe, ni yo mpamvu bitagaragara hano.",
+    en: "The office telephone number and email are not published on the official sites, so none is shown here.",
+    fr: "Le téléphone et l'e-mail du bureau ne sont pas publiés sur les sites officiels ; aucun n'est donc affiché.",
+  }[lang];
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
@@ -81,18 +91,35 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-5 p-5 sm:p-6">
+          {isPresident ? (
+            <>
+              {presidentSections.map((section) => (
+                <section key={section.id}>
+                  <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{section.title[lang]}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">{section.text[lang]}</p>
+                </section>
+              ))}
+              <section>
+                <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{officeLabel}</h2>
+                <p className="mt-2 text-sm text-foreground">{officeText}</p>
+              </section>
+            </>
+          ) : (
+            <>
           <section>
             <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Amasaha y&apos;akazi</h2>
             <Bars widths={["45%"]} />
           </section>
-          <section>
+              <section>
             <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Imihigo</h2>
             <Bars widths={["90%", "75%", "60%"]} />
           </section>
-          <section>
+              <section>
             <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Ibiografi</h2>
             <Bars widths={["95%", "85%", "70%", "40%"]} />
           </section>
+            </>
+          )}
           <section>
             <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Aho wahamagara</h2>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -106,6 +133,20 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
                   {contact.label}
                 </a>
               ))}
+              {isPresident
+                ? PRESIDENT_OFFICIAL_LINKS.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                      {link.label}
+                    </a>
+                  ))
+                : null}
               <a
                 href={leader.sourceUrl}
                 target="_blank"
@@ -116,6 +157,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
                 Urubuga rwemewe
               </a>
             </div>
+            {isPresident ? <p className="mt-2 text-[11px] text-muted-foreground">{noContactNote}</p> : null}
           </section>
         </div>
       </article>

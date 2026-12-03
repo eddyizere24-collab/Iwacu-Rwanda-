@@ -32,6 +32,7 @@ export const NATIONAL_LEADER: SeniorLeaderCard = {
   photo: "/leaders/rwanda-president.jpg",
   thumb: "/leaders/rwanda-president-thumb.jpg",
   sourceUrl: "https://www.gov.rw/president",
+  verifiedOn: "2026-12-03",
 };
 
 export const REGIONAL_LEADERS: Readonly<Record<string, SeniorLeaderCard>> = {
