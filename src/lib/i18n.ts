@@ -2190,3 +2190,33 @@ Object.assign(fr, {
   "Serivisi za leta, hamwe": "Les services publics, au même endroit",
   "Serivisi z'abaturage zizongerwamo uko tugenda twubaka, ngo buri wese azibone ahantu hamwe.": "Les services aux citoyens seront ajoutés au fil de la construction, pour que chacun les trouve au même endroit.",
 });
+
+Object.assign(en, {
+  "Inzego z'igihugu": "National institutions",
+  "Abayobozi bawe, hafi yawe.": "Your leaders, close to you.",
+  "Menya aho uri, ubone abayobozi kuva ku Mudugudu kugeza ku Karere. Ubu birakora.": "Find where you are and see your leaders from the village to the district. This works today.",
+  "Mituweli mu ntoki zawe.": "Your Mutuelle de Santé, in your hands.",
+  "Kwishyura mituweli no kureba uko uhagaze bizaba byoroshye nko kohereza ubutumwa. Telefone yawe gusa.": "Paying your Mutuelle de Santé and checking your status will be as easy as sending a message. Just your phone.",
+  "Serivisi za leta, intambwe ku yindi.": "Government services, step by step.",
+  "Tuzagufasha kwikorera serivisi za Irembo utavunitse, uyobowe mu Kinyarwanda.": "We will help you complete Irembo services yourself, guided in Kinyarwanda.",
+  "Amategeko asobanutse.": "Laws, made clear.",
+  "Kuva ku Mudugudu ukagera ku Gihugu.": "From the village to the country.",
+  "Menya uko inzego zikurikirana, n'icyo buri rwego rukora.": "Learn how the levels follow each other and what each one does.",
+  "Serivisi zose, hamwe": "All services, together",
+  "Leta mu kiganza cyawe.": "Government in the palm of your hand.",
+});
+
+Object.assign(fr, {
+  "Inzego z'igihugu": "Institutions nationales",
+  "Abayobozi bawe, hafi yawe.": "Vos dirigeants, près de vous.",
+  "Menya aho uri, ubone abayobozi kuva ku Mudugudu kugeza ku Karere. Ubu birakora.": "Trouvez où vous êtes et voyez vos dirigeants du village au district. Cela fonctionne dès aujourd'hui.",
+  "Mituweli mu ntoki zawe.": "Votre Mutuelle de Santé, entre vos mains.",
+  "Kwishyura mituweli no kureba uko uhagaze bizaba byoroshye nko kohereza ubutumwa. Telefone yawe gusa.": "Payer votre Mutuelle de Santé et vérifier votre situation sera aussi simple qu'envoyer un message. Votre téléphone suffit.",
+  "Serivisi za leta, intambwe ku yindi.": "Les services publics, pas à pas.",
+  "Tuzagufasha kwikorera serivisi za Irembo utavunitse, uyobowe mu Kinyarwanda.": "Nous vous aiderons à réaliser vous-même les services Irembo, guidé en kinyarwanda.",
+  "Amategeko asobanutse.": "Les lois, en clair.",
+  "Kuva ku Mudugudu ukagera ku Gihugu.": "Du village au pays.",
+  "Menya uko inzego zikurikirana, n'icyo buri rwego rukora.": "Découvrez comment les niveaux s'enchaînent et ce que fait chacun.",
+  "Serivisi zose, hamwe": "Tous les services, ensemble",
+  "Leta mu kiganza cyawe.": "L'État au creux de la main.",
+});

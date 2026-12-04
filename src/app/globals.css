@@ -955,75 +955,165 @@ body {
   background-size: auto, 104px 104px, auto;
 }
 
-/* Government-services showcase (home page, middle). Slides alternate green and yellow and cross-fade.
-   Imigongo lines sit on the slide surfaces; the arrow and pause buttons stay bare (no pattern behind them). */
-.iwacu-showcase-stage {
+/* Government-services showcase (home page, middle). Each slide opens from the centre as an Imigongo diamond.
+   Imigongo lines sit on the slide surface; there are no buttons, boxes or badges. */
+.iwacu-gs-stage {
+  position: relative;
   display: grid;
 }
-.iwacu-showcase-slide {
+.iwacu-gs-slide {
   grid-area: 1 / 1;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 9.5rem;
-  padding: 1rem;
-  opacity: 0;
+  min-height: 13.5rem;
+  padding: 1.25rem 1.1rem 2rem;
   visibility: hidden;
-  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
-.iwacu-showcase-slide[data-active="true"] {
-  opacity: 1;
+.iwacu-gs-slide[data-state="previous"] {
   visibility: visible;
-  transition: opacity 0.7s ease, visibility 0s;
+  z-index: 1;
 }
-.iwacu-showcase-label {
+.iwacu-gs-slide[data-state="active"] {
+  visibility: visible;
+  z-index: 2;
+  animation: iwacu-gs-open 1s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+@keyframes iwacu-gs-open {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
+}
+.iwacu-gs-copy {
+  min-width: 0;
+  flex: 1;
+}
+.iwacu-gs-label {
   font-size: 0.6875rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.iwacu-showcase-green {
+.iwacu-gs-green {
   color: #ffffff;
   background-color: #174a31;
-  background-image: linear-gradient(rgba(23, 74, 49, 0.8), rgba(23, 74, 49, 0.8)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='.62'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23FAD201' fill-opacity='.38'/%3E%3C/svg%3E");
+  background-image: linear-gradient(rgba(23, 74, 49, 0.78), rgba(23, 74, 49, 0.78)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='.62'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23FAD201' fill-opacity='.38'/%3E%3C/svg%3E");
   background-size: auto, 104px 104px;
 }
-.iwacu-showcase-green .iwacu-showcase-label {
-  color: #FAD201;
-}
-.iwacu-showcase-yellow {
+.iwacu-gs-green .iwacu-gs-label { color: #FAD201; }
+.iwacu-gs-yellow {
   color: #10261C;
   background-color: #FAD201;
-  background-image: linear-gradient(rgba(250, 210, 1, 0.84), rgba(250, 210, 1, 0.84)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23174a31' stroke-width='1.1' stroke-opacity='.6'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23174a31' fill-opacity='.22'/%3E%3C/svg%3E");
+  background-image: linear-gradient(rgba(250, 210, 1, 0.82), rgba(250, 210, 1, 0.82)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23174a31' stroke-width='1.1' stroke-opacity='.6'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23174a31' fill-opacity='.22'/%3E%3C/svg%3E");
   background-size: auto, 104px 104px;
 }
-.iwacu-showcase-yellow .iwacu-showcase-label {
-  color: #174a31;
-}
-.iwacu-showcase-controls {
+.iwacu-gs-yellow .iwacu-gs-label { color: #174a31; }
+
+/* Emblem: an Imigongo diamond frame around a service symbol. */
+.iwacu-gs-emblem {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0.5rem 0 1rem;
-  min-height: 40px;
-  transition: background-color 0.7s ease;
-}
-[data-tone="green"] > .iwacu-showcase-controls {
-  color: #ffffff;
-  background-color: #174a31;
-}
-[data-tone="yellow"] > .iwacu-showcase-controls {
-  color: #10261C;
-  background-color: #FAD201;
-}
-.iwacu-showcase-btn {
-  display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: transparent;
-  color: inherit;
+  width: 5.25rem;
+  height: 5.25rem;
+}
+.iwacu-gs-diamond,
+.iwacu-gs-ring {
+  position: absolute;
+  inset: 0.9rem;
+  border: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.iwacu-gs-ring {
+  opacity: 0.45;
+  animation: iwacu-gs-breathe 3.2s ease-in-out infinite;
+}
+@keyframes iwacu-gs-breathe {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.5; }
+  50% { transform: rotate(45deg) scale(1.28); opacity: 0.08; }
+}
+.iwacu-gs-icon {
+  position: relative;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.iwacu-gs-dots {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 0.7rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.iwacu-gs-dots span {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.55;
+  transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+.iwacu-gs-dots span[data-on="true"] {
+  background-color: currentColor;
+  opacity: 1;
+}
+[data-tone="green"] .iwacu-gs-dots { color: #FAD201; }
+[data-tone="yellow"] .iwacu-gs-dots { color: #174a31; }
+
+/* Running strip of institution names: plain text, solid bar, no pattern. */
+.iwacu-gs-foot {
+  overflow: hidden;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.9s ease, color 0.9s ease;
+}
+.iwacu-gs-window {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+[data-tone="green"] .iwacu-gs-foot { background-color: #103b32; color: #ffffff; }
+[data-tone="yellow"] .iwacu-gs-foot { background-color: #e6bd00; color: #10261C; }
+.iwacu-gs-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: iwacu-gs-run 42s linear infinite;
+}
+.iwacu-gs:hover .iwacu-gs-track,
+.iwacu-gs:active .iwacu-gs-track {
+  animation-play-state: paused;
+}
+@keyframes iwacu-gs-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.iwacu-gs-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-left: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.iwacu-gs-sep {
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  opacity: 0.7;
+  transform: rotate(45deg);
+}
+@media (min-width: 640px) {
+  .iwacu-gs-slide { min-height: 14rem; padding: 1.5rem 1.75rem 2.25rem; }
+  .iwacu-gs-emblem { width: 7rem; height: 7rem; }
+  .iwacu-gs-diamond, .iwacu-gs-ring { inset: 1.25rem; }
+  .iwacu-gs-icon { width: 2.4rem; height: 2.4rem; }
+  .iwacu-gs-dots { left: 1.75rem; }
 }
