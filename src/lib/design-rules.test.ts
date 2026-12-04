@@ -99,3 +99,14 @@ test("every button and link gets a 40px hit area, not more", () => {
   const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
   assert.ok(/button,\s*\[role="button"\],\s*a \{\s*min-height: 40px;\s*min-width: 40px;/.test(css));
 });
+
+test("home page: government showcase replaces the notification card", () => {
+  const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+  const showcase = readFileSync(join(process.cwd(), "src/components/GovServicesShowcase.tsx"), "utf8");
+  const notifications = readFileSync(join(process.cwd(), "src/components/LocationChangeNotifications.tsx"), "utf8");
+  assert.ok(page.includes("<GovServicesShowcase />"));
+  assert.ok(!notifications.includes("Ubutumwa bw'aho uri n'imbibi z'imidugudu\"</h2>") && !/<section/.test(notifications), "notification card must not render");
+  assert.match(showcase, /Biraza vuba/);
+  assert.match(showcase, /prefers-reduced-motion/);
+  assert.match(showcase, /Hagarika/);
+});

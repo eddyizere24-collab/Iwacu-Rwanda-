@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, BellRing } from "lucide-react";
 import type { LocateSuccess } from "@/types/location";
 import type { LocationStatus } from "@/hooks/useLocation";
 import {
@@ -249,7 +248,7 @@ export function LocationChangeNotifications({
 }: LocationChangeNotificationsProps) {
   const { locale } = useI18n();
   const [permission, setPermission] = useState<PermissionState>("default");
-  const [notice, setNotice] = useState("");
+  const [, setNotice] = useState("");
   const permissionGranted = permission === "granted";
   const target = useMemo(() => getLocationNotificationTarget(data), [data]);
 
@@ -513,27 +512,7 @@ export function LocationChangeNotifications({
     })();
   }, [data, status, isLastKnown, permissionGranted, locale]);
 
-  return (
-    <section
-      aria-label="Kumenyeshwa impinduka z'aho uri"
-      className="mx-auto my-3 flex max-w-3xl items-start gap-3 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 text-left shadow-sm"
-    >
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
-        {permissionGranted ? <BellRing className="h-5 w-5" aria-hidden /> : permission === "denied" ? <BellOff className="h-5 w-5" aria-hidden /> : <Bell className="h-5 w-5" aria-hidden />}
-      </span>
-      <div className="min-w-0">
-        <h2 className="text-sm font-bold text-slate-900">Ubutumwa bw'aho uri n'imbibi z'imidugudu</h2>
-        <p className="mt-1 text-xs leading-normal text-slate-600">
-          {permission === "unsupported"
-            ? "Iyi browser ntiyemera system notifications. Gerageza Chrome igezweho kuri HTTPS."
-            : permission === "denied"
-              ? "Chrome yahagaritse ubutumwa bwa IWACU. Bihindurire muri Site settings → Notifications."
-              : permissionGranted
-                ? "Bikora. Uzakira ikaze, imburi zo hafi y'imbibi, no kumenyeshwa aho winjiye igihe GPS ikomeje gutanga amakuru."
-                : "Ku nshuro ya mbere ukanda Emera, Chrome izakubaza niba IWACU yemerewe kukwoherereza ubutumwa."}
-        </p>
-        {notice && <p role="status" aria-live="polite" className="mt-2 text-xs font-medium text-amber-800">{notice}</p>}
-      </div>
-    </section>
-  );
+  // The monitoring above keeps running, but the home page no longer shows a card for it (owner order 2026-12-04).
+  // The notification page (/amenyesha) is reached from the bell in the header.
+  return null;
 }

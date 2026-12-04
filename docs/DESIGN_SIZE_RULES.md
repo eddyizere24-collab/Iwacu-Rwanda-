@@ -79,3 +79,10 @@ Tailwind mapping: `text-xs` 12 · `text-sm` 14 · `text-base` 16 · `text-lg` 18
 2. Before you publish, look at the page at 360 px and at 1920 px.
 3. Keep the existing layout and wording; no extra explanatory or marketing text.
 4. `npm run test:design` must pass. It blocks bare 30 px+ headings, new text under 11 px, and missing tokens.
+
+## Government-services showcase (home page, middle)
+
+- Component `GovServicesShowcase` sits in the middle of the home page (shown while no result is open). It replaces the old "Ubutumwa bw'aho uri" notification card, which must not come back on the home page (the bell in the header opens /amenyesha).
+- Slides alternate green and yellow with a slow cross-fade; title 20px, text 14px, label 11px capitals. Imigongo lines sit on the slide surface only; the control strip (previous, pause, next) is a solid bar with bare 40px buttons.
+- Truth rule: a service that is not built yet is labelled "Biraza vuba" and written in the future tense ("Tuzagufasha..."). Never write that a service works until it does.
+- Logos: `slide.logo` is a slot for an official logo file the owner supplies (put in `/public/brand/gov/`); never fetch logos from the web.

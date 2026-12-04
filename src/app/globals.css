@@ -954,3 +954,76 @@ body {
   background-image: linear-gradient(rgba(13, 77, 53, 0.55), rgba(16, 59, 50, 0.72)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='.62'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23FAD201' fill-opacity='.38'/%3E%3C/svg%3E"), linear-gradient(to bottom right, #0d4d35, #174a31, #103b32);
   background-size: auto, 104px 104px, auto;
 }
+
+/* Government-services showcase (home page, middle). Slides alternate green and yellow and cross-fade.
+   Imigongo lines sit on the slide surfaces; the arrow and pause buttons stay bare (no pattern behind them). */
+.iwacu-showcase-stage {
+  display: grid;
+}
+.iwacu-showcase-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 9.5rem;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+}
+.iwacu-showcase-slide[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.7s ease, visibility 0s;
+}
+.iwacu-showcase-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.iwacu-showcase-green {
+  color: #ffffff;
+  background-color: #174a31;
+  background-image: linear-gradient(rgba(23, 74, 49, 0.8), rgba(23, 74, 49, 0.8)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1' stroke-opacity='.62'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23FAD201' fill-opacity='.38'/%3E%3C/svg%3E");
+  background-size: auto, 104px 104px;
+}
+.iwacu-showcase-green .iwacu-showcase-label {
+  color: #FAD201;
+}
+.iwacu-showcase-yellow {
+  color: #10261C;
+  background-color: #FAD201;
+  background-image: linear-gradient(rgba(250, 210, 1, 0.84), rgba(250, 210, 1, 0.84)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23174a31' stroke-width='1.1' stroke-opacity='.6'%3E%3Cpath d='M52 3 101 52 52 101 3 52Z M52 19 85 52 52 85 19 52Z'/%3E%3Cpath d='M0 0 26 26 0 52 M104 0 78 26 104 52 M0 104 26 78 0 52 M104 104 78 78 104 52'/%3E%3C/g%3E%3Cpath d='M52 38 66 52 52 66 38 52Z' fill='%23174a31' fill-opacity='.22'/%3E%3C/svg%3E");
+  background-size: auto, 104px 104px;
+}
+.iwacu-showcase-yellow .iwacu-showcase-label {
+  color: #174a31;
+}
+.iwacu-showcase-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem 0 1rem;
+  min-height: 40px;
+  transition: background-color 0.7s ease;
+}
+[data-tone="green"] > .iwacu-showcase-controls {
+  color: #ffffff;
+  background-color: #174a31;
+}
+[data-tone="yellow"] > .iwacu-showcase-controls {
+  color: #10261C;
+  background-color: #FAD201;
+}
+.iwacu-showcase-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
