@@ -15,7 +15,7 @@ type Case = {
 const STATUSES = ["open", "new", "reviewing", "resolved", "rejected"] as const;
 const PAGE = 20;
 const TONE: Record<string, string> = {
-  new: "bg-[#fdf3c2] text-[#6b5600]", reviewing: "bg-[#dff2fb] text-[#0a6d96]", resolved: "bg-[#e3ede4] text-[#20603D]", rejected: "bg-muted text-muted-foreground",
+  new: "text-[#6b5600]", reviewing: "text-[#0a6d96]", resolved: "text-[#20603D]", rejected: "text-muted-foreground",
 };
 
 function CasesInner() {
@@ -79,7 +79,7 @@ function CasesInner() {
           <li key={c.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wide text-[#20603D]">{t(("cat_" + c.category) as Key)}</span>
-              <span className={"rounded-full px-3 py-1 text-xs font-bold " + (TONE[c.status] ?? TONE.new)}>{t(("cs_" + c.status) as Key)}</span>
+              <span className={"text-xs font-bold " + (TONE[c.status] ?? TONE.new)}>{t(("cs_" + c.status) as Key)}</span>
               <span className="ml-auto text-xs text-muted-foreground">{when(c.created_at)}</span>
             </div>
             <p className="mt-3 whitespace-pre-wrap text-base leading-normal text-foreground">{c.message}</p>

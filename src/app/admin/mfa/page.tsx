@@ -186,7 +186,7 @@ export default function AdminMfaPage() {
       <section className="w-full max-w-md rounded-2xl border border-sky-100 bg-card p-4 shadow-lg dark:border-sky-900 sm:p-9">
         <div className="mb-6 flex flex-col items-center text-center">
           <RwandanSun size={48} glow />
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#00A3E0]/15 px-3 py-1 text-[11px] font-bold text-[#00A3E0]">
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#00A3E0]">
             <ShieldCheck className="h-3.5 w-3.5" /> IWACU RWANDA · SECURITY
           </span>
           <h1 className="mt-3 text-xl font-extrabold text-foreground">Kwemeza umutekano wa konti</h1>

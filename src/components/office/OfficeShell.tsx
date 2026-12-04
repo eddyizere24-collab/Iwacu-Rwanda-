@@ -104,7 +104,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
                   className={"flex min-h-[44px] shrink-0 items-center gap-3 rounded-xl px-4 text-base font-bold transition " + (active ? "bg-[#20603D] text-white" : "bg-card text-foreground hover:bg-muted md:bg-transparent")}>
                   <Icon className="h-5 w-5" />
                   <span>{t(key)}</span>
-                  {key === "nav_messages" && unread > 0 && <span className="rounded-full bg-[#00A3E0] px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}
+                  {key === "nav_messages" && unread > 0 && <span className="text-xs font-bold">({unread})</span>}
                 </Link>
               );
             })}

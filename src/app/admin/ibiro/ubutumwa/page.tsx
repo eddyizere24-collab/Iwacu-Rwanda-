@@ -78,7 +78,7 @@ export default function MessagesPage() {
                 </span>
                 <span className="block truncate text-sm text-muted-foreground">{m.body}</span>
               </span>
-              <span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs font-bold">{m.read_count}/{m.recipients}</span>
+              <span className="shrink-0 text-xs font-bold">{m.read_count}/{m.recipients}</span>
             </button>
           </li>
         ))}

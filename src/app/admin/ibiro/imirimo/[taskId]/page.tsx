@@ -79,7 +79,7 @@ export default function TaskDetailPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href={unitHref(x.scope_code)} className="text-lg font-extrabold text-[#0a6d96] underline underline-offset-2">{x.name}</Link>
                   <span className="text-sm text-muted-foreground">{t(levelKey(x.level))}{x.parent_name ? " · " + x.parent_name : ""}</span>
-                  <span className={"ml-auto rounded-full px-3 py-1 text-xs font-bold " + (x.overdue ? "bg-red-100 text-red-700" : x.status === "approved" ? "bg-[#e3ede4] text-[#20603D]" : "bg-[#dff2fb] text-[#0a6d96]")}>{t(("ts_" + x.status) as Key)}</span>
+                  <span className={"ml-auto text-xs font-bold " + (x.overdue ? "text-red-700" : x.status === "approved" ? "text-[#20603D]" : "text-[#0a6d96]")}>{t(("ts_" + x.status) as Key)}</span>
                 </div>
                 {x.leader_name && <p className="mt-1 text-sm text-muted-foreground">{x.leader_name}</p>}
                 {x.note && <p className="mt-3 whitespace-pre-wrap rounded-xl bg-muted p-3 text-sm">{x.note}</p>}

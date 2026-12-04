@@ -780,7 +780,6 @@ export function AiSearchAssistant({
                 <h2 className="font-display text-base font-extrabold tracking-tight text-white sm:text-xl">
                   {t("Iwacu AI")}
                 </h2>
-                <span className="rounded-full border border-[#FAD201]/50 bg-[#FAD201]/15 px-2 py-0.5 text-[11px] font-extrabold text-[#FFF2A8]">AI</span>
               </div>
               <p className="mt-0.5 text-[11px] leading-snug text-white/85">
                 {t("Baza, ganira, ushake amakuru y'ubuyobozi.")}
@@ -1016,7 +1015,7 @@ export function AiSearchAssistant({
                                     {t(administrativeLevelName(leader.place_level))}: <span data-no-localize="true">{locale === "en" && leader.place_name_eng ? leader.place_name_eng : leader.place_name}</span>
                                   </p>
                                 </div>
-                                <span className="shrink-0 rounded-full bg-[#EAF4EE] px-2 py-1 text-[11px] font-semibold text-[#216243]">
+                                <span className="shrink-0 text-[11px] font-semibold text-[#216243]">
                                   {t("Mu makuru rusange")}
                                 </span>
                               </div>

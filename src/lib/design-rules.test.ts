@@ -56,7 +56,6 @@ test("header icons are bare: no box, border or stripe in the header", () => {
   assert.ok(!header.includes("ribbon-rwanda"));
   const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
   assert.ok(/\.iwacu-header::before \{\s*content: none;/.test(css));
-  assert.ok(/\.iwacu-header::after \{\s*content: none;/.test(css));
   const start = css.lastIndexOf(".iwacu-header-control {", css.indexOf("width: var(--iwacu-header-hit);"));
   const block = css.slice(start, css.indexOf("}", start));
   assert.ok(block.includes("border: 0;") && block.includes("background: transparent;"));
@@ -69,13 +68,31 @@ test("header uses the accessibility figure and the microphone, not the eye or au
   assert.ok(agent.includes("<Mic className=\"relative") && !agent.includes("<AudioLines"));
 });
 
-test("no decorative ornaments: ribbons, lattice patterns, sun glow", () => {
+test("Imigongo background stays on surfaces, never behind controls; no stripes", () => {
   for (const file of files) {
     assert.ok(!readFileSync(file, "utf8").includes('className="ribbon-rwanda'), `${file} has a ribbon stripe`);
   }
   const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
-  assert.ok(!css.includes("svg+xml"), "pattern backgrounds are not allowed");
+  assert.ok(css.includes("svg+xml"), "the Imigongo background is the site's identity and must stay");
   assert.ok(/\.ribbon-rwanda \{\s*display: none !important;/.test(css));
+  assert.ok(css.includes(':where(:not(button, a, input, textarea, select, label, [role="button"]'), "controls must be excluded from the pattern");
+  assert.ok(/\.iwacu-header::after \{\s*content: "";/.test(css), "header carries the pattern");
+});
+
+test("no pill badges: status labels are plain text", () => {
+  const offenders: string[] = [];
+  for (const file of files) {
+    readFileSync(file, "utf8").split("\n").forEach((line, index) => {
+      if (/<span[^>]*className=[^>]*rounded-full[^>]*(px-2|px-3)[^>]*(py-0\.5|py-1)/.test(line)) offenders.push(`${file}:${index + 1}`);
+    });
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("the header map icon is the outline of Rwanda", () => {
+  const header = readFileSync(join(ROOT, "src/components/AppHeader.tsx"), "utf8");
+  assert.ok(header.includes("RwandaMapIcon"));
+  assert.ok(existsSync(join(ROOT, "src/components/icons/RwandaMapIcon.tsx")));
 });
 
 test("every button and link gets a 40px hit area, not more", () => {

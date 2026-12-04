@@ -465,7 +465,7 @@ export function IkaritaMap() {
       if (!document.getElementById("iwacu-village-label-style")) {
         const style = document.createElement("style");
         style.id = "iwacu-village-label-style";
-        style.textContent = ".iwacu-village-label{border:1px solid rgba(32,96,61,.35);border-radius:4px;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.18);color:#17492d;font-size:10px;font-weight:700;line-height:1.2;padding:1px 3px;white-space:nowrap}.iwacu-village-label:before{display:none}.iwacu-area-label{border:0;border-radius:999px;background:rgba(23,74,49,.92);color:#fff;font-size:10px;font-weight:700;line-height:1.2;padding:2px 7px;white-space:nowrap}.iwacu-area-label:before{display:none}";
+        style.textContent = ".iwacu-village-label,.iwacu-area-label{border:0;border-radius:0;background:transparent;box-shadow:none;color:#17492d;font-size:11px;font-weight:700;line-height:1.2;padding:0;white-space:nowrap;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff}.iwacu-village-label:before,.iwacu-area-label:before{display:none}.iwacu-area-label{font-size:12px;font-weight:800}";
         document.head.appendChild(style);
       }
       const map = L.map(containerRef.current, {
@@ -797,7 +797,7 @@ export function IkaritaMap() {
     : "";
 
   return (
-    <div className="relative h-[calc(100dvh-68px)] min-h-[460px] w-full overflow-hidden bg-[#dfe9e1]">
+    <div className="iwacu-map-ui relative h-[calc(100dvh-60px)] min-h-[420px] w-full overflow-hidden bg-[#dfe9e1]">
       <div ref={containerRef} className="absolute inset-0 z-0" aria-label={t("Ikarita ya IWACU RWANDA")} role="application" />
 
       {/* Search */}
@@ -842,7 +842,7 @@ export function IkaritaMap() {
       </div>
 
       {/* Controls */}
-      <div className="absolute right-3 top-[132px] z-[1000] flex flex-col gap-2">
+      <div className="absolute right-3 top-[100px] z-[1000] flex flex-col gap-2">
         <button
           id="ikarita-planner"
           type="button"
@@ -850,9 +850,9 @@ export function IkaritaMap() {
           disabled={status !== "ready"}
           aria-label={t("Inzira n'igihe")}
           title={t("Inzira n'igihe")}
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAD201] text-[#10261C] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f0c800] disabled:opacity-60"
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-lg bg-[#FAD201] text-[#10261C] shadow-[0_1px_5px_rgba(6,35,26,0.35)] hover:bg-[#f0c800] disabled:opacity-60"
         >
-          <RouteIcon className="h-5 w-5" aria-hidden />
+          <RouteIcon className="h-[18px] w-[18px]" aria-hidden />
         </button>
         <button
           id="ikarita-locate"
@@ -861,9 +861,9 @@ export function IkaritaMap() {
           disabled={locating || status !== "ready"}
           aria-label={t("Menya aho ndi")}
           title={t("Menya aho ndi")}
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0A6FA3] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2] disabled:opacity-60"
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-lg bg-white text-[#0A6FA3] shadow-[0_1px_5px_rgba(6,35,26,0.35)] hover:bg-[#f1f6f2] disabled:opacity-60"
         >
-          {locating ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Crosshair className="h-5 w-5" aria-hidden />}
+          {locating ? <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden /> : <Crosshair className="h-[18px] w-[18px]" aria-hidden />}
         </button>
         <button
           type="button"
@@ -871,9 +871,9 @@ export function IkaritaMap() {
           aria-pressed={layer === "terrain"}
           aria-label={layer === "street" ? t("Erekana imisozi") : t("Erekana imihanda")}
           title={layer === "street" ? t("Erekana imisozi") : t("Erekana imihanda")}
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#20603D] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2]"
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-lg bg-white text-[#20603D] shadow-[0_1px_5px_rgba(6,35,26,0.35)] hover:bg-[#f1f6f2]"
         >
-          <Layers className="h-5 w-5" aria-hidden />
+          <Layers className="h-[18px] w-[18px]" aria-hidden />
         </button>
       </div>
 
@@ -900,7 +900,7 @@ export function IkaritaMap() {
           <button type="button" onClick={() => startTripTo({ lat: poi.lat, lng: poi.lng, label: poi.name })} className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#FAD201] px-3 text-xs font-bold text-[#10261C] hover:bg-[#f0c800]">
             <RouteIcon className="h-4 w-4" aria-hidden />{t("Genda hano")}
           </button>
-          <button type="button" onClick={clearPoi} aria-label={t("Funga")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#4A5D54] hover:bg-[#eef3ee]">
+          <button type="button" onClick={clearPoi} aria-label={t("Funga")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#4A5D54] hover:bg-[#eef3ee]">
             <X className="h-4 w-4" aria-hidden />
           </button>
         </section>
@@ -910,7 +910,7 @@ export function IkaritaMap() {
       {pickingField && (
         <div role="status" className="absolute inset-x-3 top-2 z-[1001] flex items-center justify-between gap-2 rounded-xl bg-[#FAD201] px-3 py-2 text-sm font-bold text-[#10261C] shadow-lg">
           <span>{pickingField === "origin" ? t("Kanda ku ikarita aho uhagurukira.") : t("Kanda ku ikarita aho ujya.")}</span>
-          <button type="button" onClick={() => { pickingRef.current = null; setPickingField(null); }} className="min-h-[40px] rounded-lg px-3 hover:bg-black/10">{t("Reka")}</button>
+          <button type="button" onClick={() => { pickingRef.current = null; setPickingField(null); }} className="min-h-[34px] rounded-lg px-3 hover:bg-black/10">{t("Reka")}</button>
         </div>
       )}
 
@@ -959,7 +959,7 @@ export function IkaritaMap() {
               <ul className="mt-1 max-h-[42dvh] overflow-y-auto rounded-xl bg-white text-[#10261C] shadow-[0_10px_28px_rgba(6,35,26,0.3)]" role="listbox" aria-label={t("Ahantu habonetse")}>
                 {fieldSuggestions.map((item) => (
                   <li key={item.scope_code} role="option" aria-selected="false">
-                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => void chooseFieldPlace(activeField, item)} className="flex min-h-[44px] w-full flex-col items-start justify-center px-3 py-1 text-left hover:bg-[#f1f6f2]">
+                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => void chooseFieldPlace(activeField, item)} className="flex min-h-[36px] w-full flex-col items-start justify-center px-3 py-1 text-left hover:bg-[#f1f6f2]">
                       <span className="text-[13px] font-bold">{displayName(item, locale)} <span className="text-[11px] font-semibold uppercase tracking-wide text-[#20603D]">{t(badge(item))}</span></span>
                       {!isPoi(item) && item.full_path && <span className="text-[11px] leading-tight text-[#60746A]">{item.full_path}</span>}
                     </button>
@@ -1060,7 +1060,7 @@ export function IkaritaMap() {
               <>
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wide text-[#FAD201]">{t(levelTitle(place.level))}</p>
-                  <h2 data-no-localize="true" className="font-display text-2xl font-semibold leading-tight">{displayName(place, locale)}</h2>
+                  <h2 data-no-localize="true" className="font-display text-xl font-semibold leading-tight">{displayName(place, locale)}</h2>
                   {place.name_eng && place.name_kiny !== place.name_eng && (
                     <p data-no-localize="true" className="text-sm text-white/80">{locale === "en" ? place.name_kiny : place.name_eng}</p>
                   )}
@@ -1072,12 +1072,12 @@ export function IkaritaMap() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="[&_button]:min-h-[40px]"><ReadAloudButton text={spokenPath} label={t("Soma aho hantu")} /></span>
-                  <button type="button" onClick={() => void share()} className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10">
+                  <span className="[&_button]:min-h-[34px]"><ReadAloudButton text={spokenPath} label={t("Soma aho hantu")} /></span>
+                  <button type="button" onClick={() => void share()} className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-white/40 px-3 text-xs font-semibold text-white hover:bg-white/10">
                     <Share2 className="h-4 w-4" aria-hidden />{t("Sangiza")}
                   </button>
                   {status === "ready" && (
-                    <button type="button" onClick={() => startTrip(place)} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]">
+                    <button type="button" onClick={() => startTrip(place)} className="inline-flex min-h-[34px] items-center gap-2 rounded-full bg-[#FAD201] px-3 text-xs font-bold text-[#10261C] hover:bg-[#f0c800]">
                       <Navigation className="h-4 w-4" aria-hidden />{t("Jya hano")}
                     </button>
                   )}
@@ -1103,7 +1103,7 @@ export function IkaritaMap() {
                       } catch { /* the home page simply opens without the chosen place */ }
                       window.location.assign("/");
                     }}
-                    className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]"
+                    className="flex min-h-[36px] w-full items-center justify-center rounded-xl bg-[#FAD201] px-3 text-xs font-bold text-[#10261C] hover:bg-[#f0c800]"
                   >
                     {t("Koresha aha hantu nk'aho ndi")}
                   </button>
@@ -1114,7 +1114,7 @@ export function IkaritaMap() {
                     <h3 className="mb-1.5 text-sm font-bold">{t(CHILD_LABEL[place.level] ?? "Ahantu")} ({place.children.length})</h3>
                     <div className="flex max-h-[26dvh] flex-wrap gap-2 overflow-y-auto">
                       {place.children.map((child) => (
-                        <button key={child.scope_code} type="button" data-no-localize="true" onClick={() => void selectScope(child.scope_code, true)} className="inline-flex min-h-[40px] items-center rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold hover:bg-white/20">
+                        <button key={child.scope_code} type="button" data-no-localize="true" onClick={() => void selectScope(child.scope_code, true)} className="inline-flex min-h-[34px] items-center rounded-full border border-white/40 bg-white/10 px-3 text-xs font-semibold hover:bg-white/20">
                           {displayName(child, locale)}
                         </button>
                       ))}

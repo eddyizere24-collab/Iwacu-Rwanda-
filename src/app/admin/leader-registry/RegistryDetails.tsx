@@ -426,7 +426,7 @@ export function RegistryDetails({
                 <div className="min-w-0">
                   <p className="text-xs font-semibold">{item.label || item.contact_type}</p>
                   <p className="break-all text-sm">{item.contact_value}</p>
-                  <span className="mt-1 inline-flex rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold">
+                  <span className="mt-1 inline-flex text-[11px] font-bold">
                     {item.visibility === "public" && item.public_approved_at ? "Public · approved" : "Private"}
                   </span>
                 </div>

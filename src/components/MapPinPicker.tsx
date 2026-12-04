@@ -118,7 +118,7 @@ export function MapPinPicker({
       if (!document.getElementById("iwacu-village-label-style")) {
         const style = document.createElement("style");
         style.id = "iwacu-village-label-style";
-        style.textContent = ".iwacu-village-label{border:1px solid rgba(32,96,61,.35);border-radius:4px;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.18);color:#17492d;font-size:10px;font-weight:700;line-height:1.2;padding:1px 3px;white-space:nowrap}.iwacu-village-label:before{display:none}";
+        style.textContent = ".iwacu-village-label{border:0;border-radius:0;background:transparent;box-shadow:none;color:#17492d;font-size:11px;font-weight:700;line-height:1.2;padding:0;white-space:nowrap;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff}.iwacu-village-label:before{display:none}";
         document.head.appendChild(style);
       }
 

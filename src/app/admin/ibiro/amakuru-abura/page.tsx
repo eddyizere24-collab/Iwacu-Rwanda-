@@ -61,7 +61,7 @@ export default function GapsPage() {
                 <p className="text-sm text-muted-foreground">{t(levelKey(a.place_level))} · {a.scope_code}</p>
                 <p className="mt-2 text-sm text-muted-foreground">{t("gap_seen")} {a.occurrences.toLocaleString("rw-RW")} · {when(a.last_seen_at)}</p>
               </div>
-              <span className={"shrink-0 rounded-full px-3 py-1 text-xs font-bold " + (a.status === "new" ? "bg-[#FCE9D7] text-[#8A4710]" : a.status === "reviewing" ? "bg-[#DFF2FB] text-[#0A5B7D]" : "bg-[#E3EDE4] text-[#20603D]")}>
+              <span className={"shrink-0 text-xs font-bold " + (a.status === "new" ? "text-[#8A4710]" : a.status === "reviewing" ? "text-[#0A5B7D]" : "text-[#20603D]")}>
                 {a.status === "new" ? t("gap_new") : a.status === "reviewing" ? t("gap_reviewing") : t("gap_resolved")}
               </span>
             </div>

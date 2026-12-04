@@ -149,7 +149,7 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
         <div className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2">{text}</div>
       )}
       {typeof row.percent === "number" && (
-        <span className="shrink-0 self-start rounded-full bg-[#eef1ec] px-2 py-0.5 text-[11px] font-bold text-[#4A5D54]" title="Ukuntu twizeye aho uri">
+        <span className="shrink-0 self-start text-[11px] font-bold text-[#4A5D54]" title="Ukuntu twizeye aho uri">
           {row.percent}%
         </span>
       )}

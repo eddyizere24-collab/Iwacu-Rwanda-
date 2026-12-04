@@ -42,13 +42,21 @@ Tailwind mapping: `text-xs` 12 · `text-sm` 14 · `text-base` 16 · `text-lg` 18
 - No stripes, ribbons, pattern lines or borders in the header, and none on the home hero. (Owner's order, 2026-12-03: no decorative lines.)
 - Menus (language, etc.): open and close with the same tap, close on an outside tap and on Escape; item height 40, text 13.
 
-## No ornaments (owner's order, 2026-12-03)
-- No decorative stripes, ribbons, lattice/diamond (Imigongo) patterns on cards or panels, glow rings, pulsing suns or blurred halos. Cards and panels are plain surfaces: solid colour, one thin border or a soft shadow.
+## Imigongo, stripes and badges (owner's orders, 2026-12-03 and 2026-12-04)
+- The Imigongo (Kinyarwanda geometric lines) background is REQUIRED. It is the identity of the site. It stays on every card and panel (pale surfaces with green lines, green surfaces such as the header, assistant header and map sheets with faint white lines). Do not remove it, do not add other patterns.
+- It never sits behind a control: buttons, links, inputs, selects, map controls and the yellow action buttons are plain and stand alone (see the exclusion list in `globals.css`; use class `iwacu-bare` to exclude more).
+- No coloured stripes or ribbons (blue/yellow/green lines), no glow rings, no pulsing suns or blurred halos.
+- No badges: no pills, chips or rounded boxes around words (status, "AI", eyebrow labels). Status and labels are plain text, coloured if needed. Buttons keep their shape.
+- Map labels are plain text with a white halo, not boxes.
 - Only functional motion stays (a recording indicator, a loading spinner).
-- The brand logo is used exactly as supplied and stays unchanged.
+- The brand logo is used exactly as supplied and stays unchanged. The header map icon is the outline of Rwanda drawn from the project's own boundary data (`src/components/icons/RwandaMapIcon.tsx`).
+
+## Map and dense overlays
+- On the map screen controls (zoom, route, locate, layers) stand alone: 34 px, white, soft shadow, 18 px icons. Map buttons may be as small as 32 px because they are spaced at least 8 px apart (WCAG 2.2 AA minimum is 24 px).
+- Map sheets: title 20 px, buttons 34–36 px with 12 px labels, village chips 34 px.
 
 ## Global control rule
-- `globals.css` gives every button, `[role=button]` and link a 40×40 minimum hit area. Do not raise it back to 44. The primary action button is the only 44.
+- `globals.css` gives every button, `[role=button]` and link a 40×40 minimum hit area. Do not raise it back to 44. The primary action button is the only 44. The map screen is the one dense exception (32–34 px, see above).
 - Line height of running text is `leading-normal` (1.5); use `leading-tight`/`leading-snug` for headings.
 
 ## Layout and cards

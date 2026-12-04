@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, HelpCircle, Map as MapIcon } from "lucide-react";
+import { Bell, HelpCircle } from "lucide-react";
+import { RwandaMapIcon } from "@/components/icons/RwandaMapIcon";
 import { IwacuRwandaLogo } from "./IwacuRwandaLogo";
 import { HelpModal, PrivacyModal } from "./HelpModal";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -103,7 +104,7 @@ export function AppHeader() {
               aria-label="Ikarita"
               title="Ikarita"
             >
-              <MapIcon className="h-[18px] w-[18px]" aria-hidden />
+              <RwandaMapIcon className="h-[20px] w-[20px]" aria-hidden />
             </Link>
 
             <IwacuRemoteAgent />

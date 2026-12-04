@@ -151,7 +151,7 @@ export default function AdminLoginPage() {
         </Link>
         <div className="mb-7 flex flex-col items-center text-center">
           <RwandanSun size={52} glow />
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#00A3E0]/15 px-3 py-1 text-[11px] font-bold text-[#00A3E0]">
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#00A3E0]">
             <ShieldCheck className="h-3.5 w-3.5" /> IWACU RWANDA · ADMIN
           </span>
           <h1 className="mt-3 text-xl font-extrabold text-foreground">Kwinjira mu buyobozi</h1>

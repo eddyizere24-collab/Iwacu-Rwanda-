@@ -574,7 +574,6 @@ export default function LeaderRegistryPage() {
   return (
     <main className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
-        <div className="h-1 bg-gradient-to-r from-[#00A3E0] via-[#FAD201] to-[#20603D]" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-8 w-8 text-[#00A3E0]" />
@@ -859,7 +858,7 @@ export default function LeaderRegistryPage() {
                             <p className="text-sm font-semibold text-[#00A3E0]">{item.position?.title_kiny ?? "Umwanya utazwi"}</p>
                             <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3.5 w-3.5" /> {item.boundary?.name_kiny ?? "Agace katabonetse"} · {item.boundary?.level ?? ""}</p>
                           </div>
-                          <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-bold ${status === "approved" || status === "active" ? "bg-emerald-100 text-emerald-800" : status === "rejected" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"}`}>
+                          <span className={`inline-flex w-fit items-center text-xs font-bold ${status === "approved" || status === "active" ? "text-emerald-800" : status === "rejected" ? "text-red-800" : "text-amber-800"}`}>
                             {statusName[status] ?? status}
                           </span>
                         </div>
@@ -983,8 +982,8 @@ export default function LeaderRegistryPage() {
                 <div key={position.id} className="flex flex-col gap-2 border-b border-border p-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0"><p className="font-bold">{position.title_kiny}</p><p className="text-xs text-muted-foreground">{position.code} · {position.title_eng} · {levelName[position.required_boundary_level]}</p><p className="mt-1 text-[11px] text-muted-foreground">Source: {position.source_reference ?? "Nta source yatanzwe"} · {position.is_exclusive ? "Exclusive office" : "Non-exclusive"}</p></div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-muted px-3 py-1 text-[11px] font-bold">{position.position_status}</span>
-                    {position.confirmation_required && <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900">Needs Boss confirmation</span>}
+                    <span className="text-[11px] font-bold">{position.position_status}</span>
+                    {position.confirmation_required && <span className="text-[11px] font-bold text-amber-900">Needs Boss confirmation</span>}
                     {position.position_status === "draft" && !position.confirmation_required && <button type="button" disabled={positionBusy} onClick={() => approvePosition(position)} className="min-h-[38px] rounded-lg bg-[#20603D] px-3 text-xs font-bold text-white">Emeza umwanya</button>}
                   </div>
                 </div>

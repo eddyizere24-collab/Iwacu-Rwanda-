@@ -11,7 +11,7 @@ type Task = {
   targets: number; acknowledged: number; in_progress: number; submitted: number; approved: number; returned: number; overdue: number; my_status: string | null;
 };
 type Target = { unit_id: string; name: string; parent_name: string | null; level: string; leader_name: string | null };
-const PRIO: Record<string, string> = { normal: "bg-muted text-foreground", high: "bg-[#fdf3c2] text-[#6b5600]", critical: "bg-red-100 text-red-700" };
+const PRIO: Record<string, string> = { normal: "text-foreground", high: "text-[#6b5600]", critical: "text-red-700" };
 
 export default function TasksPage() {
   const { t, workspace } = useOffice();
@@ -51,10 +51,10 @@ export default function TasksPage() {
               <Link href={"/admin/ibiro/imirimo/" + k.id} className="block rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-[#20603D]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-muted-foreground">{k.reference}</span>
-                  <span className={"rounded-full px-3 py-1 text-xs font-bold " + (PRIO[k.priority] ?? PRIO.normal)}>{t(("pr_" + k.priority) as Key)}</span>
-                  {k.status === "cancelled" && <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold">{t("task_cancelled")}</span>}
-                  {k.overdue > 0 && <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">{t("tasks_overdue")}: {k.overdue}</span>}
-                  {view === "assigned" && k.my_status && <span className="rounded-full bg-[#dff2fb] px-3 py-1 text-xs font-bold text-[#0a6d96]">{t(("ts_" + k.my_status) as Key)}</span>}
+                  <span className={"text-xs font-bold " + (PRIO[k.priority] ?? PRIO.normal)}>{t(("pr_" + k.priority) as Key)}</span>
+                  {k.status === "cancelled" && <span className="text-xs font-bold">{t("task_cancelled")}</span>}
+                  {k.overdue > 0 && <span className="text-xs font-bold text-red-700">{t("tasks_overdue")}: {k.overdue}</span>}
+                  {view === "assigned" && k.my_status && <span className="text-xs font-bold text-[#0a6d96]">{t(("ts_" + k.my_status) as Key)}</span>}
                 </div>
                 <h2 className="mt-2 text-lg font-extrabold text-foreground">{k.title}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{t("due")}: {when(k.due_at)} · {k.issuer_name}</p>

@@ -86,7 +86,7 @@ function VerifyInner() {
               </div>
               <div className="flex flex-col items-end gap-2">
                 <StatusChip status={it.status} />
-                <span className={"inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold " + (it.verified_at ? "bg-[#e3ede4] text-[#20603D]" : "bg-[#fdf3c2] text-[#6b5600]")}>
+                <span className={"inline-flex items-center gap-1 text-xs font-bold " + (it.verified_at ? "text-[#20603D]" : "text-[#6b5600]")}>
                   {it.verified_at && <BadgeCheck className="h-4 w-4" />}{it.verified_at ? t("vf_badge_yes") : t("vf_badge_no")}
                 </span>
               </div>

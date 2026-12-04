@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
 import { AdSlot } from "@/components/ads/AdSlot";
 import {
@@ -39,10 +39,6 @@ export function InfoPage({ page: pageKey }: Props) {
       <article className="overflow-hidden rounded-[24px] border border-emerald-950/10 bg-white/95 shadow-[0_18px_55px_rgba(6,35,26,0.10)]">
         <header className="relative overflow-hidden bg-gradient-to-br from-[#0d4d35] via-[#174a31] to-[#103b32] px-4 py-7 text-white sm:px-9 sm:py-10">
           <div className="relative max-w-3xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#FAD201]">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-              IWACU RWANDA
-            </div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">{page.eyebrow}</p>
             <h1 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl xl:text-4xl">{page.title}</h1>
             <p className="mt-4 max-w-3xl text-sm leading-normal text-white/90 sm:text-base">{page.lead}</p>

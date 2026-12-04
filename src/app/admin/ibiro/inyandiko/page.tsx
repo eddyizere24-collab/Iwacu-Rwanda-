@@ -73,7 +73,7 @@ function RecordsInner() {
         {(rows ?? []).map((r) => (
           <li key={r.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#e3ede4] px-3 py-1 text-xs font-bold text-[#20603D]">{t(("rk_" + r.kind) as Key)}</span>
+              <span className="text-xs font-bold text-[#20603D]">{t(("rk_" + r.kind) as Key)}</span>
               <span className="ml-auto text-xs text-muted-foreground">{when(r.created_at)}{r.created_by_name ? " · " + r.created_by_name : ""}</span>
             </div>
             <h2 className="mt-2 text-lg font-extrabold text-foreground">{r.title}</h2>
