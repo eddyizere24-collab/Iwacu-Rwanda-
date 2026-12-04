@@ -59,7 +59,7 @@ export function AppHeader() {
     <>
       <header className="iwacu-header sticky top-0 z-40 border-b backdrop-blur-md">
         <div className="mx-auto flex min-h-[52px] max-w-5xl items-center justify-between gap-2 px-3 py-1 sm:min-h-[56px] sm:px-6 sm:py-1.5">
-          {/* Official IWACU RWANDA logo (concept 03), unchanged, on its own light plate. */}
+          {/* One horizontal, transparent IWACU RWANDA wordmark; no photo-like plate. */}
           <Link
             href="/"
             aria-label="IWACU RWANDA: subira ku ntangiriro"
@@ -70,7 +70,7 @@ export function AppHeader() {
             }}
             className="iwacu-brand-link flex shrink-0 items-center select-none"
           >
-            <IwacuRwandaLogo className="box-content block h-[32px] w-auto rounded-md bg-[#FDFCF8] p-[3px] sm:h-[36px]" />
+            <IwacuRwandaLogo className="block h-[27px] w-auto max-w-[116px] sm:h-[34px] sm:max-w-[150px]" />
           </Link>
 
           {/* Navigation & Controls */}
