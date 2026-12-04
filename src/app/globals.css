@@ -341,16 +341,21 @@ html {
   background-size: 92px 46px;
 }
 
+/* A small, intentional Rwanda-colour field behind the wordmark only.
+   The header gradient and Imigongo pattern remain untouched everywhere else. */
 .iwacu-brand-link {
   position: relative;
   z-index: 1;
-  border-radius: 16px;
-  padding: 3px 7px 3px 2px;
-  transition: background-color 180ms ease, transform 180ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  padding: 3px 8px;
+  background: linear-gradient(108deg, #ffffff 0%, #fffdf4 54%, #ffe58a 100%);
+  box-shadow: 0 2px 10px rgba(4, 40, 25, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: filter 180ms ease, transform 180ms ease;
 }
 
 .iwacu-brand-link:hover {
-  background: rgba(255, 255, 255, 0.08);
+  filter: saturate(1.04) brightness(1.015);
   transform: translateY(-1px);
 }
 
