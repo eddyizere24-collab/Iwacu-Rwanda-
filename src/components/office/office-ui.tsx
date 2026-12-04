@@ -82,11 +82,11 @@ export function when(iso: string) {
 }
 
 export const fieldClass =
-  "min-h-[48px] w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:ring-2 focus:ring-[#00A3E0]";
+  "min-h-[44px] w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:ring-2 focus:ring-[#00A3E0]";
 export const primaryBtn =
-  "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-5 text-base font-bold text-white transition hover:bg-[#1b5234] disabled:opacity-60";
+  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-base font-bold text-white transition hover:bg-[#1b5234] disabled:opacity-60";
 export const quietBtn =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-muted px-5 text-base font-bold text-foreground transition hover:bg-muted/70";
+  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-muted px-4 text-base font-bold text-foreground transition hover:bg-muted/70";
 
 /** Leader's face: the real photo when there is one, otherwise initials on Rwanda green. */
 export function LeaderPhoto({ name, path, size = 56, tone = "forest" }: { name: string | null; path: string | null; size?: number; tone?: "forest" | "sky" | "sun" }) {
@@ -122,10 +122,10 @@ export function Sheet({ title, onClose, children, wide = false }: { title: strin
   const { t } = useOffice();
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#06231A]/60 sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
-      <div className={"max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-card p-6 shadow-2xl sm:rounded-[28px] " + (wide ? "max-w-2xl" : "max-w-lg")}>
+      <div className={"max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-card p-4 shadow-lg sm:rounded-[24px] " + (wide ? "max-w-2xl" : "max-w-lg")}>
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="text-xl font-extrabold text-foreground">{title}</h2>
-          <button type="button" onClick={onClose} aria-label={t("close")} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label={t("close")} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted"><X className="h-5 w-5" /></button>
         </div>
         {children}
       </div>

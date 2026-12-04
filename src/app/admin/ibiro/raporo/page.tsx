@@ -51,10 +51,10 @@ function ReportInner() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageTitle title={t("report_title") + (level ? " · " + t(levelKey(level, true)) : "")} hint={t("report_hint")} />
-      {scope && <Link href={unitHref(scope)} className="mb-5 inline-flex min-h-[44px] items-center rounded-full bg-muted px-4 text-sm font-bold text-[#0a6d96] hover:bg-muted/70">{scope}</Link>}
+      {scope && <Link href={unitHref(scope)} className="mb-5 inline-flex min-h-[40px] items-center rounded-full bg-muted px-4 text-sm font-bold text-[#0a6d96] hover:bg-muted/70">{scope}</Link>}
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("rp_none")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("rp_none")}</p>}
 
       {totals.length > 0 && (
         <section aria-label={t("rp_total")} className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -74,7 +74,7 @@ function ReportInner() {
             <table className="w-full text-left">
               <thead className="bg-muted/60 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-5 py-3">{t(levelKey(rows[0].level))}</th>
+                  <th className="px-4 py-3">{t(levelKey(rows[0].level))}</th>
                   {(["rp_below", "rp_cards", "rp_accounts", "rp_signed", "rp_verified", "rp_cases", "rp_overdue", "rp_records"] as const).map((k) => <th key={k} className="px-2 py-3 text-center">{t(k)}</th>)}
                   <th className="px-3 py-3" />
                 </tr>
@@ -82,7 +82,7 @@ function ReportInner() {
               <tbody className="divide-y divide-border">
                 {rows.map((r) => (
                   <tr key={r.unit_id} className="hover:bg-muted/40">
-                    <td className="px-5 py-3">
+                    <td className="px-4 py-3">
                       <Link href={unitHref(r.scope_code)} className="font-extrabold text-[#0a6d96] underline underline-offset-2">{r.name}</Link>
                       <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">{r.leader_name ?? t("leader_vacant")}<StatusChip status={r.leader_status} /></div>
                     </td>
@@ -103,7 +103,7 @@ function ReportInner() {
 
           <ul className="space-y-4 lg:hidden">
             {rows.map((r) => (
-              <li key={r.unit_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <li key={r.unit_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex flex-wrap items-center gap-3">
                   <Link href={unitHref(r.scope_code)} className="text-lg font-extrabold text-[#0a6d96] underline underline-offset-2">{r.name}</Link>
                   <StatusChip status={r.leader_status} />
@@ -123,13 +123,13 @@ function ReportInner() {
                     <div key={k} className="flex items-center justify-between border-b border-border/60 py-1"><dt className="text-muted-foreground">{t(k)}</dt><dd><Num href={href} value={v} tone={tone} /></dd></div>
                   ))}
                 </dl>
-                {NEXT[r.level] && <Link href={"/admin/ibiro/raporo?scope=" + r.scope_code} className="mt-3 inline-block min-h-[44px] text-sm font-bold text-[#0a6d96] underline underline-offset-2">{t("report_open_below")}</Link>}
+                {NEXT[r.level] && <Link href={"/admin/ibiro/raporo?scope=" + r.scope_code} className="mt-3 inline-block min-h-[40px] text-sm font-bold text-[#0a6d96] underline underline-offset-2">{t("report_open_below")}</Link>}
               </li>
             ))}
           </ul>
           <details className="mt-6 text-sm text-muted-foreground">
             <summary className="cursor-pointer font-bold text-foreground">{t("def_title")}</summary>
-            <p className="mt-2 leading-6">{t("report_def")}</p>
+            <p className="mt-2 leading-normal">{t("report_def")}</p>
           </details>
         </>
       )}

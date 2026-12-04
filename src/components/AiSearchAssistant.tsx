@@ -764,24 +764,23 @@ export function AiSearchAssistant({
       tabIndex={-1}
       className={isExpanded
         ? "photo-wash-gorilla iwacu-isha-shell fixed inset-0 z-[80] flex h-[100dvh] min-h-0 w-screen flex-col overflow-hidden rounded-none border-0 shadow-none"
-        : "photo-wash-gorilla iwacu-isha-shell relative overflow-hidden rounded-[28px] border border-white/70 shadow-[0_18px_48px_rgba(6,35,26,0.16)]"}
+        : "photo-wash-gorilla iwacu-isha-shell relative overflow-hidden rounded-[24px] border border-white/70 shadow-[0_18px_48px_rgba(6,35,26,0.16)]"}
     >
       <div className={"photo-surface photo-gorilla iwacu-isha-header relative px-4 pb-3 pt-4 sm:px-6 sm:pb-4 sm:pt-5 " + (isExpanded ? "shrink-0" : "")}>
-        <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/95 shadow-sm ring-1 ring-white/70">
               <IwacuAISun size={34} />
             </div>
             <div className="min-w-0">
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#FAD201]">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FAD201]">
                 IWACU RWANDA · AI
               </p>
               <div className="flex flex-wrap items-center gap-1.5">
                 <h2 className="font-display text-base font-extrabold tracking-tight text-white sm:text-xl">
                   {t("Iwacu AI")}
                 </h2>
-                <span className="rounded-full border border-[#FAD201]/50 bg-[#FAD201]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#FFF2A8]">AI</span>
+                <span className="rounded-full border border-[#FAD201]/50 bg-[#FAD201]/15 px-2 py-0.5 text-[11px] font-extrabold text-[#FFF2A8]">AI</span>
               </div>
               <p className="mt-0.5 text-[11px] leading-snug text-white/85">
                 {t("Baza, ganira, ushake amakuru y'ubuyobozi.")}
@@ -796,7 +795,7 @@ export function AiSearchAssistant({
                 if (isExpanded) stopDictation(true);
                 setIsExpanded((current) => !current);
               }}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/60 px-3 py-2 text-white hover:bg-white/15"
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-white/60 px-3 py-2 text-white hover:bg-white/15"
               aria-label={t(isExpanded ? "Subiza Iwacu AI hasi" : "Fungura Iwacu AI kuri ecran yose")}
               aria-expanded={isExpanded}
               title={t(isExpanded ? "Subiza Iwacu AI hasi" : "Fungura Iwacu AI kuri ecran yose")}
@@ -809,7 +808,7 @@ export function AiSearchAssistant({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-white/60 px-3 py-2 text-xs font-semibold text-white hover:bg-white/15"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-white/60 px-3 py-2 text-xs font-semibold text-white hover:bg-white/15"
                 aria-label={t("Tangira ikiganiro gishya")}
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden />
@@ -841,7 +840,7 @@ export function AiSearchAssistant({
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-extrabold text-[#123D2D]">{t("Muraho, ndi Iwacu AI.")}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#455B50]">
+                  <p className="mt-1 text-xs leading-normal text-[#455B50]">
                     {t("Nshobora gushaka ahantu n'abayobozi, kuguha amakuru y'ubutabazi no kukubwira aho amakuru abura.")}
                     {" "}
                     {t("Igisubizo cyose cy'amakuru kigomba kugira aho cyavuye.")}
@@ -856,14 +855,14 @@ export function AiSearchAssistant({
                       {t("Amakuru aturuka mu bubiko bwemewe")}
                     </span>
                   </p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#60746A]">
+                  <p className="mt-1.5 text-[11px] leading-normal text-[#60746A]">
                     {t("Hitamo ikibazo cyangwa wandike icyo ushaka kumenya.")}
                   </p>
                 </div>
               </div>
               <div className="mt-2.5">
                 {isExpanded ? (
-                  <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#20603D]">
+                  <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#20603D]">
                     {t("Ibibazo by'ibanze")}
                   </p>
                 ) : (
@@ -872,7 +871,7 @@ export function AiSearchAssistant({
                     onClick={() => setShowStarters((current) => !current)}
                     aria-expanded={showStarters}
                     aria-controls="iwacu-isha-starters"
-                    className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[#D6E5DB] bg-[#F4F9F5] px-3 text-xs font-extrabold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                    className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-xl border border-[#D6E5DB] bg-[#F4F9F5] px-3 text-xs font-extrabold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                   >
                     <span>{t("Ibibazo by'ibanze")}</span>
                     <ChevronDown className={"h-4 w-4 shrink-0 transition-transform " + (showStarters ? "rotate-180" : "")} aria-hidden />
@@ -883,7 +882,7 @@ export function AiSearchAssistant({
                     {STARTER_GROUPS.map((group, groupIndex) => (
                       <section key={group.label} className="iwacu-isha-question-group rounded-2xl border border-[#D6E5DB] p-2.5">
                         <div className="mb-1.5 flex items-center gap-2">
-                          <span className="iwacu-isha-question-index flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[10px] font-black">
+                          <span className="iwacu-isha-question-index flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black">
                             0{groupIndex + 1}
                           </span>
                           <h3 className="text-[11px] font-extrabold tracking-wide text-[#174B37]">
@@ -897,7 +896,7 @@ export function AiSearchAssistant({
                               type="button"
                               onClick={() => void handleSearch(starter)}
                               disabled={loading}
-                              className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[#E1EAE4] bg-white/90 px-3 py-2 text-left text-xs font-semibold leading-relaxed text-[#174B37] transition-colors hover:border-[#16865B] hover:bg-[#F1F8F3] disabled:opacity-50"
+                              className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-xl border border-[#E1EAE4] bg-white/90 px-3 py-2 text-left text-xs font-semibold leading-normal text-[#174B37] transition-colors hover:border-[#16865B] hover:bg-[#F1F8F3] disabled:opacity-50"
                             >
                               <span>{t(starter)}</span>
                               <ArrowRight className="h-4 w-4 shrink-0 text-[#16865B]" aria-hidden />
@@ -931,7 +930,7 @@ export function AiSearchAssistant({
                       ? "rounded-tr-md bg-[#DCE9F6] text-[#173B5C]"
                       : "iwacu-chat-answer-card rounded-tl-md border border-[#DDE8E1] bg-white text-[#1B352A]"
                   )}>
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.role === "assistant" ? normalizeAssistantBrand(t(message.text)) : message.text}</p>
+                    <p className="whitespace-pre-wrap text-sm leading-normal">{message.role === "assistant" ? normalizeAssistantBrand(t(message.text)) : message.text}</p>
                     {message.role === "assistant" && (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {speakingMessageId === message.id ? (
@@ -939,7 +938,7 @@ export function AiSearchAssistant({
                             <button
                               type="button"
                               onClick={toggleSpeechPause}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                               aria-label={t(speechPaused ? "Komeza gusoma" : "Hagarika akanya gusoma")}
                             >
                               {speechPaused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
@@ -948,7 +947,7 @@ export function AiSearchAssistant({
                             <button
                               type="button"
                               onClick={stopSpeech}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-white px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-white px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                             >
                               <Square className="h-3.5 w-3.5" aria-hidden />
                               {t("Hagarika gusoma")}
@@ -958,7 +957,7 @@ export function AiSearchAssistant({
                           <button
                             type="button"
                             onClick={() => readAnswer(message)}
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                           >
                             <Volume2 className="h-4 w-4" aria-hidden />
                             {t("Soma igisubizo")}
@@ -969,7 +968,7 @@ export function AiSearchAssistant({
 
 
                     {message.reply?.gap_recorded && (
-                      <p role="status" className="mt-2 rounded-xl bg-[#EAF4EE] px-3 py-2 text-xs leading-relaxed text-[#174B37]">
+                      <p role="status" className="mt-2 rounded-xl bg-[#EAF4EE] px-3 py-2 text-xs leading-normal text-[#174B37]">
                         {message.reply.gap_notified
                           ? t("Iri menyesha ryagejejwe ku buyobozi bubishinzwe.")
                           : t("Iri menyyesha ryabitswe, ariko nta konti y'ubuyobozi ishobora kurihabwa ubu.")}
@@ -982,7 +981,7 @@ export function AiSearchAssistant({
                           <div key={place.scope_code} className="space-y-1">
                           <a
                             href={"/abayobozi/aho/" + encodeURIComponent(place.scope_code)}
-                            className="flex min-h-[54px] items-center justify-between gap-3 rounded-xl border border-[#D8E5DD] bg-[#F5FAF7] p-3 text-left hover:border-[#16865B]"
+                            className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-[#D8E5DD] bg-[#F5FAF7] p-3 text-left hover:border-[#16865B]"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <MapPin className="h-4 w-4 shrink-0 text-[#16865B]" aria-hidden />
@@ -995,7 +994,7 @@ export function AiSearchAssistant({
                           </a>
                           <a
                             href={"/ikarita?scope=" + encodeURIComponent(place.scope_code)}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-xs font-semibold text-[#08734B] hover:underline"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 px-1 text-xs font-semibold text-[#08734B] hover:underline"
                           >
                             <MapPin className="h-3.5 w-3.5" aria-hidden />
                             {t("Reba ku ikarita")}
@@ -1007,7 +1006,7 @@ export function AiSearchAssistant({
                           <article key={leader.appointment_id} className="overflow-hidden rounded-2xl border border-[#D8E5DD] bg-white">
                             <div className="p-3.5">
                               <div className="flex items-center gap-3">
-                                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#D7E5DC] bg-[#EAF4EE] text-sm font-bold text-[#216243]">
+                                <div className="relative flex h-11 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#D7E5DC] bg-[#EAF4EE] text-sm font-bold text-[#216243]">
                                   <span aria-hidden>{leaderInitials(leader.display_name)}</span>
                                 </div>
                                 <div className="min-w-0 flex-1">
@@ -1017,7 +1016,7 @@ export function AiSearchAssistant({
                                     {t(administrativeLevelName(leader.place_level))}: <span data-no-localize="true">{locale === "en" && leader.place_name_eng ? leader.place_name_eng : leader.place_name}</span>
                                   </p>
                                 </div>
-                                <span className="shrink-0 rounded-full bg-[#EAF4EE] px-2 py-1 text-[10px] font-semibold text-[#216243]">
+                                <span className="shrink-0 rounded-full bg-[#EAF4EE] px-2 py-1 text-[11px] font-semibold text-[#216243]">
                                   {t("Mu makuru rusange")}
                                 </span>
                               </div>
@@ -1032,7 +1031,7 @@ export function AiSearchAssistant({
                                       <a
                                         key={contact.type + index}
                                         href={"tel:" + telephone}
-                                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0B6846] px-3 py-2 text-xs font-bold text-white hover:bg-[#075437]"
+                                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#0B6846] px-3 py-2 text-xs font-bold text-white hover:bg-[#075437]"
                                       >
                                         <Phone className="h-3.5 w-3.5" aria-hidden />
                                         {t(contact.label || contact.value)}
@@ -1044,7 +1043,7 @@ export function AiSearchAssistant({
 
                               <a
                                 href={"/abayobozi/" + encodeURIComponent(leader.appointment_id)}
-                                className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[#08734B] hover:underline"
+                                className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#08734B] hover:underline"
                               >
                                 {t("Reba amakuru y'uyu muyobozi")}
                                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -1059,11 +1058,11 @@ export function AiSearchAssistant({
                               <a
                                 key={contact.number}
                                 href={"tel:" + safeTelephone(contact.number)}
-                                className="flex min-h-[52px] items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 hover:bg-red-100"
+                                className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 hover:bg-red-100"
                               >
                                 <span className="min-w-0">
                                   <span className="block text-xs font-semibold text-[#6E2424]">{t(contact.name_kiny)}</span>
-                                  <span className="mt-0.5 block text-[10px] text-[#8A5555]">{t(contact.source)}</span>
+                                  <span className="mt-0.5 block text-[11px] text-[#8A5555]">{t(contact.source)}</span>
                                 </span>
                                 <span className="shrink-0 rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white">{contact.number}</span>
                               </a>
@@ -1079,7 +1078,7 @@ export function AiSearchAssistant({
                                 type="button"
                                 onClick={() => void handleSearch(suggestion)}
                                 disabled={loading}
-                                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#BFD6C8] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#245B3D] hover:bg-[#EDF7F1] disabled:opacity-50"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#BFD6C8] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#245B3D] hover:bg-[#EDF7F1] disabled:opacity-50"
                               >
                                 {t(suggestion)}
                                 <ArrowRight className="h-3 w-3" aria-hidden />
@@ -1176,7 +1175,7 @@ export function AiSearchAssistant({
           <p className="sr-only" role="status" aria-live="polite">
             {isRecording ? t("Urimo kumva ijwi ryawe. Komeza uvuge, amagambo arandikwa uko uyavuze. Kanda “Hagarika” urangije, urebe inyandiko mbere yo kohereza.") : ""}
           </p>
-          <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[10px] text-[#72847A]">
+          <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[11px] text-[#72847A]">
             <label className="relative inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[#C8DBCF] bg-[#F4F9F5] pl-2 pr-1.5 text-[11px] font-bold text-[#174B37] focus-within:ring-2 focus-within:ring-[#00A3E0]">
               <Globe className="h-3 w-3" aria-hidden />
               <span aria-hidden>{DICTATION_LANGUAGE_NAMES[dictationLanguage]}</span>

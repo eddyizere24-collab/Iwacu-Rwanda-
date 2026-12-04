@@ -28,7 +28,7 @@ export function InfoPage({ page: pageKey }: Props) {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
       <nav aria-label={locale === "rw" ? "Aho uri" : locale === "en" ? "Breadcrumb" : "Navigation"} className="mb-4 flex items-center gap-2 text-xs font-semibold text-[#486354]">
-        <Link href={"/?lang=" + locale} className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]">
+        <Link href={"/?lang=" + locale} className="inline-flex min-h-[40px] items-center gap-1 rounded-lg px-2 hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           {homeLabel}
         </Link>
@@ -36,17 +36,16 @@ export function InfoPage({ page: pageKey }: Props) {
         <span className="truncate">{SITE_PAGE_LABELS[locale][pageKey]}</span>
       </nav>
 
-      <article className="overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white/95 shadow-[0_18px_55px_rgba(6,35,26,0.10)]">
-        <header className="relative overflow-hidden bg-gradient-to-br from-[#0d4d35] via-[#174a31] to-[#103b32] px-5 py-7 text-white sm:px-9 sm:py-10">
-          <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
+      <article className="overflow-hidden rounded-[24px] border border-emerald-950/10 bg-white/95 shadow-[0_18px_55px_rgba(6,35,26,0.10)]">
+        <header className="relative overflow-hidden bg-gradient-to-br from-[#0d4d35] via-[#174a31] to-[#103b32] px-4 py-7 text-white sm:px-9 sm:py-10">
           <div className="relative max-w-3xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#FAD201]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#FAD201]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
               IWACU RWANDA
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">{page.eyebrow}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">{page.eyebrow}</p>
             <h1 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl xl:text-4xl">{page.title}</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/90 sm:text-base">{page.lead}</p>
+            <p className="mt-4 max-w-3xl text-sm leading-normal text-white/90 sm:text-base">{page.lead}</p>
             <p className="mt-4 text-[11px] font-medium text-white/65">{page.updated}</p>
           </div>
         </header>
@@ -57,11 +56,11 @@ export function InfoPage({ page: pageKey }: Props) {
               <div key={section.title}>
                 <section className="rounded-2xl border border-emerald-950/10 bg-[#fbfcfa] p-4 sm:p-5">
                   <h2 className="font-display text-xl font-semibold leading-snug text-[#153b2c]">{section.title}</h2>
-                  <p className="mt-2 text-sm leading-7 text-[#40564b]">{section.body}</p>
+                  <p className="mt-2 text-sm leading-normal text-[#40564b]">{section.body}</p>
                   {section.items && section.items.length > 0 && (
                     <ul className="mt-3 space-y-2">
                       {section.items.map((item) => (
-                        <li key={item} className="flex gap-2 text-sm leading-6 text-[#40564b]">
+                        <li key={item} className="flex gap-2 text-sm leading-normal text-[#40564b]">
                           <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#20603D]" aria-hidden />
                           <span>{item}</span>
                         </li>
@@ -76,7 +75,7 @@ export function InfoPage({ page: pageKey }: Props) {
             {page.notice && (
               <aside className="rounded-2xl border border-[#E5C65B]/70 bg-[#FFF9E5] px-4 py-4">
                 <h2 className="text-sm font-extrabold text-[#5B4A12]">{page.notice.title}</h2>
-                <p className="mt-1.5 text-sm leading-6 text-[#655729]">{page.notice.body}</p>
+                <p className="mt-1.5 text-sm leading-normal text-[#655729]">{page.notice.body}</p>
               </aside>
             )}
 
@@ -89,7 +88,7 @@ export function InfoPage({ page: pageKey }: Props) {
                       {item.href.startsWith("tel:") || item.href.startsWith("mailto:") ? (
                         <a
                           href={item.href}
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                          className="flex min-h-[40px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                         >
                           <span>{item.label}</span>
                           <ArrowLeft className="h-3.5 w-3.5 shrink-0 rotate-180" aria-hidden />
@@ -99,7 +98,7 @@ export function InfoPage({ page: pageKey }: Props) {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                          className="flex min-h-[40px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                         >
                           <span>{item.label}</span>
                           <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -107,7 +106,7 @@ export function InfoPage({ page: pageKey }: Props) {
                       ) : (
                         <Link
                           href={localizedHref(item.href, locale)}
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                          className="flex min-h-[40px] items-center justify-between gap-2 rounded-xl bg-[#f3f7f2] px-3 py-2 text-xs font-semibold text-[#20603D] hover:bg-[#e8f1e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                         >
                           <span>{item.label}</span>
                           <ArrowLeft className="h-3.5 w-3.5 shrink-0 rotate-180" aria-hidden />
@@ -118,7 +117,7 @@ export function InfoPage({ page: pageKey }: Props) {
                 </ul>
               </section>
             )}
-            <p className="text-center text-[10px] leading-5 text-slate-400">IWACU RWANDA · {page.updated}</p>
+            <p className="text-center text-[11px] leading-5 text-slate-400">IWACU RWANDA · {page.updated}</p>
           </div>
         </div>
       </article>

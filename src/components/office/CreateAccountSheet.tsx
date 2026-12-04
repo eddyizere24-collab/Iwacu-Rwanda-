@@ -49,7 +49,7 @@ export function CreateAccountSheet({
     return (
       <Sheet title={made.display_name} onClose={onClose}>
         <div className="space-y-4">
-          <div className="rounded-2xl bg-[#e3ede4] p-5">
+          <div className="rounded-2xl bg-[#e3ede4] p-4">
             <p className="text-xs font-semibold text-[#20603D]">{t("login_name")}</p>
             <p className="select-all text-xl font-extrabold text-foreground">{made.login_name}</p>
             <p className="mt-4 text-xs font-semibold text-[#20603D]">{t("temp_password")}</p>

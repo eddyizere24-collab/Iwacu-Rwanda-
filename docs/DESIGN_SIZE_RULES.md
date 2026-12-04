@@ -42,8 +42,17 @@ Tailwind mapping: `text-xs` 12 · `text-sm` 14 · `text-base` 16 · `text-lg` 18
 - No stripes, ribbons, pattern lines or borders in the header, and none on the home hero. (Owner's order, 2026-12-03: no decorative lines.)
 - Menus (language, etc.): open and close with the same tap, close on an outside tap and on Escape; item height 40, text 13.
 
+## No ornaments (owner's order, 2026-12-03)
+- No decorative stripes, ribbons, lattice/diamond (Imigongo) patterns on cards or panels, glow rings, pulsing suns or blurred halos. Cards and panels are plain surfaces: solid colour, one thin border or a soft shadow.
+- Only functional motion stays (a recording indicator, a loading spinner).
+- The brand logo is used exactly as supplied and stays unchanged.
+
+## Global control rule
+- `globals.css` gives every button, `[role=button]` and link a 40×40 minimum hit area. Do not raise it back to 44. The primary action button is the only 44.
+- Line height of running text is `leading-normal` (1.5); use `leading-tight`/`leading-snug` for headings.
+
 ## Layout and cards
-- Page padding 16 on phones, 24 from tablet up. Card padding 12–16 on phones. Corner radius at most 24.
+- Page padding 16 on phones, 24 from tablet up. Card padding 16 on phones (`p-4`), 20 from tablet up. Corner radius at most 24.
 - Hero block on phones: padding 20, sun mark 52, one title, one subtitle, one primary button.
 - Nothing may need horizontal scrolling at 320 px.
 - Shadows soft and small; no glow rings around controls.

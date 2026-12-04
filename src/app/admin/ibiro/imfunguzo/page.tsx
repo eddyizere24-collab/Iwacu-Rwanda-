@@ -58,11 +58,11 @@ export default function EntryKeysPage() {
         ))}
       </ul>
 
-      <form onSubmit={save} className="space-y-4 rounded-2xl border border-border bg-card p-5">
+      <form onSubmit={save} className="space-y-4 rounded-2xl border border-border bg-card p-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {choices.map((c) => (
             <button key={c.id} type="button" onClick={() => setWhich(c.id)} aria-pressed={which === c.id}
-              className={"min-h-[48px] rounded-xl border text-base font-bold " + (which === c.id ? "border-[#20603D] bg-[#20603D] text-white" : "border-border bg-background")}>
+              className={"min-h-[44px] rounded-xl border text-base font-bold " + (which === c.id ? "border-[#20603D] bg-[#20603D] text-white" : "border-border bg-background")}>
               {c.label}
             </button>
           ))}
@@ -71,11 +71,11 @@ export default function EntryKeysPage() {
           <label htmlFor="ek-key" className="mb-1.5 block text-sm font-semibold text-foreground">{t("ek_key")}</label>
           <input id="ek-key" inputMode="numeric" pattern="[0-9]{6,16}" minLength={6} maxLength={16} required autoComplete="off"
             value={key} onChange={(e) => setKey(e.target.value.replace(/[^0-9]/g, ""))}
-            className="min-h-[52px] w-full rounded-xl border border-input bg-background px-4 font-mono text-xl tracking-widest outline-none focus:ring-2 focus:ring-[#00A3E0]" />
+            className="min-h-[44px] w-full rounded-xl border border-input bg-background px-4 font-mono text-xl tracking-widest outline-none focus:ring-2 focus:ring-[#00A3E0]" />
           <p className="mt-1.5 text-xs text-muted-foreground">{t("ek_rule")}</p>
         </div>
         <button type="submit" disabled={busy || key.length < 6}
-          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-base font-bold text-white disabled:opacity-60">
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-base font-bold text-white disabled:opacity-60">
           <KeyRound className="h-5 w-5" /> {busy ? t("loading") : t("ek_save")}
         </button>
       </form>

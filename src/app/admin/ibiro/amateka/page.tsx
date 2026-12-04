@@ -27,18 +27,18 @@ export default function AuditPage() {
   }, [offset, t]);
 
   const fmt = (iso: string) => new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
-  const chip = "min-h-[44px] inline-flex items-center rounded-full bg-muted px-5 text-sm font-bold hover:bg-muted/70 disabled:opacity-40";
+  const chip = "min-h-[40px] inline-flex items-center rounded-full bg-muted px-4 text-sm font-bold hover:bg-muted/70 disabled:opacity-40";
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageTitle title={t("nav_audit")} />
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("empty_audit")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("empty_audit")}</p>}
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         {(rows ?? []).map((e, i) => (
           <li key={e.at + i}>
-            <Link href={unitHref(e.scope_code)} className="block px-5 py-4 hover:bg-muted/40">
+            <Link href={unitHref(e.scope_code)} className="block px-4 py-4 hover:bg-muted/40">
               <span className="block text-base font-bold text-foreground">{t(("ev_" + e.kind) as Key)}</span>
               <span className="block text-base text-foreground">{e.detail ? e.detail + " · " : ""}{t(levelKey(e.level))} {e.unit_name}</span>
               <span className="block text-xs text-muted-foreground">{t("by")} {e.who} · {fmt(e.at)}</span>

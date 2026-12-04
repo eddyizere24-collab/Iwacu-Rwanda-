@@ -99,18 +99,17 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
   const displayLevel = translateText(LEVELS[place.level] ?? place.level, locale);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6 sm:py-10">
       <Link
         href="/"
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
         <span>Subira inyuma</span>
       </Link>
 
-      <article className="mt-4 overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_18px_48px_rgba(6,35,26,0.16)]">
-        <div className="photo-surface photo-canopy relative flex flex-col items-center gap-4 p-6 pt-8 sm:flex-row sm:items-start sm:p-8 sm:pt-10">
-          <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
+      <article className="mt-4 overflow-hidden rounded-[24px] border border-white/70 bg-card shadow-[0_18px_48px_rgba(6,35,26,0.16)]">
+        <div className="photo-surface photo-canopy relative flex flex-col items-center gap-4 p-4 pt-8 sm:flex-row sm:items-start sm:p-8 sm:pt-10">
           {localPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -125,7 +124,7 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
               className="flex h-[160px] w-[160px] shrink-0 items-center justify-center rounded-full border-4 border-white/90 bg-[#e3ede4] text-[#20603D] shadow-lg sm:h-[180px] sm:w-[180px]"
               aria-hidden
             >
-              <UserRound className="h-14 w-14" />
+              <UserRound className="h-11 w-14" />
             </div>
           )}
           <div className="min-w-0 flex-1 text-center sm:text-left">
@@ -146,7 +145,7 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
           </div>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-6">
+        <div className="space-y-5 p-4 sm:p-6">
           {card && (
             <p className="rounded-xl bg-[#FAD201]/20 px-3 py-2 text-xs font-semibold text-[#10261C]">Aya makuru ntaremezwa n'ubuyobozi.</p>
           )}
@@ -166,12 +165,12 @@ export default async function PlaceRoomPage({ params, searchParams }: PageProps)
             <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Aho wahamagara</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {card?.phone && (
-                <a href={"tel:" + card.phone.replace(/\s/g, "")} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#20603D] px-3 text-xs font-bold text-white">
+                <a href={"tel:" + card.phone.replace(/\s/g, "")} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#20603D] px-3 text-xs font-bold text-white">
                   <Phone className="h-3.5 w-3.5" /> {card.phone}
                 </a>
               )}
               {!card?.phone && <span
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#e3e9e3] px-3 text-xs font-semibold text-[#8a978f]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#e3e9e3] px-3 text-xs font-semibold text-[#8a978f]"
                 aria-hidden
               >
                 <Phone className="h-3.5 w-3.5" /> Hamagara

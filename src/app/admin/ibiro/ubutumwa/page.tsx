@@ -45,7 +45,7 @@ export default function MessagesPage() {
       <div className="mb-4 flex gap-2">
         {(["inbox", "sent"] as const).map((b) => (
           <button key={b} type="button" onClick={() => setBox(b)} aria-pressed={box === b}
-            className={"min-h-[44px] rounded-full px-5 text-sm font-bold " + (box === b ? "bg-[#20603D] text-white" : "bg-muted text-foreground")}>
+            className={"min-h-[40px] rounded-full px-4 text-sm font-bold " + (box === b ? "bg-[#20603D] text-white" : "bg-muted text-foreground")}>
             {b === "inbox" ? t("inbox") : t("sent")}
           </button>
         ))}
@@ -83,14 +83,14 @@ export default function MessagesPage() {
           </li>
         ))}
         {((box === "inbox" && inbox.length === 0) || (box === "sent" && sent.length === 0)) && (
-          <li className="p-8 text-center text-base text-muted-foreground">—</li>
+          <li className="p-4 text-center text-base text-muted-foreground">—</li>
         )}
       </ul>
 
       {open && (
         <Sheet title={open.subject} onClose={() => setOpen(null)}>
           {"sender_name" in open && <p className="mb-4 text-sm text-muted-foreground">{open.sender_name}{open.sender_title ? " · " + open.sender_title : ""} · {when(open.created_at)}</p>}
-          <p className="whitespace-pre-wrap text-base leading-7 text-foreground">{open.body}</p>
+          <p className="whitespace-pre-wrap text-base leading-normal text-foreground">{open.body}</p>
         </Sheet>
       )}
       {composing && <ComposeSheet contacts={contacts} onClose={() => setComposing(false)} onSent={() => { setComposing(false); setBox("sent"); void load(); }} />}
@@ -132,7 +132,7 @@ function ComposeSheet({ contacts, onClose, onSent }: { contacts: Contact[]; onCl
         <div className="flex flex-wrap gap-2">
           {([["below", t("to_below"), hasBelow], ["above", t("to_above"), hasAbove], ["person", t("to_person"), contacts.length > 0]] as const).map(([k, label, enabled]) => (
             <button key={k} type="button" disabled={!enabled} onClick={() => setAudience(k)} aria-pressed={audience === k}
-              className={"min-h-[44px] rounded-full px-5 text-sm font-bold disabled:opacity-40 " + (audience === k ? "bg-[#20603D] text-white" : "bg-muted")}>{label}</button>
+              className={"min-h-[40px] rounded-full px-4 text-sm font-bold disabled:opacity-40 " + (audience === k ? "bg-[#20603D] text-white" : "bg-muted")}>{label}</button>
           ))}
         </div>
         {audience === "person" && (

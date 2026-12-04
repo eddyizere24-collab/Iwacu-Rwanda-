@@ -1229,7 +1229,7 @@ export function IwacuRemoteAgent() {
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
           <div className="pointer-events-auto w-full max-w-sm space-y-2">
             {voiceError && (
-              <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 shadow-lg">
+              <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-normal text-amber-900 shadow-lg">
                 {voiceError}
               </p>
             )}
@@ -1252,7 +1252,7 @@ export function IwacuRemoteAgent() {
                     pendingCallRef.current = null;
                     setCallAction(null);
                   }}
-                  className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white"
+                  className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#b91c1c] px-4 py-2 text-sm font-bold text-white"
                 >
                   <Phone className="h-4 w-4" aria-hidden />
                   {locale === "en" ? "Call now" : locale === "fr" ? "Appeler" : "Hamagara"}
@@ -1304,7 +1304,7 @@ export function IwacuRemoteAgent() {
                       key={index}
                       className={"rounded-xl px-3 py-2 text-[13px] leading-snug " + (turn.role === "user" ? "ml-8 bg-[#edf5ef] text-[#31543f]" : "mr-8 border border-[#d8e6dd] bg-white")}
                     >
-                      <span className="mb-0.5 block text-[10px] font-extrabold uppercase tracking-wide text-[#557563]">
+                      <span className="mb-0.5 block text-[11px] font-extrabold uppercase tracking-wide text-[#557563]">
                         {turn.role === "user"
                           ? (locale === "en" ? "You" : locale === "fr" ? "Vous" : "Wowe")
                           : "Iwacu Agent"}

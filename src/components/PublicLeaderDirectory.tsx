@@ -130,7 +130,7 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
           href={leader.appointment_id.startsWith("office-")
             ? "/abayobozi/aho/" + leader.appointment_id.slice("office-".length) + "?n=" + encodeURIComponent(row.placeName) + "&l=" + row.level
             : "/abayobozi/" + leader.appointment_id}
-          className="flex min-h-[52px] min-w-0 flex-1 items-center gap-2"
+          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2"
           aria-label={"Reba umwirondoro wa" + " " + leader.display_name}
         >
           {text}
@@ -139,14 +139,14 @@ function LeaderRow({ row, onPhoto }: { row: Row; onPhoto: (photo: { src: string;
       ) : row.scopeCode ? (
         <Link
           href={"/abayobozi/aho/" + row.scopeCode + "?n=" + encodeURIComponent(row.placeName) + "&l=" + row.level}
-          className="flex min-h-[52px] min-w-0 flex-1 items-center gap-2"
+          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2"
           aria-label={"Reba umwirondoro w'" + levelName(row.level) + " " + placeName}
         >
           {text}
           <ChevronRight className="h-5 w-5 shrink-0 text-[#8a978f]" aria-hidden />
         </Link>
       ) : (
-        <div className="flex min-h-[52px] min-w-0 flex-1 items-center gap-2">{text}</div>
+        <div className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2">{text}</div>
       )}
       {typeof row.percent === "number" && (
         <span className="shrink-0 self-start rounded-full bg-[#eef1ec] px-2 py-0.5 text-[11px] font-bold text-[#4A5D54]" title="Ukuntu twizeye aho uri">
@@ -169,7 +169,7 @@ function SeniorLeaderRow({ leader }: { leader: SeniorLeaderCard }) {
     <li className="flex items-center gap-3 px-3.5 py-2.5">
       <Link
         href={"/abayobozi/bakuru/" + leader.id}
-        className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3"
+        className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3"
         aria-label={"Reba umwirondoro wa" + " " + leader.name}
       >
         {(leader.thumb ?? leader.photo) ? (
@@ -322,7 +322,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
 
         {hasEmptyRow && !loading && !unavailable && active && (
           <details className="rounded-[22px] bg-white/95 px-4 text-[#10261C] shadow">
-            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[#20603D]">
+            <summary className="flex min-h-[40px] cursor-pointer items-center text-sm font-semibold text-[#20603D]">
               Tubwire umuyobozi
             </summary>
             <div className="pb-3">
@@ -333,7 +333,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
 
         {others.length > 0 && (
           <details className="px-1">
-            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-white/90">
+            <summary className="flex min-h-[40px] cursor-pointer items-center text-sm font-semibold text-white/90">
               Ahandi hashoboka ({others.length})
             </summary>
             <div className="mt-1 flex flex-wrap gap-2 pb-1">
@@ -344,7 +344,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
                     key={candidate.place.scope_code}
                     type="button"
                     onClick={() => onActiveChange(candidate.place.scope_code)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20"
                   >
                     <span>{locale === "en" && candidate.place.name_eng ? candidate.place.name_eng : candidate.place.name_kiny}</span>
                     {typeof percent === "number" && <span className="text-xs font-normal text-white/80">{percent}%</span>}
@@ -367,7 +367,7 @@ export function PublicLeaderDirectory({ candidates, activeScope, onActiveChange,
           <button
             type="button"
             onClick={() => setSelectedPhoto(null)}
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white"
             aria-label={"Funga ifoto"}
           >
             <X className="h-5 w-5" />

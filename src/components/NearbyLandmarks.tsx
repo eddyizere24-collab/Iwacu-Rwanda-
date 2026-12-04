@@ -91,7 +91,7 @@ export function NearbyLandmarks({
       <button
         type="button"
         onClick={() => open ? setOpen(false) : void loadNearby()}
-        className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left"
+        className="flex min-h-[40px] w-full items-center justify-between gap-3 text-left"
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export function NearbyLandmarks({
                   type="button"
                   key={item.id}
                   onClick={() => onSelect(item.latitude, item.longitude, 1_000)}
-                  className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border border-border px-3 py-2 text-left hover:border-[#20603D] hover:bg-[#20603D]/5"
+                  className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border border-border px-3 py-2 text-left hover:border-[#20603D] hover:bg-[#20603D]/5"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <MapPin className="h-4 w-4 shrink-0 text-[#20603D]" aria-hidden />
@@ -153,7 +153,7 @@ export function NearbyLandmarks({
                   type="button"
                   key={item.id}
                   onClick={() => onSelect(item.latitude, item.longitude, 1_500)}
-                  className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border border-border px-3 py-2 text-left hover:border-[#20603D] hover:bg-[#20603D]/5"
+                  className="flex min-h-[40px] w-full items-center justify-between gap-3 rounded-xl border border-border px-3 py-2 text-left hover:border-[#20603D] hover:bg-[#20603D]/5"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">
@@ -168,7 +168,7 @@ export function NearbyLandmarks({
           )}
 
           {result && (
-            <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-[11px] leading-normal text-muted-foreground">
               Inkomoko: OpenStreetMap. Kanda ahantu ubona ko uri hafi; ikoreshwa nk'ikimenyetso cy'igereranya kiri mu ntera ya hafi 1–1.5 km, si coordinate yawe nyayo.
             </p>
           )}

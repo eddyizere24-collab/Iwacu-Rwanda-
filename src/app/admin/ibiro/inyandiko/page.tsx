@@ -52,7 +52,7 @@ function RecordsInner() {
     await load();
   }
 
-  const chip = (a: boolean) => "inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
+  const chip = (a: boolean) => "inline-flex min-h-[40px] items-center rounded-full px-4 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -61,27 +61,27 @@ function RecordsInner() {
       <div className="mb-6 flex flex-wrap gap-2">
         <button type="button" onClick={() => setKind("")} aria-pressed={kind === ""} className={chip(kind === "")}>{t("rec_kinds_all")}</button>
         {KINDS.map((k) => <button key={k} type="button" onClick={() => setKind(k)} aria-pressed={kind === k} className={chip(kind === k)}>{t(("rk_" + k) as Key)}</button>)}
-        {under && <Link href="/admin/ibiro/inyandiko" className="inline-flex min-h-[44px] items-center rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">{t("under")} {under} ×</Link>}
+        {under && <Link href="/admin/ibiro/inyandiko" className="inline-flex min-h-[40px] items-center rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">{t("under")} {under} ×</Link>}
       </div>
 
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("rec_empty")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("rec_empty")}</p>}
       {rows && rows.length > 0 && <p className="mb-3 text-sm font-semibold text-muted-foreground">{t("results")}: {total}</p>}
 
       <ul className="space-y-4">
         {(rows ?? []).map((r) => (
-          <li key={r.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <li key={r.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#e3ede4] px-3 py-1 text-xs font-bold text-[#20603D]">{t(("rk_" + r.kind) as Key)}</span>
               <span className="ml-auto text-xs text-muted-foreground">{when(r.created_at)}{r.created_by_name ? " · " + r.created_by_name : ""}</span>
             </div>
             <h2 className="mt-2 text-lg font-extrabold text-foreground">{r.title}</h2>
-            {r.note && <p className="mt-1 whitespace-pre-wrap text-base leading-7 text-foreground">{r.note}</p>}
+            {r.note && <p className="mt-1 whitespace-pre-wrap text-base leading-normal text-foreground">{r.note}</p>}
             <p className="mt-2 text-sm text-muted-foreground">{t("rec_unit")}: <Link href={unitHref(r.scope_code)} className="font-semibold text-[#0a6d96] underline underline-offset-2">{t(levelKey(r.level))} · {r.unit_name}</Link></p>
             <div className="mt-4 flex flex-wrap gap-3">
               {r.has_file && <button type="button" onClick={() => void openFile(r.id)} className={quietBtn}><FileText className="h-4 w-4" />{t("rec_open")} {r.file_name ? "· " + r.file_name : ""} {size(r.size_bytes) ? "(" + size(r.size_bytes) + ")" : ""}</button>}
-              {r.can_archive && <button type="button" onClick={() => void archive(r.id)} className="inline-flex min-h-[48px] items-center rounded-xl px-5 text-base font-bold text-red-700 hover:bg-red-50">{t("rec_archive")}</button>}
+              {r.can_archive && <button type="button" onClick={() => void archive(r.id)} className="inline-flex min-h-[44px] items-center rounded-xl px-4 text-base font-bold text-red-700 hover:bg-red-50">{t("rec_archive")}</button>}
             </div>
           </li>
         ))}

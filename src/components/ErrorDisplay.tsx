@@ -66,9 +66,9 @@ export function ErrorDisplay({
     <div
       role="alert"
       aria-live="assertive"
-      className={`mx-auto w-full max-w-md rounded-2xl border border-amber-500/30 bg-card p-6 text-center shadow-lg ${className}`}
+      className={`mx-auto w-full max-w-md rounded-2xl border border-amber-500/30 bg-card p-4 text-center shadow-lg ${className}`}
     >
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+      <div className="mx-auto mb-4 flex h-11 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
         <Icon className="h-7 w-7" aria-hidden />
       </div>
 
@@ -76,7 +76,7 @@ export function ErrorDisplay({
         {title}
       </h2>
 
-      <p className="mb-5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+      <p className="mb-5 text-xs sm:text-sm leading-normal text-muted-foreground">
         {displayMessage}
       </p>
 
@@ -84,7 +84,7 @@ export function ErrorDisplay({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           <span>{buttonText}</span>

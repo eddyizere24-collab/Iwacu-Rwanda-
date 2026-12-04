@@ -253,7 +253,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-10">
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {status === "success" && data
           ? `${displayPlace?.kind === "estimate" ? "Igereranyo cy'aho uri:" : "Aho uri hamenyekanye:"} ${displayPlace?.name_kiny ?? activePlace?.name_kiny ?? ""}`
@@ -261,7 +261,7 @@ export default function HomePage() {
       </p>
       {/* 1. HERO PLACE CARD WITH RWANDAN SUN ("Rugo y'Izuba") */}
       {status === "idle" && (
-        <section className="photo-surface photo-hills relative overflow-hidden rounded-[24px] p-5 pb-6 sm:p-10 sm:pb-10 text-center shadow-[0_24px_64px_rgba(6,35,26,0.28)] mb-8">
+        <section className="photo-surface photo-hills relative overflow-hidden rounded-[24px] p-4 pb-6 sm:p-10 sm:pb-10 text-center shadow-[0_24px_64px_rgba(6,35,26,0.28)] mb-8">
 
           {/* Luminous Rwandan Sun ("Rugo y'Izuba") */}
           <div className="mx-auto mb-4 flex items-center justify-center">
@@ -305,7 +305,7 @@ export default function HomePage() {
       {/* 2. SEARCHING STATE (D1 section E) */}
       {(status === "requesting_gps" || status === "locating") && (
         <section
-          className="rounded-3xl border border-sky-200/80 bg-card p-8 sm:p-14 text-center shadow-lg my-8 animate-in fade-in"
+          className="rounded-2xl border border-sky-200/80 bg-card p-4 sm:p-14 text-center shadow-lg my-8 animate-in fade-in"
         >
           <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             Turimo gushaka aho uri…
@@ -327,7 +327,7 @@ export default function HomePage() {
           )}
 
           <details id="iwacu-village-list-loading" tabIndex={-1} className="mx-auto mt-5 max-w-2xl scroll-mt-24 rounded-2xl border border-border bg-white/95 p-3 text-left shadow-sm">
-            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[#174a31]">
+            <summary className="flex min-h-[40px] cursor-pointer items-center text-sm font-semibold text-[#174a31]">
               Hitamo umudugudu ku rutonde aho gukoresha ikarita
             </summary>
             <div className="mt-3">
@@ -339,7 +339,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-border px-5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted"
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted"
             >
               Reka
             </button>
@@ -372,13 +372,13 @@ export default function HomePage() {
               />
             )}
             <details id="iwacu-village-list-error" tabIndex={-1} className="scroll-mt-24 rounded-2xl border border-border bg-card p-3">
-              <summary className="cursor-pointer min-h-[44px] py-2 text-sm font-semibold">Si hano? Hindura umudugudu (uburyo bwa nyuma)</summary>
+              <summary className="cursor-pointer min-h-[40px] py-2 text-sm font-semibold">Si hano? Hindura umudugudu (uburyo bwa nyuma)</summary>
               <div className="mt-3"><VillagePicker onSelect={chooseVillage} /></div>
             </details>
           </div>
           <div className="mt-4 text-center">
             <button type="button" onClick={reset}
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Subira ku ntangiriro</span>
             </button>
@@ -390,7 +390,7 @@ export default function HomePage() {
       {status === "success" && data && (
         <section className="space-y-4 animate-in fade-in duration-300">
           {/* One view: the place (photo header) and, right below it, its leaders. */}
-          <div className="photo-surface photo-road relative overflow-hidden rounded-[28px] px-5 pb-6 pt-4 shadow-[0_24px_64px_rgba(6,35,26,0.28)] sm:px-10 sm:pb-8">
+          <div className="photo-surface photo-road relative overflow-hidden rounded-[24px] px-4 pb-6 pt-4 shadow-[0_24px_64px_rgba(6,35,26,0.28)] sm:px-10 sm:pb-8">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#FAD201]">
                 {displayPlace?.kind === "estimate" ? "Igereranyo cy'aho uri" : "Aho ibimenyetso byerekana"}
@@ -398,7 +398,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-white/95 hover:text-white"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-white/95 hover:text-white"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Ongera ushake</span>
@@ -419,13 +419,13 @@ export default function HomePage() {
                   <div key={item.level} className="rounded-xl border border-white/20 bg-black/15 px-3 py-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-white/75">{item.label}</span>
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-[#FAD201]">
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-[#FAD201]">
                         {item.kind === "supported" ? "Icyizere gihagije" : "Ikigereranyo"}
                       </span>
                     </div>
                     <p className="mt-1 text-sm font-semibold text-white">{item.name_kiny}</p>
                     {item.confidencePercent !== null && (
-                      <p className="mt-1 text-[10px] text-white/70">Icyizere: {item.confidencePercent}%</p>
+                      <p className="mt-1 text-[11px] text-white/70">Icyizere: {item.confidencePercent}%</p>
                     )}
                   </div>
                 ))}
@@ -441,7 +441,7 @@ export default function HomePage() {
               </p>
             ) : null}
             {displayPath.some((item) => item.kind === "estimate") && (
-              <p className="mt-3 text-xs leading-relaxed text-white/80">
+              <p className="mt-3 text-xs leading-normal text-white/80">
                 &quot;Ikigereranyo&quot; bivuga ko aho hantu hashobora kuba ari ho uri, ariko ibimenyetso ntibirabyemeza.
               </p>
             )}
@@ -475,7 +475,7 @@ export default function HomePage() {
             </p>
           )}
 
-          <div id="iwacu-local-leaders" role="region" tabIndex={-1} aria-label="Abayobozi bo muri aka gace" className="scroll-mt-24 rounded-[28px] bg-[#06231A]/80 p-3 shadow-[0_18px_48px_rgba(6,35,26,0.3)] sm:p-6">
+          <div id="iwacu-local-leaders" role="region" tabIndex={-1} aria-label="Abayobozi bo muri aka gace" className="scroll-mt-24 rounded-[24px] bg-[#06231A]/80 p-3 shadow-[0_18px_48px_rgba(6,35,26,0.3)] sm:p-6">
             <PublicLeaderDirectory
               candidates={leaderCandidates}
               activeScope={activeLeaderScope}
@@ -485,7 +485,7 @@ export default function HomePage() {
           </div>
 
           <details id="iwacu-village-list-correction" tabIndex={-1} className="scroll-mt-24 rounded-[22px] bg-white/95 p-4 shadow-[0_10px_28px_rgba(6,35,26,0.18)]">
-            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-bold text-[#10261C]">
+            <summary className="flex min-h-[40px] cursor-pointer items-center text-sm font-bold text-[#10261C]">
               Si hano? Gukosora aho uri
             </summary>
             <div className="mt-3 space-y-4">
@@ -503,7 +503,7 @@ export default function HomePage() {
               {data.hierarchy?.village && (
                 <div className="rounded-2xl border border-border bg-muted/30 p-4">
                   <p className="text-sm font-bold">Fasha kunoza urubuga (ubishatse gusa)</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4A5D54]">
+                  <p className="mt-1 text-xs leading-normal text-[#4A5D54]">
                     Niba wemera, tubika gusa umudugudu wemeje n&apos;aho hafi y&apos;aho telefone yari iri. Ntidubika izina ryawe, telefone, konti cyangwa IP. Ushobora kutabyemera.
                   </p>
                   <label className="mt-3 flex cursor-pointer items-start gap-2 text-xs">
@@ -522,7 +522,7 @@ export default function HomePage() {
                     type="button"
                     disabled={!feedbackConsent || feedbackStatus === "sending"}
                     onClick={() => void handleFeedbackSubmit()}
-                    className="mt-3 min-h-[44px] w-full rounded-full bg-[#20603D] px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-3 min-h-[40px] w-full rounded-full bg-[#20603D] px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {feedbackStatus === "sending" ? "Turimo kohereza..." : "Emeza kandi wohereze"}
                   </button>

@@ -88,7 +88,7 @@ function NationalForm({ onBack }: { onBack: () => void }) {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="min-h-[48px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]"
+              className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]"
               placeholder="Izina ryo kwinjira"
             />
           </div>
@@ -102,7 +102,7 @@ function NationalForm({ onBack }: { onBack: () => void }) {
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="min-h-[48px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]"
+              className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]"
               placeholder="Ijambo ry'ibanga"
             />
           </div>
@@ -116,7 +116,7 @@ function NationalForm({ onBack }: { onBack: () => void }) {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white transition hover:bg-[#1b5234] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white transition hover:bg-[#1b5234] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Lock className="h-4 w-4" />
             {loading ? "Turimo kugenzura konti..." : "Injira"}
@@ -144,8 +144,8 @@ const TIERS: { id: Tier; label: string; Icon: typeof Landmark }[] = [
 export default function AdminLoginPage() {
   const [tier, setTier] = useState<Tier | null>(null);
   return (
-    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-sky-100 bg-card p-6 shadow-2xl dark:border-sky-900 sm:p-9">
+    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-6">
+      <section className="w-full max-w-md rounded-2xl border border-sky-100 bg-card p-4 shadow-lg dark:border-sky-900 sm:p-9">
         <Link href="/" className="mb-7 inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Subira ku rubuga rw'abaturage
         </Link>

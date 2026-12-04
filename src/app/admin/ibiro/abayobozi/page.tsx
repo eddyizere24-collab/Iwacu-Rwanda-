@@ -45,7 +45,7 @@ export default function LeadersPage() {
         <div className="flex flex-wrap gap-2">
           {["", ...levels.filter((l) => l !== "province")].map((l) => (
             <button key={l || "all"} type="button" onClick={() => setLevel(l)} aria-pressed={level === l}
-              className={"min-h-[44px] rounded-full px-5 text-sm font-bold " + (level === l ? "bg-[#20603D] text-white" : "bg-muted text-foreground")}>
+              className={"min-h-[40px] rounded-full px-4 text-sm font-bold " + (level === l ? "bg-[#20603D] text-white" : "bg-muted text-foreground")}>
               {l ? t(levelKey(l, true)) : t("all")}
             </button>
           ))}
@@ -54,7 +54,7 @@ export default function LeadersPage() {
 
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("empty_leaders")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("empty_leaders")}</p>}
 
       {rows && rows.length > 0 && (
         <>
@@ -63,7 +63,7 @@ export default function LeadersPage() {
             <table className="w-full text-left text-sm">
               <thead className="bg-muted/70 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-5 py-3">{t("table_name")}</th>
+                  <th className="px-4 py-3">{t("table_name")}</th>
                   <th className="px-3 py-3">{t("table_place")}</th>
                   <th className="px-3 py-3">{t("table_level")}</th>
                   <th className="px-3 py-3">{t("table_phone")}</th>
@@ -74,7 +74,7 @@ export default function LeadersPage() {
               <tbody className="divide-y divide-border">
                 {rows.map((r) => (
                   <tr key={r.unit_id} className="hover:bg-muted/40">
-                    <td className="px-5 py-3">
+                    <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <LeaderPhoto name={r.leader_name} path={r.leader_photo} size={44} />
                         <div className="min-w-0">
@@ -88,7 +88,7 @@ export default function LeadersPage() {
                     <td className="px-3 py-3">{r.leader_phone ? <a className="font-semibold text-[#0a6d96]" href={"tel:" + r.leader_phone.replace(/\s/g, "")}>{r.leader_phone}</a> : "—"}</td>
                     <td className="px-3 py-3"><StatusChip status={r.status} /></td>
                     <td className="px-3 py-3 text-right">
-                      <button type="button" onClick={() => setEditing(r.unit_id)} aria-label={t("edit")} className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted"><Pencil className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => setEditing(r.unit_id)} aria-label={t("edit")} className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted"><Pencil className="h-4 w-4" /></button>
                     </td>
                   </tr>
                 ))}

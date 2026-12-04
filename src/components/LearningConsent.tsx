@@ -29,13 +29,13 @@ export function LearningConsent({ locale }: { locale: Locale }) {
   const text = TEXT[locale];
   return (
     <div className="border-t border-[#d8e6dd] px-3 py-2 text-xs text-[#31543f]">
-      <label className="flex min-h-[44px] items-center gap-2 font-semibold">
+      <label className="flex min-h-[40px] items-center gap-2 font-semibold">
         <input type="checkbox" className="h-5 w-5" checked={agreed}
           onChange={(event) => { setNote(""); setAgreed(setLearningConsent(event.target.checked)); }} />
         {text.agree}
       </label>
       <div className="flex items-center justify-between gap-3">
-        <button type="button" className="min-h-[44px] underline"
+        <button type="button" className="min-h-[40px] underline"
           onClick={() => void deleteMyContributions().then((ok) => { setAgreed(false); setNote(ok ? text.removed : text.failed); })}>
           {text.remove}
         </button>

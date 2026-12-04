@@ -54,7 +54,7 @@ export function AdSlot({ placement }: { placement: "editorial" }) {
 
   return (
     <section aria-label="Advertisement" className="my-5 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
-      <p className="mb-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+      <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
         {locale === "en" ? "Advertisement" : "Publicité"}
       </p>
       <ins

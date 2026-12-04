@@ -239,8 +239,8 @@ test("site typography responds to phone, tablet and desktop widths while preserv
   assert.ok(css.includes("font-size: 96.875%"));
   assert.ok(css.includes("@media (min-width: 768px) and (max-width: 1023px)"));
   assert.ok(css.includes("font-size: 98%"));
-  assert.ok(css.includes("font-size: clamp(1.75rem, 5.2vw, 3.8rem)"));
-  assert.ok(css.includes("min-height: 44px"));
+  assert.ok(css.includes("font-size: clamp(var(--iwacu-title-phone), 4.4vw, var(--iwacu-title-desktop))"));
+  assert.ok(css.includes("min-height: 40px"));
   assert.ok(infoPage.includes("font-display text-2xl font-semibold leading-tight sm:text-3xl xl:text-4xl"));
 });
 

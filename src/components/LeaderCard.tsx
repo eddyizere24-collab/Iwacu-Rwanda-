@@ -25,16 +25,16 @@ export function LeaderCard({ leader, className = "" }: Props) {
   return (
     <article className={`rounded-xl border border-border bg-card p-3 ${className}`}>
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-[#00A3E0]/10 text-sm font-black text-[#00A3E0]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-[#00A3E0]/10 text-sm font-black text-[#00A3E0]">
           {initials || <UserRound className="h-5 w-5" />}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="truncate text-sm font-bold">{name || "Umwirondoro nturuzuzwa"}</h3>
-            {verified && <span className="inline-flex items-center gap-1 rounded-full bg-[#20603D]/10 px-2 py-0.5 text-[10px] font-semibold text-[#20603D]"><CheckCircle2 className="h-3 w-3"/> Byemejwe</span>}
+            {verified && <span className="inline-flex items-center gap-1 rounded-full bg-[#20603D]/10 px-2 py-0.5 text-[11px] font-semibold text-[#20603D]"><CheckCircle2 className="h-3 w-3"/> Byemejwe</span>}
           </div>
           <p className="mt-0.5 text-xs font-semibold text-[#00A3E0]">{roleLabel}</p>
-          <p className="mt-1 flex items-center gap-1 text-[10px] text-muted-foreground"><MapPin className="h-3 w-3 text-[#20603D]"/> {areaName} · {levelLabel}</p>
+          <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground"><MapPin className="h-3 w-3 text-[#20603D]"/> {areaName} · {levelLabel}</p>
         </div>
       </div>
     </article>

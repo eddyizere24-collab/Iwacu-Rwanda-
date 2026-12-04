@@ -387,7 +387,7 @@ export function RegistryDetails({
                 <textarea required minLength={4} maxLength={2000} rows={2} value={identityChangeReason} onChange={(e) => setIdentityChangeReason(e.target.value)} placeholder="Urugero: byemejwe n'inyandiko y'irangamimerere..." className="mt-1 w-full rounded-lg border border-input bg-background p-2.5 text-xs" />
               </label>
               <div className="flex items-center justify-between gap-2 sm:col-span-2">
-                <span className="text-[10px] text-muted-foreground">Identity version: {legalVersion}</span>
+                <span className="text-[11px] text-muted-foreground">Identity version: {legalVersion}</span>
                 <button type="button" onClick={() => void saveIdentity()} disabled={saving || identityChangeReason.trim().length < 4 || (legalFirstName === firstName && legalLastName === lastName)} className="min-h-[36px] rounded-lg border border-border px-3 text-[11px] font-bold disabled:opacity-50">Bika amazina</button>
               </div>
             </div>
@@ -426,7 +426,7 @@ export function RegistryDetails({
                 <div className="min-w-0">
                   <p className="text-xs font-semibold">{item.label || item.contact_type}</p>
                   <p className="break-all text-sm">{item.contact_value}</p>
-                  <span className="mt-1 inline-flex rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold">
+                  <span className="mt-1 inline-flex rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold">
                     {item.visibility === "public" && item.public_approved_at ? "Public · approved" : "Private"}
                   </span>
                 </div>
@@ -472,7 +472,7 @@ export function RegistryDetails({
               <div key={item.id} className="border-b border-border p-3 last:border-0">
                 <p className="text-xs font-bold">Version {item.version} · {item.first_name} {item.last_name}</p>
                 {item.change_reason && <p className="text-[11px] text-muted-foreground">{item.change_reason}</p>}
-                <time className="text-[10px] text-muted-foreground">{new Date(item.archived_at).toLocaleString("rw-RW")}</time>
+                <time className="text-[11px] text-muted-foreground">{new Date(item.archived_at).toLocaleString("rw-RW")}</time>
               </div>
             ))}
           </section>
@@ -489,13 +489,13 @@ export function RegistryDetails({
               <input type="date" value={evidenceIssuedOn} onChange={(e) => setEvidenceIssuedOn(e.target.value)} className="min-h-[40px] rounded-lg border border-input bg-background px-2 text-xs" />
               <input type="date" value={evidenceValidUntil} onChange={(e) => setEvidenceValidUntil(e.target.value)} className="min-h-[40px] rounded-lg border border-input bg-background px-2 text-xs" />
               <input required type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setEvidenceFile(e.target.files?.[0] ?? null)} className="min-h-[40px] text-xs sm:col-span-2" />
-              <p className="text-[10px] text-muted-foreground sm:col-span-2">PDF/JPG/PNG · ≤5 MB · ibikwa muri leader-dossier private bucket. Reviewers babifitiye uburenganzira gusa ni bo bahabwa signed URL y'amasegonda 60.</p>
+              <p className="text-[11px] text-muted-foreground sm:col-span-2">PDF/JPG/PNG · ≤5 MB · ibikwa muri leader-dossier private bucket. Reviewers babifitiye uburenganzira gusa ni bo bahabwa signed URL y'amasegonda 60.</p>
               <button type="submit" disabled={evidenceBusy || !caseId || !evidenceFile} className="min-h-[40px] rounded-lg bg-[#20603D] px-3 text-xs font-bold text-white disabled:opacity-50">{evidenceBusy ? "Turabika..." : "Ohereza evidence"}</button>
             </form>
             {evidence.length === 0 ? <p className="p-3 text-xs text-muted-foreground">Nta evidence irabikwa.</p> : evidence.map((item) => (
               <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border p-3">
                 <div><p className="text-xs font-bold">{item.evidence_type} · {item.reference_number}</p><p className="text-[11px] text-muted-foreground">{item.issuer} · {item.issued_on ?? "Itariki itazwi"} · {item.mime_type ?? "Metadata gusa"}</p></div>
-                {item.mime_type && <button type="button" onClick={() => void openEvidence(item.id)} className="min-h-[36px] rounded-lg border border-border px-3 text-[10px] font-semibold">Fungura (60s)</button>}
+                {item.mime_type && <button type="button" onClick={() => void openEvidence(item.id)} className="min-h-[36px] rounded-lg border border-border px-3 text-[11px] font-semibold">Fungura (60s)</button>}
               </div>
             ))}
           </section>

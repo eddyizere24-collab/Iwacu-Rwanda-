@@ -36,7 +36,7 @@ export function LocationButton({
         aria-busy={isLoading}
         aria-label={label}
         className={`
-          group relative inline-flex min-h-[44px] w-full max-w-[260px] items-center justify-center gap-2
+          group relative inline-flex min-h-[40px] w-full max-w-[260px] items-center justify-center gap-2
           rounded-full px-4 py-2 text-sm font-bold text-[#06231A]
           bg-[#FAD201]
           shadow-[0_4px_12px_rgba(6,35,26,0.16)]

@@ -48,7 +48,7 @@ export function LanguageSwitcher() {
             aria-label="Hitamo ururimi"
             className="iwacu-language-menu absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-emerald-900/10 bg-white p-1.5 text-[#10261C] shadow-[0_16px_42px_rgba(6,35,26,0.24)]"
           >
-            <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#718077]">
+            <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#718077]">
               {locale === "rw" ? "Ururimi" : locale === "en" ? "Language" : "Langue"}
             </p>
             {SUPPORTED_LOCALES.map((item) => (

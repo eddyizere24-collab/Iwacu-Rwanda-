@@ -172,20 +172,19 @@ export function AccessibilityInfoPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-      <header className="photo-surface photo-hills relative overflow-hidden rounded-[28px] p-6 shadow-[0_18px_48px_rgba(6,35,26,0.18)] sm:p-10">
-        <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
+    <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-10">
+      <header className="photo-surface photo-hills relative overflow-hidden rounded-[24px] p-4 shadow-[0_18px_48px_rgba(6,35,26,0.18)] sm:p-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#FAD201]">{text.eyebrow}</p>
         <h1 className="mt-3 max-w-3xl text-2xl font-extrabold leading-tight text-white sm:text-4xl">{text.title}</h1>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/95 sm:text-base">{text.intro}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-normal text-white/95 sm:text-base">{text.intro}</p>
       </header>
 
       <section className="mt-5 rounded-2xl border border-[#c9ddcf] bg-white/95 p-4 shadow-sm sm:p-5">
         <h2 className="text-lg font-extrabold text-[#123D2D]">{text.how}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#405448]">{text.open}</p>
+        <p className="mt-2 text-sm leading-normal text-[#405448]">{text.open}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/" className="inline-flex min-h-[44px] items-center rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">{text.back}</Link>
-          <Link href="/contact" className="inline-flex min-h-[44px] items-center rounded-xl border border-[#20603D] px-4 py-2 text-sm font-bold text-[#20603D] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">{text.contact}</Link>
+          <Link href="/" className="inline-flex min-h-[40px] items-center rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">{text.back}</Link>
+          <Link href="/contact" className="inline-flex min-h-[40px] items-center rounded-xl border border-[#20603D] px-4 py-2 text-sm font-bold text-[#20603D] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">{text.contact}</Link>
         </div>
       </section>
 
@@ -198,7 +197,7 @@ export function AccessibilityInfoPage() {
               </span>
               {title}
             </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#405448]">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-normal text-[#405448]">
               {items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
@@ -207,14 +206,14 @@ export function AccessibilityInfoPage() {
 
       <RslGuideLibrary />
 
-      <p className="mt-5 rounded-2xl border border-[#ead9a4] bg-[#fffbed] p-4 text-sm leading-relaxed text-[#57461b]">
+      <p className="mt-5 rounded-2xl border border-[#ead9a4] bg-[#fffbed] p-4 text-sm leading-normal text-[#57461b]">
         {text.honest}
       </p>
 
-      <section className="mt-5 rounded-2xl border border-[#c9ddcf] bg-white/95 p-5 shadow-sm">
+      <section className="mt-5 rounded-2xl border border-[#c9ddcf] bg-white/95 p-4 shadow-sm">
         <h2 className="text-lg font-extrabold text-[#123D2D]">{text.feedback}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#405448]">{text.feedbackText}</p>
-        <a href="mailto:izereeddy244@gmail.com" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">
+        <p className="mt-2 text-sm leading-normal text-[#405448]">{text.feedbackText}</p>
+        <a href="mailto:izereeddy244@gmail.com" className="mt-3 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">
           <Mail className="h-4 w-4" aria-hidden />
           {text.contact}
         </a>

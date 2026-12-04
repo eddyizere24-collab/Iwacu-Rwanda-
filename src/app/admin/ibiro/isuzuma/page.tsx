@@ -51,7 +51,7 @@ function VerifyInner() {
   }
 
   const href = (s: string) => "/admin/ibiro/isuzuma?state=" + s + (under ? "&under=" + under : "");
-  const chip = (a: boolean) => "inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
+  const chip = (a: boolean) => "inline-flex min-h-[40px] items-center rounded-full px-4 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -70,12 +70,12 @@ function VerifyInner() {
 
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {items === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {items && items.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("vf_empty")}</p>}
+      {items && items.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("vf_empty")}</p>}
       {items && items.length > 0 && <p className="mb-3 text-sm font-semibold text-muted-foreground">{t("results")}: {total}</p>}
 
       <ul className="space-y-4">
         {(items ?? []).map((it) => (
-          <li key={it.unit_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <li key={it.unit_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex flex-wrap items-start gap-4">
               <LeaderPhoto name={it.leader_name} path={it.leader_photo} size={64} />
               <div className="min-w-0 flex-1 basis-56">
@@ -94,10 +94,10 @@ function VerifyInner() {
             {it.verified_at && <p className="mt-3 text-xs text-muted-foreground">{t("vf_by")} {it.verified_by_name ?? "—"} · {when(it.verified_at)}</p>}
             <div className="mt-4 flex flex-wrap gap-3">
               <button type="button" disabled={busy === it.unit_id} onClick={() => void toggle(it)}
-                className={"inline-flex min-h-[48px] items-center rounded-xl px-5 text-base font-bold disabled:opacity-60 " + (it.verified_at ? "bg-muted hover:bg-muted/70" : "bg-[#20603D] text-white hover:bg-[#1b5234]")}>
+                className={"inline-flex min-h-[44px] items-center rounded-xl px-4 text-base font-bold disabled:opacity-60 " + (it.verified_at ? "bg-muted hover:bg-muted/70" : "bg-[#20603D] text-white hover:bg-[#1b5234]")}>
                 {it.verified_at ? t("vf_unconfirm") : t("vf_confirm")}
               </button>
-              <Link href={unitHref(it.scope_code)} className="inline-flex min-h-[48px] items-center rounded-xl bg-muted px-5 text-base font-bold hover:bg-muted/70">{t("open")}</Link>
+              <Link href={unitHref(it.scope_code)} className="inline-flex min-h-[44px] items-center rounded-xl bg-muted px-4 text-base font-bold hover:bg-muted/70">{t("open")}</Link>
             </div>
           </li>
         ))}

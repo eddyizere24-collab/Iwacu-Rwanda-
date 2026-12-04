@@ -142,7 +142,7 @@ export function ReadAloudButton({ text, label }: ReadAloudButtonProps) {
       <button
         type="button"
         onClick={() => void startOrToggle()}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-[#F4F9F5] px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
         aria-label={currentLabel}
         aria-pressed={speaking && !paused}
       >
@@ -157,14 +157,14 @@ export function ReadAloudButton({ text, label }: ReadAloudButtonProps) {
         <button
           type="button"
           onClick={stop}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-white px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#BFD6C8] bg-white px-3 py-2 text-xs font-bold text-[#174B37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
         >
           <Square className="h-3.5 w-3.5" aria-hidden />
           {t("Hagarika gusoma")}
         </button>
       )}
       {notice && (
-        <p role="status" aria-live="polite" className="w-full rounded-xl border border-[#c8dbcf] bg-[#f2f8f4] px-3 py-2 text-xs leading-relaxed text-[#294c37]">
+        <p role="status" aria-live="polite" className="w-full rounded-xl border border-[#c8dbcf] bg-[#f2f8f4] px-3 py-2 text-xs leading-normal text-[#294c37]">
           {notice}
         </p>
       )}

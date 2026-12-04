@@ -58,7 +58,7 @@ function PlacesInner() {
     return () => clearTimeout(h);
   }, [q, urlQ, level, under, vacant, router]);
 
-  const chip = (active: boolean) => "min-h-[44px] inline-flex items-center rounded-full px-5 text-sm font-bold " + (active ? "bg-[#20603D] text-white" : "bg-muted text-foreground hover:bg-muted/70");
+  const chip = (active: boolean) => "min-h-[40px] inline-flex items-center rounded-full px-4 text-sm font-bold " + (active ? "bg-[#20603D] text-white" : "bg-muted text-foreground hover:bg-muted/70");
   const v = vacant === "1" ? true : vacant === "0" ? false : undefined;
 
   return (
@@ -79,7 +79,7 @@ function PlacesInner() {
         <Link href={placesHref({ level: level || undefined, under: under || undefined, vacant: true, q: urlQ || undefined })} className={chip(v === true)}>{t("filter_vacant")}</Link>
         <Link href={placesHref({ level: level || undefined, under: under || undefined, vacant: false, q: urlQ || undefined })} className={chip(v === false)}>{t("filter_has")}</Link>
         {under && (
-          <Link href={placesHref({ level: level || undefined, vacant: v, q: urlQ || undefined })} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">
+          <Link href={placesHref({ level: level || undefined, vacant: v, q: urlQ || undefined })} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">
             {t("under")} {under} <X className="h-4 w-4" aria-label={t("clear")} />
           </Link>
         )}
@@ -87,7 +87,7 @@ function PlacesInner() {
 
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("empty_units")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("empty_units")}</p>}
       {rows && rows.length > 0 && <p className="mb-3 text-sm font-semibold text-muted-foreground">{t("results")}: {total}</p>}
 
       <ul className="space-y-3">

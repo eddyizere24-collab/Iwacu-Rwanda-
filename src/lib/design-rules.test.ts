@@ -43,12 +43,12 @@ test("no bare 30px+ headings: sizes above 28px start from the sm: breakpoint", (
   assert.deepEqual(offenders, [], "use text-2xl sm:text-4xl instead of a bare text-3xl or larger");
 });
 
-test("no new text below 11px (ratchet: count may only go down)", () => {
+test("no new text below 11px (only the header badge is 9px)", () => {
   let tiny = 0;
   for (const file of files) {
     tiny += (readFileSync(file, "utf8").match(/text-\[(8|9|10)px\]/g) ?? []).length;
   }
-  assert.ok(tiny <= 52, `${tiny} uses of text under 11px; the limit is 52 and must only fall`);
+  assert.ok(tiny <= 1, `${tiny} uses of text under 11px; the floor is 11px (the header badge is the only exception)`);
 });
 
 test("header icons are bare: no box, border or stripe in the header", () => {
@@ -67,4 +67,18 @@ test("header uses the accessibility figure and the microphone, not the eye or au
   const agent = readFileSync(join(ROOT, "src/components/IwacuRemoteAgent.tsx"), "utf8");
   assert.ok(access.includes("<Accessibility ") && !access.includes("<Eye "));
   assert.ok(agent.includes("<Mic className=\"relative") && !agent.includes("<AudioLines"));
+});
+
+test("no decorative ornaments: ribbons, lattice patterns, sun glow", () => {
+  for (const file of files) {
+    assert.ok(!readFileSync(file, "utf8").includes('className="ribbon-rwanda'), `${file} has a ribbon stripe`);
+  }
+  const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+  assert.ok(!css.includes("svg+xml"), "pattern backgrounds are not allowed");
+  assert.ok(/\.ribbon-rwanda \{\s*display: none !important;/.test(css));
+});
+
+test("every button and link gets a 40px hit area, not more", () => {
+  const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+  assert.ok(/button,\s*\[role="button"\],\s*a \{\s*min-height: 40px;\s*min-width: 40px;/.test(css));
 });

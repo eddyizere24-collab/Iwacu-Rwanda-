@@ -33,24 +33,24 @@ export default function LearningPage() {
       <div className="mb-4 flex gap-2">
         {(["pending", "approved"] as const).map((value) => (
           <button key={value} type="button" aria-pressed={status === value} onClick={() => setStatus(value)}
-            className={"min-h-[44px] rounded-xl border border-border px-4 text-sm font-bold " + (status === value ? "bg-[#20603D] text-white" : "bg-card")}>
+            className={"min-h-[40px] rounded-xl border border-border px-4 text-sm font-bold " + (status === value ? "bg-[#20603D] text-white" : "bg-card")}>
             {value === "pending" ? "Bitegereje" : "Byemejwe"}
           </button>
         ))}
       </div>
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {items === null && <p className="text-base text-muted-foreground">Birimo gufunguka...</p>}
-      {items && items.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Nta kirimo.</p>}
+      {items && items.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-muted-foreground">Nta kirimo.</p>}
       <ul className="space-y-3">
         {items?.map((item) => (
-          <li key={item.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <li key={item.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <p className="text-base font-semibold text-foreground">{item.question}</p>
             <p className="mt-1 text-xs text-muted-foreground">{item.lang.toUpperCase()} · {when(item.created_at)}</p>
             <div className="mt-3 flex gap-2">
               {status === "pending" && (
-                <button type="button" onClick={() => void decide(item.id, "approve")} className="min-h-[44px] rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white">Emeza</button>
+                <button type="button" onClick={() => void decide(item.id, "approve")} className="min-h-[40px] rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white">Emeza</button>
               )}
-              <button type="button" onClick={() => void decide(item.id, "reject")} className="min-h-[44px] rounded-xl border border-border px-4 text-sm font-bold">
+              <button type="button" onClick={() => void decide(item.id, "reject")} className="min-h-[40px] rounded-xl border border-border px-4 text-sm font-bold">
                 {status === "pending" ? "Anga" : "Siba"}
               </button>
             </div>

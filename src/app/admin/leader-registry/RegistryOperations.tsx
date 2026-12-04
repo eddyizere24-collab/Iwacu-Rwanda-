@@ -235,8 +235,8 @@ export function RegistryOperations({assignments,appointments,positions,onUpdated
           <h3 className="mb-2 text-xs font-bold">Admin assignments zigaragara muri scope yawe</h3>
           {managedAssignments.length===0?<p className="text-[11px] text-muted-foreground">Nta assignment y'abandi admin ubonera muri uru rwego.</p>:managedAssignments.map(item=>(
             <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-2 last:border-0">
-              <div className="min-w-0"><p className="text-xs font-semibold">{item.role_code} · {item.user_id.slice(0,8)}…</p><p className="text-[10px] text-muted-foreground">{item.grant_reason??"Uburenganzira bwatanzwe"} · {item.valid_until??"Nta tariki yo kurangira"}</p></div>
-              {!assignments.some(own=>own.id===item.id)&&item.assignment_status==="active"&&<button type="button" disabled={revokingId===item.id} onClick={()=>void revokeAssignment(item.id)} className="min-h-[36px] rounded-lg border border-red-200 px-2 text-[10px] font-semibold text-red-700 disabled:opacity-50">{revokingId===item.id?"Birahagarikwa...":"Hagarika access"}</button>}
+              <div className="min-w-0"><p className="text-xs font-semibold">{item.role_code} · {item.user_id.slice(0,8)}…</p><p className="text-[11px] text-muted-foreground">{item.grant_reason??"Uburenganzira bwatanzwe"} · {item.valid_until??"Nta tariki yo kurangira"}</p></div>
+              {!assignments.some(own=>own.id===item.id)&&item.assignment_status==="active"&&<button type="button" disabled={revokingId===item.id} onClick={()=>void revokeAssignment(item.id)} className="min-h-[36px] rounded-lg border border-red-200 px-2 text-[11px] font-semibold text-red-700 disabled:opacity-50">{revokingId===item.id?"Birahagarikwa...":"Hagarika access"}</button>}
             </div>
           ))}
         </div>
@@ -258,8 +258,8 @@ export function RegistryOperations({assignments,appointments,positions,onUpdated
         <div className="border-t border-border pt-2">
           {managedDelegations.length===0?<p className="text-[11px] text-muted-foreground">Nta delegation igaragara muri scope yawe.</p>:managedDelegations.map(item=>(
             <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-2 last:border-0">
-              <div className="min-w-0"><p className="text-xs font-semibold">{item.capability} · {item.grantee_user_id.slice(0,8)}…</p><p className="text-[10px] text-muted-foreground">Expires {item.valid_until} · {item.reason}</p></div>
-              {item.delegation_status==="active"&&<button type="button" disabled={revokingId===item.id} onClick={()=>void revokeDelegation(item.id)} className="min-h-[36px] rounded-lg border border-red-200 px-2 text-[10px] font-semibold text-red-700 disabled:opacity-50">Hagarika</button>}
+              <div className="min-w-0"><p className="text-xs font-semibold">{item.capability} · {item.grantee_user_id.slice(0,8)}…</p><p className="text-[11px] text-muted-foreground">Expires {item.valid_until} · {item.reason}</p></div>
+              {item.delegation_status==="active"&&<button type="button" disabled={revokingId===item.id} onClick={()=>void revokeDelegation(item.id)} className="min-h-[36px] rounded-lg border border-red-200 px-2 text-[11px] font-semibold text-red-700 disabled:opacity-50">Hagarika</button>}
             </div>
           ))}
         </div>

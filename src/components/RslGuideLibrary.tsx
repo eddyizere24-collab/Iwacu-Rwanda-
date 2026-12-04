@@ -18,7 +18,7 @@ export function RslGuideLibrary() {
       <h2 id="iwacu-rsl-guides-title" className="text-lg font-extrabold text-[#123D2D]">
         {t("Amashusho yemejwe mu Rurimi rw'Amarenga rw'u Rwanda")}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#405448]">
+      <p className="mt-2 text-sm leading-normal text-[#405448]">
         {t("Aya mashusho agaragazwa nyuma yo kugenzurwa n'abakoresha RSL no kwemeza uburenganzira bwo kuyatangaza.")}
       </p>
 
@@ -26,7 +26,7 @@ export function RslGuideLibrary() {
         {guides.map((guide) => (
           <article key={guide.id} className="min-w-0 rounded-xl border border-[#d7e3da] bg-white p-3">
             <h3 className="text-base font-extrabold text-[#123D2D]">{guide.title[locale]}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#405448]">{guide.description[locale]}</p>
+            <p className="mt-1 text-sm leading-normal text-[#405448]">{guide.description[locale]}</p>
 
             <video
               className="mt-3 aspect-video w-full rounded-xl bg-black"
@@ -44,10 +44,10 @@ export function RslGuideLibrary() {
             </video>
 
             <details className="mt-3 rounded-lg border border-[#d7e3da] bg-[#f7faf7] p-3">
-              <summary className="min-h-[44px] cursor-pointer font-bold text-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">
+              <summary className="min-h-[40px] cursor-pointer font-bold text-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]">
                 {t("Soma inyandiko y'iyi videwo")}
               </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#294c37]" lang={locale === "rw" ? "rw-RW" : locale === "fr" ? "fr-FR" : "en"}>
+              <p className="mt-2 text-sm leading-normal text-[#294c37]" lang={locale === "rw" ? "rw-RW" : locale === "fr" ? "fr-FR" : "en"}>
                 {guide.transcript[locale]}
               </p>
             </details>

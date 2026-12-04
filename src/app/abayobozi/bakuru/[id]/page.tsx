@@ -54,15 +54,14 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
   }[lang];
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
-      <Link href="/" className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
+    <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6 sm:py-10">
+      <Link href="/" className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
         <span>Subira ku bisubizo</span>
       </Link>
 
-      <article className="mt-4 overflow-hidden rounded-[28px] border border-white/70 bg-card shadow-[0_18px_48px_rgba(6,35,26,0.16)]">
-        <div className="photo-surface photo-canopy relative flex flex-col items-center gap-4 p-6 pt-8 sm:flex-row sm:items-start sm:p-8 sm:pt-10">
-          <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden />
+      <article className="mt-4 overflow-hidden rounded-[24px] border border-white/70 bg-card shadow-[0_18px_48px_rgba(6,35,26,0.16)]">
+        <div className="photo-surface photo-canopy relative flex flex-col items-center gap-4 p-4 pt-8 sm:flex-row sm:items-start sm:p-8 sm:pt-10">
           {leader.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -77,7 +76,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
               className="flex h-[160px] w-[160px] shrink-0 items-center justify-center rounded-full border-4 border-white/90 bg-[#e3ede4] text-4xl font-bold text-[#20603D] shadow-lg sm:h-[180px] sm:w-[180px]"
               aria-hidden
             >
-              {initials || <UserRound className="h-14 w-14" />}
+              {initials || <UserRound className="h-11 w-14" />}
             </div>
           )}
           <div className="min-w-0 flex-1 text-center sm:text-left">
@@ -90,13 +89,13 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-6">
+        <div className="space-y-5 p-4 sm:p-6">
           {isPresident ? (
             <>
               {presidentSections.map((section) => (
                 <section key={section.id}>
                   <h2 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{section.title[lang]}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground">{section.text[lang]}</p>
+                  <p className="mt-2 text-sm leading-normal text-foreground">{section.text[lang]}</p>
                 </section>
               ))}
               <section>
@@ -127,7 +126,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
                 <a
                   key={contact.type + contact.value}
                   href={contact.type === "email" ? "mailto:" + contact.value : "tel:" + contact.value}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
                 >
                   {contact.type === "email" ? <Mail className="h-3.5 w-3.5" aria-hidden /> : <Phone className="h-3.5 w-3.5" aria-hidden />}
                   {contact.label}
@@ -140,7 +139,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                       {link.label}
@@ -151,7 +150,7 @@ export default async function SeniorLeaderPage({ params }: PageProps) {
                 href={leader.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:border-[#20603D] hover:bg-[#20603D]/5"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 Urubuga rwemewe

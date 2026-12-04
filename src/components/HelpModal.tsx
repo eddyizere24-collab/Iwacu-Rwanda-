@@ -32,8 +32,8 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
       tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-        <div className="photo-surface photo-volcanoes relative px-6 py-5">
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+        <div className="photo-surface photo-volcanoes relative px-4 py-5">
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-white">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-[#FAD201]">
@@ -41,12 +41,12 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
               </div>
               <h2 id="help-modal-title" className="text-lg font-bold">Ubufasha</h2>
             </div>
-            <button type="button" onClick={onClose} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white hover:bg-white/25" aria-label="Funga">
+            <button type="button" onClick={onClose} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white hover:bg-white/25" aria-label="Funga">
               <X className="h-5 w-5" />
             </button>
           </div>
         </div>
-        <div className="p-6 pt-5">
+        <div className="p-4 pt-5">
 
         <div className="space-y-4 text-sm text-foreground">
           {/* J2: Uko ukoresha */}
@@ -94,7 +94,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
         <Link
           href="/ubufasha-buri-wese"
           onClick={onClose}
-          className="mt-4 flex min-h-[52px] items-center gap-3 rounded-xl border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-sm font-bold text-[#174a31] hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+          className="mt-4 flex min-h-[44px] items-center gap-3 rounded-xl border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-sm font-bold text-[#174a31] hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
         >
           <Accessibility className="h-5 w-5 shrink-0" aria-hidden />
           <span>{t("Uko IWACU yakira buri wese")}</span>
@@ -103,7 +103,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full min-h-[44px] rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-6 w-full min-h-[40px] rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
         >
           Funga
         </button>
@@ -135,7 +135,7 @@ export function PrivacyModal({
       tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-lg">
         <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
           <h2 id="privacy-modal-title" className="text-lg font-bold text-foreground">
             Amakuru yawe (Ibanga ry’amakuru)
@@ -143,14 +143,14 @@ export function PrivacyModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted text-muted-foreground hover:text-foreground"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted text-muted-foreground hover:text-foreground"
             aria-label="Funga"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="space-y-3.5 text-xs text-muted-foreground leading-relaxed">
+        <div className="space-y-3.5 text-xs text-muted-foreground leading-normal">
           <p>
             <strong className="text-foreground">Ntidusaba konti:</strong> Ntidusaba izina, ifoto cyangwa nimero ya telefone yawe.
           </p>
@@ -171,7 +171,7 @@ export function PrivacyModal({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full min-h-[44px] rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-6 w-full min-h-[40px] rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
         >
           Nabyumvise
         </button>

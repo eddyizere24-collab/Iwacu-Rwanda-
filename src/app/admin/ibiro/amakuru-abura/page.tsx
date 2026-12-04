@@ -50,10 +50,10 @@ export default function GapsPage() {
       <PageTitle title={t("gap_title")} hint={t("gap_hint")} />
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {alerts === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {alerts && alerts.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("gap_none")}</p>}
+      {alerts && alerts.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("gap_none")}</p>}
       <ul className="space-y-3">
         {alerts?.map((a) => (
-          <li key={a.alert_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <li key={a.alert_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-base font-extrabold text-foreground">{t(GAP_KEY[a.gap_type])}</p>
@@ -67,7 +67,7 @@ export default function GapsPage() {
             </div>
             {a.status !== "resolved" && (
               <button type="button" onClick={() => void update(a, a.status === "new" ? "reviewing" : "resolved")}
-                className="mt-4 min-h-[48px] w-full rounded-xl bg-[#20603D] px-4 text-base font-bold text-white">
+                className="mt-4 min-h-[44px] w-full rounded-xl bg-[#20603D] px-4 text-base font-bold text-white">
                 {a.status === "new" ? t("gap_start") : t("gap_confirm")}
               </button>
             )}

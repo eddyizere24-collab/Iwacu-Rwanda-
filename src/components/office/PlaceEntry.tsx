@@ -7,8 +7,8 @@ import { ArrowLeft, KeyRound } from "lucide-react";
 export type EntryTier = "district" | "sector" | "cell";
 type Place = { scope_code: string; level: string; name: string; parent_name: string | null };
 
-const INPUT = "min-h-[48px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]";
-const BTN = "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white transition hover:bg-[#1b5234] disabled:cursor-not-allowed disabled:opacity-60";
+const INPUT = "min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]";
+const BTN = "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white transition hover:bg-[#1b5234] disabled:cursor-not-allowed disabled:opacity-60";
 
 export function BackButton({ onClick }: { onClick: () => void }) {
   return (
@@ -101,7 +101,7 @@ export function PlaceEntry({ tier, onBack, fetcher = fetch, goto }: { tier: Entr
             {places?.map((p) => (
               <li key={p.scope_code}>
                 <button type="button" onClick={() => setPicked([...picked, p])}
-                  className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-input bg-background px-4 text-left text-base font-semibold hover:border-[#00A3E0]">
+                  className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-input bg-background px-4 text-left text-base font-semibold hover:border-[#00A3E0]">
                   <span>{p.name}</span>
                   {p.parent_name && step !== "district" && <span className="text-[11px] font-normal text-muted-foreground">{p.parent_name}</span>}
                 </button>

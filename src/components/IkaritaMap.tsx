@@ -805,7 +805,7 @@ export function IkaritaMap() {
         <form
           role="search"
           onSubmit={(event) => { event.preventDefault(); if (suggestions[0]) { if (isPoi(suggestions[0])) void selectPoi(suggestions[0]); else void selectScope(suggestions[0].scope_code, true); } }}
-          className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-white px-3 shadow-[0_6px_20px_rgba(6,35,26,0.28)]"
+          className="flex min-h-[44px] items-center gap-2 rounded-2xl bg-white px-3 shadow-[0_6px_20px_rgba(6,35,26,0.28)]"
         >
           <Search className="h-5 w-5 shrink-0 text-[#20603D]" aria-hidden />
           <input
@@ -816,7 +816,7 @@ export function IkaritaMap() {
             aria-label={t("Shakisha ahantu")}
             autoComplete="off"
             enterKeyHint="search"
-            className="min-h-[44px] w-full min-w-0 bg-transparent text-sm text-[#10261C] outline-none placeholder:text-[#6b7b72]"
+            className="min-h-[40px] w-full min-w-0 bg-transparent text-sm text-[#10261C] outline-none placeholder:text-[#6b7b72]"
           />
           {searching && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#20603D]" aria-label={t("Turimo gushaka")} />}
           {query && (
@@ -829,7 +829,7 @@ export function IkaritaMap() {
           <ul className="mt-1.5 max-h-[45dvh] overflow-y-auto rounded-2xl bg-white shadow-[0_10px_28px_rgba(6,35,26,0.3)]" role="listbox" aria-label={t("Ahantu habonetse")}>
             {suggestions.map((item) => (
               <li key={item.scope_code} role="option" aria-selected="false">
-                <button type="button" onClick={() => { setQuery(""); if (isPoi(item)) void selectPoi(item); else void selectScope(item.scope_code, true); }} className="flex min-h-[52px] w-full flex-col items-start justify-center px-4 py-2 text-left hover:bg-[#f1f6f2]">
+                <button type="button" onClick={() => { setQuery(""); if (isPoi(item)) void selectPoi(item); else void selectScope(item.scope_code, true); }} className="flex min-h-[44px] w-full flex-col items-start justify-center px-4 py-2 text-left hover:bg-[#f1f6f2]">
                   <span className="text-sm font-bold text-[#10261C]">
                     {displayName(item, locale)} <span className="text-[11px] font-semibold uppercase tracking-wide text-[#20603D]">{t(badge(item))}</span>
                   </span>
@@ -850,7 +850,7 @@ export function IkaritaMap() {
           disabled={status !== "ready"}
           aria-label={t("Inzira n'igihe")}
           title={t("Inzira n'igihe")}
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAD201] text-[#10261C] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f0c800] disabled:opacity-60"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAD201] text-[#10261C] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f0c800] disabled:opacity-60"
         >
           <RouteIcon className="h-5 w-5" aria-hidden />
         </button>
@@ -861,7 +861,7 @@ export function IkaritaMap() {
           disabled={locating || status !== "ready"}
           aria-label={t("Menya aho ndi")}
           title={t("Menya aho ndi")}
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0A6FA3] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2] disabled:opacity-60"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0A6FA3] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2] disabled:opacity-60"
         >
           {locating ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Crosshair className="h-5 w-5" aria-hidden />}
         </button>
@@ -871,7 +871,7 @@ export function IkaritaMap() {
           aria-pressed={layer === "terrain"}
           aria-label={layer === "street" ? t("Erekana imisozi") : t("Erekana imihanda")}
           title={layer === "street" ? t("Erekana imisozi") : t("Erekana imihanda")}
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#20603D] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2]"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#20603D] shadow-[0_4px_14px_rgba(6,35,26,0.3)] hover:bg-[#f1f6f2]"
         >
           <Layers className="h-5 w-5" aria-hidden />
         </button>
@@ -910,7 +910,7 @@ export function IkaritaMap() {
       {pickingField && (
         <div role="status" className="absolute inset-x-3 top-2 z-[1001] flex items-center justify-between gap-2 rounded-xl bg-[#FAD201] px-3 py-2 text-sm font-bold text-[#10261C] shadow-lg">
           <span>{pickingField === "origin" ? t("Kanda ku ikarita aho uhagurukira.") : t("Kanda ku ikarita aho ujya.")}</span>
-          <button type="button" onClick={() => { pickingRef.current = null; setPickingField(null); }} className="min-h-[44px] rounded-lg px-3 hover:bg-black/10">{t("Reka")}</button>
+          <button type="button" onClick={() => { pickingRef.current = null; setPickingField(null); }} className="min-h-[40px] rounded-lg px-3 hover:bg-black/10">{t("Reka")}</button>
         </div>
       )}
 
@@ -959,8 +959,8 @@ export function IkaritaMap() {
               <ul className="mt-1 max-h-[42dvh] overflow-y-auto rounded-xl bg-white text-[#10261C] shadow-[0_10px_28px_rgba(6,35,26,0.3)]" role="listbox" aria-label={t("Ahantu habonetse")}>
                 {fieldSuggestions.map((item) => (
                   <li key={item.scope_code} role="option" aria-selected="false">
-                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => void chooseFieldPlace(activeField, item)} className="flex min-h-[46px] w-full flex-col items-start justify-center px-3 py-1 text-left hover:bg-[#f1f6f2]">
-                      <span className="text-[13px] font-bold">{displayName(item, locale)} <span className="text-[10px] font-semibold uppercase tracking-wide text-[#20603D]">{t(badge(item))}</span></span>
+                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => void chooseFieldPlace(activeField, item)} className="flex min-h-[44px] w-full flex-col items-start justify-center px-3 py-1 text-left hover:bg-[#f1f6f2]">
+                      <span className="text-[13px] font-bold">{displayName(item, locale)} <span className="text-[11px] font-semibold uppercase tracking-wide text-[#20603D]">{t(badge(item))}</span></span>
                       {!isPoi(item) && item.full_path && <span className="text-[11px] leading-tight text-[#60746A]">{item.full_path}</span>}
                     </button>
                   </li>
@@ -1025,7 +1025,7 @@ export function IkaritaMap() {
                                 ))}
                               </ol>
                               <p className="text-[11px] text-white/70">{t("Igihe ni igereranya ukurikije ubwoko bw'umuhanda; umubyigano ntiubariwemo.")}</p>
-                              <p className="text-[10px] text-white/60">{t("Imihanda: © OpenStreetMap contributors (ODbL), yakusanyirijwe muri IWACU.")}</p>
+                              <p className="text-[11px] text-white/60">{t("Imihanda: © OpenStreetMap contributors (ODbL), yakusanyirijwe muri IWACU.")}</p>
                             </>
                           )}
                         </div>
@@ -1046,10 +1046,10 @@ export function IkaritaMap() {
           className={"absolute inset-x-0 bottom-0 z-[1000] overflow-y-auto rounded-t-3xl bg-[#174a31] px-4 pb-5 pt-2 text-white shadow-[0_-10px_30px_rgba(6,35,26,0.4)] " + (expanded ? "max-h-[62%]" : "max-h-[34%]")}
         >
           <div className="mx-auto mb-1 flex max-w-2xl items-center justify-between">
-            <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-label={expanded ? t("Gabanya") : t("Fungura byose")} className="flex h-11 min-w-[44px] items-center justify-center gap-1 text-xs font-semibold text-white/80">
+            <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-label={expanded ? t("Gabanya") : t("Fungura byose")} className="flex h-10 min-w-[40px] items-center justify-center gap-1 text-xs font-semibold text-white/80">
               {expanded ? <ChevronDown className="h-5 w-5" aria-hidden /> : <ChevronUp className="h-5 w-5" aria-hidden />}
             </button>
-            <button type="button" onClick={() => setSheetOpen(false)} aria-label={t("Funga")} className="flex h-11 w-11 items-center justify-center rounded-full text-white/90 hover:bg-white/10">
+            <button type="button" onClick={() => setSheetOpen(false)} aria-label={t("Funga")} className="flex h-10 w-10 items-center justify-center rounded-full text-white/90 hover:bg-white/10">
               <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
@@ -1072,12 +1072,12 @@ export function IkaritaMap() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="[&_button]:min-h-[44px]"><ReadAloudButton text={spokenPath} label={t("Soma aho hantu")} /></span>
-                  <button type="button" onClick={() => void share()} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10">
+                  <span className="[&_button]:min-h-[40px]"><ReadAloudButton text={spokenPath} label={t("Soma aho hantu")} /></span>
+                  <button type="button" onClick={() => void share()} className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10">
                     <Share2 className="h-4 w-4" aria-hidden />{t("Sangiza")}
                   </button>
                   {status === "ready" && (
-                    <button type="button" onClick={() => startTrip(place)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]">
+                    <button type="button" onClick={() => startTrip(place)} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]">
                       <Navigation className="h-4 w-4" aria-hidden />{t("Jya hano")}
                     </button>
                   )}
@@ -1103,7 +1103,7 @@ export function IkaritaMap() {
                       } catch { /* the home page simply opens without the chosen place */ }
                       window.location.assign("/");
                     }}
-                    className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]"
+                    className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#FAD201] px-4 text-sm font-bold text-[#10261C] hover:bg-[#f0c800]"
                   >
                     {t("Koresha aha hantu nk'aho ndi")}
                   </button>
@@ -1114,7 +1114,7 @@ export function IkaritaMap() {
                     <h3 className="mb-1.5 text-sm font-bold">{t(CHILD_LABEL[place.level] ?? "Ahantu")} ({place.children.length})</h3>
                     <div className="flex max-h-[26dvh] flex-wrap gap-2 overflow-y-auto">
                       {place.children.map((child) => (
-                        <button key={child.scope_code} type="button" data-no-localize="true" onClick={() => void selectScope(child.scope_code, true)} className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold hover:bg-white/20">
+                        <button key={child.scope_code} type="button" data-no-localize="true" onClick={() => void selectScope(child.scope_code, true)} className="inline-flex min-h-[40px] items-center rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold hover:bg-white/20">
                           {displayName(child, locale)}
                         </button>
                       ))}
@@ -1131,7 +1131,7 @@ export function IkaritaMap() {
                     levelPlaces={levelPlaces}
                   />
                 )}
-                <p className="text-[10px] text-white/60">{t("Amakarita: © OpenStreetMap; imbibi z'imidugudu zivanwa muri database ya IWACU.")}</p>
+                <p className="text-[11px] text-white/60">{t("Amakarita: © OpenStreetMap; imbibi z'imidugudu zivanwa muri database ya IWACU.")}</p>
               </>
             )}
           </div>

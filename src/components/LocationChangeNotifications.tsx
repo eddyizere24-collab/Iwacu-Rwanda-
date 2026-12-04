@@ -523,7 +523,7 @@ export function LocationChangeNotifications({
       </span>
       <div className="min-w-0">
         <h2 className="text-sm font-bold text-slate-900">Ubutumwa bw'aho uri n'imbibi z'imidugudu</h2>
-        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+        <p className="mt-1 text-xs leading-normal text-slate-600">
           {permission === "unsupported"
             ? "Iyi browser ntiyemera system notifications. Gerageza Chrome igezweho kuri HTTPS."
             : permission === "denied"

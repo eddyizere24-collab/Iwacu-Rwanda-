@@ -656,7 +656,7 @@ export default function LeaderRegistryPage() {
                 <h2 className="text-lg font-extrabold">Abayobozi n'imyanya yabo</h2>
                 <p className="text-xs text-muted-foreground">Buri muntu, appointment n'icyemezo cyo kumwemeza bigira records zitandukanye.</p>
               </div>
-              <button type="button" onClick={() => setShowCreate((value) => !value)} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white hover:bg-[#1b5234]">
+              <button type="button" onClick={() => setShowCreate((value) => !value)} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white hover:bg-[#1b5234]">
                 <Plus className="h-4 w-4" /> Andika umuyobozi
               </button>
             </div>
@@ -671,7 +671,7 @@ export default function LeaderRegistryPage() {
                 {assignments.length > 1 && (
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Konti / Agace ucunga</label>
-                    <select value={assignmentId} onChange={(event) => setAssignmentId(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm">
+                    <select value={assignmentId} onChange={(event) => setAssignmentId(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm">
                       {assignments.map((item) => <option key={item.id} value={item.id}>{item.role_code} · {item.boundary?.name_kiny ?? item.boundary?.scope_code}</option>)}
                     </select>
                   </div>
@@ -686,11 +686,11 @@ export default function LeaderRegistryPage() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-semibold">Amazina y'umuyobozi</label>
-                      <input required value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Izina" className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                      <input required value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Izina" className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-semibold">Izina ry'umuryango</label>
-                      <input required value={lastName} onChange={(event) => setLastName(event.target.value)} placeholder="Izina ry'umuryango" className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                      <input required value={lastName} onChange={(event) => setLastName(event.target.value)} placeholder="Izina ry'umuryango" className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                     </div>
                   </div>
                 ) : (
@@ -702,9 +702,9 @@ export default function LeaderRegistryPage() {
                       <div className="flex items-center justify-between gap-2 rounded-lg bg-[#20603D]/10 p-3">
                         <div className="min-w-0">
                           <p className="text-xs font-bold">{selectedExistingPerson.first_name} {selectedExistingPerson.last_name}</p>
-                          <p className="text-[10px] text-muted-foreground">Identity ID: {selectedExistingPerson.id.slice(0, 8)} · version {selectedExistingPerson.version}</p>
+                          <p className="text-[11px] text-muted-foreground">Identity ID: {selectedExistingPerson.id.slice(0, 8)} · version {selectedExistingPerson.version}</p>
                           {(selectedExistingPerson.appointments ?? []).slice(0, 2).map((appointment, index) => (
-                            <p key={index} className="text-[10px] text-muted-foreground">
+                            <p key={index} className="text-[11px] text-muted-foreground">
                               {appointment.position_title_kiny} · {appointment.administrative_unit_name_kiny}
                             </p>
                           ))}
@@ -713,7 +713,7 @@ export default function LeaderRegistryPage() {
                       </div>
                     ) : (
                       <>
-                        <input value={existingPersonSearch} onChange={(event) => setExistingPersonSearch(event.target.value)} placeholder="Andika nibura inyuguti 2 z'amazina..." className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                        <input value={existingPersonSearch} onChange={(event) => setExistingPersonSearch(event.target.value)} placeholder="Andika nibura inyuguti 2 z'amazina..." className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                         {peopleLoading && <p className="text-[11px] text-muted-foreground">Turimo gushakisha...</p>}
                         {!peopleLoading && existingPersonSearch.trim().length >= 2 && existingPeople.length === 0 && (
                           <p className="text-[11px] text-muted-foreground">Nta muntu ubonetse muri urwego konti yawe yemerewe kubona.</p>
@@ -725,12 +725,12 @@ export default function LeaderRegistryPage() {
                                 <span className="min-w-0">
                                   <span className="block font-semibold">{person.first_name} {person.last_name}</span>
                                   {(person.appointments ?? []).slice(0, 2).map((appointment, index) => (
-                                    <span key={index} className="block text-[10px] text-muted-foreground">
+                                    <span key={index} className="block text-[11px] text-muted-foreground">
                                       {appointment.position_title_kiny} · {appointment.administrative_unit_name_kiny}
                                     </span>
                                   ))}
                                 </span>
-                                <span className="shrink-0 text-[10px] text-muted-foreground">v{person.version}</span>
+                                <span className="shrink-0 text-[11px] text-muted-foreground">v{person.version}</span>
                               </button>
                             ))}
                           </div>
@@ -742,7 +742,7 @@ export default function LeaderRegistryPage() {
 
                 <div>
                   <label className="mb-1 block text-xs font-semibold">Umwanya (Position)</label>
-                  <select required value={positionId} onChange={(event) => setPositionId(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm">
+                  <select required value={positionId} onChange={(event) => setPositionId(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm">
                     <option value="">Hitamo umwanya wemejwe</option>
                     {positions.filter((item) => item.position_status === "approved").map((item) => (
                       <option key={item.id} value={item.id}>{item.title_kiny} · {levelName[item.required_boundary_level]}</option>
@@ -772,7 +772,7 @@ export default function LeaderRegistryPage() {
                       {unitsLoading ? (
                         <p className="text-xs text-muted-foreground">Turimo kuzana urutonde rw'ahantu...</p>
                       ) : unitOptions.length ? (
-                        <select value="" onChange={(event) => selectChildUnit(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm">
+                        <select value="" onChange={(event) => selectChildUnit(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm">
                           <option value="">Hitamo {levelName[unitOptions[0].level]}</option>
                           {unitOptions.map((unit) => <option key={unit.id} value={unit.id}>{unit.name_kiny}</option>)}
                         </select>
@@ -789,11 +789,11 @@ export default function LeaderRegistryPage() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Itariki atangiriraho</label>
-                    <input required type="date" value={effectiveFrom} onChange={(event) => setEffectiveFrom(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                    <input required type="date" value={effectiveFrom} onChange={(event) => setEffectiveFrom(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Ubwoko bw'icyemezo</label>
-                    <select value={evidenceType} onChange={(event) => setEvidenceType(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm">
+                    <select value={evidenceType} onChange={(event) => setEvidenceType(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm">
                       <option value="appointment_letter">Ibaruwa y'ishyirwaho</option>
                       <option value="official_gazette">Official Gazette</option>
                       <option value="ministerial_order">Iteka rya Minisiteri</option>
@@ -803,15 +803,15 @@ export default function LeaderRegistryPage() {
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Nimero y'inyandiko / Reference</label>
-                    <input required value={referenceNumber} onChange={(event) => setReferenceNumber(event.target.value)} placeholder="Urugero: MINALOC/..." className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                    <input required value={referenceNumber} onChange={(event) => setReferenceNumber(event.target.value)} placeholder="Urugero: MINALOC/..." className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Urwego rwayitanze (Issuer)</label>
-                    <input required value={issuer} onChange={(event) => setIssuer(event.target.value)} placeholder="Urwego rwatangaje ishyirwaho" className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                    <input required value={issuer} onChange={(event) => setIssuer(event.target.value)} placeholder="Urwego rwatangaje ishyirwaho" className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Itariki inyandiko yatangiweho</label>
-                    <input type="date" value={issuedOn} onChange={(event) => setIssuedOn(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                    <input type="date" value={issuedOn} onChange={(event) => setIssuedOn(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
                   </div>
                 </div>
 
@@ -819,8 +819,8 @@ export default function LeaderRegistryPage() {
                   Iyi ntambwe ibika metadata y'icyemezo gusa; upload y'inyandiko (file) n'uburyo bwo kuyigenzura bizongerwamo mu gice cya document storage. Umuyobozi ntahita agaragara ku baturage ataragenzurwa kandi ngo profile ye isohorwe.
                 </p>
                 <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                  <button type="button" onClick={() => setShowCreate(false)} className="min-h-[44px] rounded-xl border border-border px-4 text-sm font-semibold">Hagarika</button>
-                  <button type="submit" disabled={createBusy || !unitReady || !selectedPosition || (personMode === "existing" && !selectedExistingPerson)} className="min-h-[44px] rounded-xl bg-[#20603D] px-5 text-sm font-bold text-white disabled:opacity-50">
+                  <button type="button" onClick={() => setShowCreate(false)} className="min-h-[40px] rounded-xl border border-border px-4 text-sm font-semibold">Hagarika</button>
+                  <button type="submit" disabled={createBusy || !unitReady || !selectedPosition || (personMode === "existing" && !selectedExistingPerson)} className="min-h-[40px] rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:opacity-50">
                     {createBusy ? "Turimo kubika..." : "Ohereza ngo bisuzumwe"}
                   </button>
                 </div>
@@ -836,9 +836,9 @@ export default function LeaderRegistryPage() {
                 <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Shaka izina, umwanya cyangwa agace..." className="min-h-[40px] rounded-xl border border-input bg-background px-3 text-xs sm:w-64" />
               </div>
               {busy ? (
-                <p className="p-8 text-center text-sm text-muted-foreground">Turimo gufungura Registry...</p>
+                <p className="p-4 text-center text-sm text-muted-foreground">Turimo gufungura Registry...</p>
               ) : filteredAppointments.length === 0 ? (
-                <div className="p-8 text-center">
+                <div className="p-4 text-center">
                   <Users className="mx-auto h-8 w-8 text-muted-foreground/50" />
                   <p className="mt-2 text-sm font-semibold">Nta muyobozi urandikwa muri uru rwego.</p>
                   <p className="mt-1 text-xs text-muted-foreground">Nta makuru y'icyitegererezo yongerwamo. Kanda "Andika umuyobozi" utangire kwandika amakuru yemewe.</p>
@@ -962,29 +962,29 @@ export default function LeaderRegistryPage() {
             <form onSubmit={createPosition} className="grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-semibold">Code (unique)</label>
-                <input required value={positionCode} onChange={(event) => setPositionCode(event.target.value)} placeholder="village_leader" className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
+                <input required value={positionCode} onChange={(event) => setPositionCode(event.target.value)} placeholder="village_leader" className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold">Urwego rukenewe</label>
-                <select value={positionLevel} onChange={(event) => setPositionLevel(event.target.value as Position["required_boundary_level"])} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm">
+                <select value={positionLevel} onChange={(event) => setPositionLevel(event.target.value as Position["required_boundary_level"])} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm">
                   <option value="country">Igihugu</option><option value="district">Akarere</option><option value="sector">Umurenge</option><option value="cell">Akagari</option><option value="village">Umudugudu</option>
                 </select>
               </div>
-              <div><label className="mb-1 block text-xs font-semibold">Izina mu Kinyarwanda</label><input required value={titleKiny} onChange={(event) => setTitleKiny(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
-              <div><label className="mb-1 block text-xs font-semibold">Title in English</label><input required value={titleEng} onChange={(event) => setTitleEng(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
-              <div><label className="mb-1 block text-xs font-semibold">Titre en français</label><input required value={titleFra} onChange={(event) => setTitleFra(event.target.value)} className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
-              <div className="sm:col-span-2"><label className="mb-1 block text-xs font-semibold">Source / spec section (required)</label><input required minLength={5} maxLength={500} value={positionSource} onChange={(event) => setPositionSource(event.target.value)} placeholder="Urugero: Governance Specification §6.4; public.leaders.role enum" className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
-              <label className="flex min-h-[44px] items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={positionExclusive} onChange={(event) => setPositionExclusive(event.target.checked)} /> Umwanya umwe gusa muri buri gace (exclusive)</label>
-              <div className="sm:col-span-2"><button type="submit" disabled={positionBusy} className="min-h-[44px] rounded-xl bg-[#20603D] px-5 text-sm font-bold text-white disabled:opacity-50">{positionBusy ? "Turimo kubika..." : "Bika nka Draft"}</button></div>
+              <div><label className="mb-1 block text-xs font-semibold">Izina mu Kinyarwanda</label><input required value={titleKiny} onChange={(event) => setTitleKiny(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
+              <div><label className="mb-1 block text-xs font-semibold">Title in English</label><input required value={titleEng} onChange={(event) => setTitleEng(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
+              <div><label className="mb-1 block text-xs font-semibold">Titre en français</label><input required value={titleFra} onChange={(event) => setTitleFra(event.target.value)} className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
+              <div className="sm:col-span-2"><label className="mb-1 block text-xs font-semibold">Source / spec section (required)</label><input required minLength={5} maxLength={500} value={positionSource} onChange={(event) => setPositionSource(event.target.value)} placeholder="Urugero: Governance Specification §6.4; public.leaders.role enum" className="min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm" /></div>
+              <label className="flex min-h-[40px] items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={positionExclusive} onChange={(event) => setPositionExclusive(event.target.checked)} /> Umwanya umwe gusa muri buri gace (exclusive)</label>
+              <div className="sm:col-span-2"><button type="submit" disabled={positionBusy} className="min-h-[40px] rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:opacity-50">{positionBusy ? "Turimo kubika..." : "Bika nka Draft"}</button></div>
             </form>
 
             <div className="rounded-2xl border border-border bg-card">
-              {positions.length === 0 ? <p className="p-6 text-sm text-muted-foreground">Nta myanya irandikwa.</p> : positions.map((position) => (
+              {positions.length === 0 ? <p className="p-4 text-sm text-muted-foreground">Nta myanya irandikwa.</p> : positions.map((position) => (
                 <div key={position.id} className="flex flex-col gap-2 border-b border-border p-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0"><p className="font-bold">{position.title_kiny}</p><p className="text-xs text-muted-foreground">{position.code} · {position.title_eng} · {levelName[position.required_boundary_level]}</p><p className="mt-1 text-[10px] text-muted-foreground">Source: {position.source_reference ?? "Nta source yatanzwe"} · {position.is_exclusive ? "Exclusive office" : "Non-exclusive"}</p></div>
+                  <div className="min-w-0"><p className="font-bold">{position.title_kiny}</p><p className="text-xs text-muted-foreground">{position.code} · {position.title_eng} · {levelName[position.required_boundary_level]}</p><p className="mt-1 text-[11px] text-muted-foreground">Source: {position.source_reference ?? "Nta source yatanzwe"} · {position.is_exclusive ? "Exclusive office" : "Non-exclusive"}</p></div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-muted px-3 py-1 text-[11px] font-bold">{position.position_status}</span>
-                    {position.confirmation_required && <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-bold text-amber-900">Needs Boss confirmation</span>}
+                    {position.confirmation_required && <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900">Needs Boss confirmation</span>}
                     {position.position_status === "draft" && !position.confirmation_required && <button type="button" disabled={positionBusy} onClick={() => approvePosition(position)} className="min-h-[38px] rounded-lg bg-[#20603D] px-3 text-xs font-bold text-white">Emeza umwanya</button>}
                   </div>
                 </div>
@@ -996,7 +996,7 @@ export default function LeaderRegistryPage() {
         {tab === "audit" && (
           <section className="rounded-2xl border border-border bg-card">
             <div className="border-b border-border p-4"><h2 className="font-bold">Audit & Accountability</h2><p className="text-xs text-muted-foreground">Amateka y'ibikorwa byakozwe n'abafite uburenganzira.</p></div>
-            {audit.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">Nta gikorwa kirandikwa.</p> : audit.map((item) => (
+            {audit.length === 0 ? <p className="p-4 text-center text-sm text-muted-foreground">Nta gikorwa kirandikwa.</p> : audit.map((item) => (
               <div key={item.id} className="border-b border-border p-4 last:border-0">
                 <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-bold">{item.action} · {item.target_table}</p><time className="text-[11px] text-muted-foreground">{new Date(item.created_at).toLocaleString("rw-RW")}</time></div>
                 <p className="mt-1 text-xs text-muted-foreground">{item.actor_role ?? "Ubuyobozi"} · {item.changed_fields.join(", ") || "Nta field yanditswe"}</p>

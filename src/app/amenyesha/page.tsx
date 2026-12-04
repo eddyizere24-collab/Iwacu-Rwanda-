@@ -120,8 +120,8 @@ export default function NotificationArchivePage() {
   }, [items, dateLocale]);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
-      <header className="photo-surface photo-akagera overflow-hidden rounded-[26px] p-5 shadow-lg sm:p-7">
+    <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6 sm:py-10">
+      <header className="photo-surface photo-akagera overflow-hidden rounded-[24px] p-4 shadow-lg sm:p-7">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
@@ -134,14 +134,14 @@ export default function NotificationArchivePage() {
             type="button"
             onClick={refresh}
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/15 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/15 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden />
             Vugurura
           </button>
         </div>
         <div className="mt-6 flex items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+          <span className="flex h-11 w-12 items-center justify-center rounded-2xl bg-white/15">
             <Bell className="h-6 w-6 text-[#FAD201]" aria-hidden />
           </span>
           <div>
@@ -153,27 +153,27 @@ export default function NotificationArchivePage() {
             </h1>
           </div>
         </div>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/85">
+        <p className="mt-4 max-w-xl text-sm leading-normal text-white/85">
           Aha ni ho usubira kureba ubutumwa wigeze kwakira, harimo igihe wabwakiriye n'aho bwavugaga.
         </p>
       </header>
 
-      <div className="mt-4 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 text-xs leading-relaxed text-slate-700 shadow-sm">
+      <div className="mt-4 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 text-xs leading-normal text-slate-700 shadow-sm">
         Amamenyesha abikwa muri iyi telefone. Ushobora kuyasubiramo hano n'igihe utari kuri paji y'ibanze. Kuyasiba mu makuru ya browser bishobora kuyakuraho.
       </div>
 
       {loading && items.length === 0 ? (
-        <div role="status" className="mt-8 rounded-2xl bg-white/95 p-6 text-center text-sm text-slate-600 shadow">
+        <div role="status" className="mt-8 rounded-2xl bg-white/95 p-4 text-center text-sm text-slate-600 shadow">
           Turimo gufungura amamenyesha yawe...
         </div>
       ) : items.length === 0 ? (
         <div className="mt-8 rounded-2xl bg-white/95 p-7 text-center shadow">
           <Clock3 className="mx-auto h-8 w-8 text-emerald-700" aria-hidden />
           <h2 className="mt-3 text-base font-bold text-slate-900">Nta menyesha urakira arabikwa</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-normal text-slate-600">
             Nimara gukoresha “Menya aho uri” no kwemerera amamenyesha, ubutumwa bwawe buzatangira kugaragara hano.
           </p>
-          <Link href="/" className="mt-4 inline-flex items-center justify-center rounded-full bg-[#20603D] px-5 py-2.5 text-sm font-bold text-white">
+          <Link href="/" className="mt-4 inline-flex items-center justify-center rounded-full bg-[#20603D] px-4 py-2.5 text-sm font-bold text-white">
             Menya aho uri
           </Link>
         </div>
@@ -186,7 +186,7 @@ export default function NotificationArchivePage() {
                 {group.items.map((item) => (
                   <article key={item.id} className="rounded-2xl border border-white bg-white/95 p-4 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm font-bold leading-relaxed text-slate-900">{item.title}</h3>
+                      <h3 className="text-sm font-bold leading-normal text-slate-900">{item.title}</h3>
                       <time
                         dateTime={item.createdAt}
                         className="shrink-0 whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800"
@@ -194,8 +194,8 @@ export default function NotificationArchivePage() {
                         {timeLabel(item.createdAt, dateLocale)}
                       </time>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.body}</p>
-                    <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                    <p className="mt-2 text-sm leading-normal text-slate-700">{item.body}</p>
+                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                       Byabitswe muri iyi telefone
                     </p>
                   </article>

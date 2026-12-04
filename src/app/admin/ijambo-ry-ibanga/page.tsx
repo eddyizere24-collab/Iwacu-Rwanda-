@@ -6,7 +6,7 @@ import { Lock } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { passwordProblem } from "@/lib/office/office-logic";
 
-const field = "min-h-[48px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]";
+const field = "min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-[#00A3E0]";
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -38,14 +38,14 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-sky-100 bg-card p-6 shadow-2xl sm:p-9">
+    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-6">
+      <section className="w-full max-w-md rounded-2xl border border-sky-100 bg-card p-4 shadow-lg sm:p-9">
         <h1 className="mb-6 text-xl font-extrabold text-foreground">Hitamo ijambo ry'ibanga rishya</h1>
         <form onSubmit={submit} className="space-y-4">
           <input className={field} type="password" autoComplete="new-password" placeholder="Ijambo ry'ibanga rishya" value={password} onChange={(e) => setPassword(e.target.value)} required />
           <input className={field} type="password" autoComplete="new-password" placeholder="Ongera ryandike" value={again} onChange={(e) => setAgain(e.target.value)} required />
           {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">{error}</div>}
-          <button type="submit" disabled={busy} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:opacity-60">
+          <button type="submit" disabled={busy} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:opacity-60">
             <Lock className="h-4 w-4" /> {busy ? "…" : "Bika"}
           </button>
         </form>

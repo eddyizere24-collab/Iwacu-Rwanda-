@@ -73,7 +73,7 @@ export function DossierView({ scope }: { scope: string | null }) {
     await loadVer();
   }
 
-  if (error) return <p role="alert" className="rounded-2xl bg-red-50 p-6 text-base text-red-700">{error}</p>;
+  if (error) return <p role="alert" className="rounded-2xl bg-red-50 p-4 text-base text-red-700">{error}</p>;
   if (!d) return <p className="text-base text-muted-foreground">{t("loading")}</p>;
 
   const u = d.unit;
@@ -108,7 +108,7 @@ export function DossierView({ scope }: { scope: string | null }) {
   }
 
   const sectionTitle = "mb-4 text-lg font-extrabold text-foreground";
-  const card = "rounded-2xl border border-border bg-card p-6 shadow-sm";
+  const card = "rounded-2xl border border-border bg-card p-4 shadow-sm";
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -128,8 +128,7 @@ export function DossierView({ scope }: { scope: string | null }) {
       )}
 
       {/* Header */}
-      <header className="photo-surface photo-hills relative overflow-hidden rounded-3xl p-6 text-white shadow-md sm:p-8">
-        <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
+      <header className="photo-surface photo-hills relative overflow-hidden rounded-2xl p-4 text-white shadow-md sm:p-8">
         <p className="relative text-xs font-bold uppercase tracking-wider text-white/90">{t(levelKey(u.level))} · {t("code")} {u.scope_code}</p>
         <h1 className="relative mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">{title}</h1>
         <p className="relative mt-3 text-sm text-white/85">{t("as_of")}: {asOf}</p>
@@ -160,7 +159,7 @@ export function DossierView({ scope }: { scope: string | null }) {
               </span>
               {ver.verified_at && <span className="text-sm text-muted-foreground">{t("vf_by")} {ver.verified_by_name ?? "—"} · {when(ver.verified_at)}</span>}
               {ver.can_verify && (
-                <button type="button" disabled={busy} onClick={() => void toggleVer()} className="ml-auto inline-flex min-h-[44px] items-center rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white hover:bg-[#1b5234] disabled:opacity-60">
+                <button type="button" disabled={busy} onClick={() => void toggleVer()} className="ml-auto inline-flex min-h-[40px] items-center rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white hover:bg-[#1b5234] disabled:opacity-60">
                   {ver.verified_at ? t("vf_unconfirm") : t("vf_confirm")}
                 </button>
               )}
@@ -179,7 +178,7 @@ export function DossierView({ scope }: { scope: string | null }) {
                 <button type="button" disabled={busy} onClick={() => void act("reset")} className={quietBtn}><KeyRound className="h-4 w-4" /> {t("reset_access")}</button>
                 {accountStatus === "suspended"
                   ? <button type="button" disabled={busy} onClick={() => void act("resume")} className={quietBtn}><ShieldCheck className="h-4 w-4" /> {t("resume")}</button>
-                  : <button type="button" disabled={busy} onClick={() => void act("suspend")} className="inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-base font-bold text-red-700 hover:bg-red-50"><ShieldOff className="h-4 w-4" /> {t("suspend")}</button>}
+                  : <button type="button" disabled={busy} onClick={() => void act("suspend")} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-base font-bold text-red-700 hover:bg-red-50"><ShieldOff className="h-4 w-4" /> {t("suspend")}</button>}
               </>
             )}
           </div>
@@ -188,9 +187,9 @@ export function DossierView({ scope }: { scope: string | null }) {
 
       {/* Doors for this place */}
       <section aria-label={t("quick_links")} className="flex flex-wrap gap-2">
-        {u.child_level && <Link href={"/admin/ibiro/raporo?scope=" + u.scope_code} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-card px-5 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><BarChart3 className="h-4 w-4" />{t("nav_report")}</Link>}
-        <Link href={"/admin/ibiro/inyandiko?under=" + u.scope_code} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-card px-5 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><FileText className="h-4 w-4" />{t("nav_records")}</Link>
-        {u.child_level && <Link href={"/admin/ibiro/isuzuma?under=" + u.scope_code} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-card px-5 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><BadgeCheck className="h-4 w-4" />{t("nav_verify")}</Link>}
+        {u.child_level && <Link href={"/admin/ibiro/raporo?scope=" + u.scope_code} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-card px-4 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><BarChart3 className="h-4 w-4" />{t("nav_report")}</Link>}
+        <Link href={"/admin/ibiro/inyandiko?under=" + u.scope_code} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-card px-4 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><FileText className="h-4 w-4" />{t("nav_records")}</Link>
+        {u.child_level && <Link href={"/admin/ibiro/isuzuma?under=" + u.scope_code} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-card px-4 text-sm font-bold text-[#0a6d96] shadow-sm ring-1 ring-border hover:bg-muted"><BadgeCheck className="h-4 w-4" />{t("nav_verify")}</Link>}
       </section>
 
       {/* What needs attention */}
@@ -219,7 +218,7 @@ export function DossierView({ scope }: { scope: string | null }) {
               const c = d.levels[l];
               const expected = (l as string) !== "province";
               return (
-                <div key={l} className="rounded-xl bg-muted/50 p-5">
+                <div key={l} className="rounded-xl bg-muted/50 p-4">
                   <Link href={placesHref({ level: l, under: u.scope_code })} className="flex items-baseline justify-between gap-3 hover:underline">
                     <span className="text-base font-extrabold text-foreground">{t(levelKey(l, true))}</span>
                     <span className="text-2xl font-extrabold text-[#20603D]">{c.total}</span>
@@ -240,7 +239,7 @@ export function DossierView({ scope }: { scope: string | null }) {
           </div>
           <details className="mt-5 text-sm text-muted-foreground">
             <summary className="cursor-pointer font-bold text-foreground">{t("def_title")}</summary>
-            <p className="mt-2 leading-6">{t("def_text")}</p>
+            <p className="mt-2 leading-normal">{t("def_text")}</p>
           </details>
         </section>
       )}
@@ -251,7 +250,7 @@ export function DossierView({ scope }: { scope: string | null }) {
           <h2 className={sectionTitle}>{t(levelKey(d.children[0].level, true))} · {d.children.length}</h2>
           <ul className="space-y-3">
             {d.children.map((c) => (
-              <li key={c.unit_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <li key={c.unit_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex flex-wrap items-center gap-4">
                   <LeaderPhoto name={c.leader_name} path={c.leader_photo} size={52} tone={c.status === "vacant" ? "sun" : "forest"} />
                   <div className="min-w-0 flex-1 basis-56">
@@ -261,7 +260,7 @@ export function DossierView({ scope }: { scope: string | null }) {
                     </p>
                   </div>
                   {c.card_expected && <StatusChip status={c.status} />}
-                  <Link href={unitHref(c.scope_code)} aria-label={t("open") + " " + c.name} className="flex h-11 w-11 items-center justify-center rounded-full bg-muted hover:bg-muted/70"><ChevronRight className="h-5 w-5" /></Link>
+                  <Link href={unitHref(c.scope_code)} aria-label={t("open") + " " + c.name} className="flex h-10 w-10 items-center justify-center rounded-full bg-muted hover:bg-muted/70"><ChevronRight className="h-5 w-5" /></Link>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {SUB_ORDER.filter((l) => (c.sub[l] ?? 0) > 0).map((l) => (
@@ -378,7 +377,7 @@ export function DossierView({ scope }: { scope: string | null }) {
       {password && (
         <Sheet title={t("new_password")} onClose={() => setPassword(null)}>
           <div className="space-y-4">
-            <p className="select-all rounded-2xl bg-[#e3ede4] p-5 font-mono text-xl font-extrabold tracking-wider">{password}</p>
+            <p className="select-all rounded-2xl bg-[#e3ede4] p-4 font-mono text-xl font-extrabold tracking-wider">{password}</p>
             <p className="text-sm text-muted-foreground">{t("shown_once")}</p>
             <button type="button" onClick={() => setPassword(null)} className={quietBtn + " w-full"}>{t("close")}</button>
           </div>

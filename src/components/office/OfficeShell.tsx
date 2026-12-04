@@ -63,13 +63,13 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
 
   if (error) {
     return (
-      <main className="mx-auto max-w-xl px-6 py-16">
-        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-base text-red-700">{error}</div>
+      <main className="mx-auto max-w-xl px-4 py-16">
+        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-base text-red-700">{error}</div>
       </main>
     );
   }
   if (!ctx || !me) {
-    return <main className="mx-auto max-w-xl px-6 py-16 text-center text-base text-muted-foreground">{translate(lang, "loading")}</main>;
+    return <main className="mx-auto max-w-xl px-4 py-16 text-center text-base text-muted-foreground">{translate(lang, "loading")}</main>;
   }
 
   const a = me.assignments?.[0];
@@ -84,8 +84,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col md:flex-row">
         {/* Sidebar (desktop) / header + scrolling tabs (phone) */}
         <aside className="md:sticky md:top-0 md:h-screen md:w-72 md:shrink-0 md:overflow-y-auto md:pb-20">
-          <div className="photo-surface photo-hills relative overflow-hidden px-6 pb-6 pt-8 text-white md:min-h-[220px] md:rounded-br-[28px]">
-            <div className="ribbon-rwanda absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
+          <div className="photo-surface photo-hills relative overflow-hidden px-4 pb-6 pt-8 text-white md:min-h-[220px] md:rounded-br-[28px]">
             <div className="relative flex items-start gap-4">
               <LeaderPhoto name={name} path={null} size={56} tone="sun" />
               <div className="min-w-0 flex-1">
@@ -93,7 +92,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
                 <p className="mt-1 break-words text-xl font-extrabold leading-snug">{name}</p>
                 {me.profile?.job_title && <p className="mt-0.5 text-sm text-white/90">{me.profile.job_title}</p>}
               </div>
-              <button type="button" onClick={logout} aria-label={t("logout")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 md:hidden"><LogOut className="h-5 w-5" /></button>
+              <button type="button" onClick={logout} aria-label={t("logout")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 md:hidden"><LogOut className="h-5 w-5" /></button>
             </div>
           </div>
 
@@ -102,7 +101,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
               const active = id === "home" ? pathname === href : pathname.startsWith(href);
               return (
                 <Link key={href} href={href} aria-current={active ? "page" : undefined}
-                  className={"flex min-h-[48px] shrink-0 items-center gap-3 rounded-xl px-4 text-base font-bold transition " + (active ? "bg-[#20603D] text-white" : "bg-card text-foreground hover:bg-muted md:bg-transparent")}>
+                  className={"flex min-h-[44px] shrink-0 items-center gap-3 rounded-xl px-4 text-base font-bold transition " + (active ? "bg-[#20603D] text-white" : "bg-card text-foreground hover:bg-muted md:bg-transparent")}>
                   <Icon className="h-5 w-5" />
                   <span>{t(key)}</span>
                   {key === "nav_messages" && unread > 0 && <span className="rounded-full bg-[#00A3E0] px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}
@@ -118,7 +117,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
                   className={"min-h-[40px] flex-1 rounded-full text-xs font-extrabold uppercase " + (lang === l ? "bg-[#06231A] text-white" : "bg-muted text-foreground")}>{l}</button>
               ))}
             </div>
-            <button type="button" onClick={logout} className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-4 text-base font-bold text-foreground hover:bg-muted">
+            <button type="button" onClick={logout} className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-4 text-base font-bold text-foreground hover:bg-muted">
               <LogOut className="h-5 w-5" /> {t("logout")}
             </button>
           </div>
@@ -126,7 +125,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
 
         <main className="min-w-0 flex-1 px-4 pb-28 pt-6 sm:px-8 md:pt-10">
           {workspace && (
-            <div className="mx-auto mb-6 flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border-l-8 border-[#20603D] bg-card px-5 py-3 shadow-sm" role="banner">
+            <div className="mx-auto mb-6 flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border-l-8 border-[#20603D] bg-card px-4 py-3 shadow-sm" role="banner">
               <span className="text-sm font-extrabold uppercase tracking-wide text-[#20603D]">{t(("tier_" + tier) as Key)}</span>
               <span className="text-base font-extrabold text-foreground">{unitName(workspace.scope)}</span>
               <span className="text-xs font-semibold text-muted-foreground">{t("code")} {workspace.scope.scope_code}</span>

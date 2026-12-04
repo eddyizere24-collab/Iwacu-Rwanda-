@@ -68,14 +68,14 @@ export function AccessibilitySettings() {
                 <h2 id="iwacu-accessibility-title" className="mt-1 text-xl font-extrabold sm:text-2xl">
                   {t("Korohereza gukoresha urubuga")}
                 </h2>
-                <p id="iwacu-accessibility-description" className="mt-2 max-w-lg text-sm leading-relaxed text-[#405448]">
+                <p id="iwacu-accessibility-description" className="mt-2 max-w-lg text-sm leading-normal text-[#405448]">
                   {t("Hitamo uko amakuru akugaragarira. Ibyo wahisemo bibikwa muri iyi telefone kandi ntibihindura uko abandi babona urubuga.")}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#B9CBBF] bg-white text-[#173F2C] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-[#B9CBBF] bg-white text-[#173F2C] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                 aria-label={t("Funga")}
               >
                 <X className="h-5 w-5" aria-hidden />
@@ -85,12 +85,12 @@ export function AccessibilitySettings() {
             <div className="mt-5 space-y-5">
               <fieldset>
                 <legend className="text-sm font-extrabold text-[#173F2C]">{t("Ingano y'inyuguti")}</legend>
-                <p className="mt-1 text-xs leading-relaxed text-[#52665A]">{t("Wongera inyuguti ku rugero ukeneye. Ushobora guhitamo 200%.")}</p>
+                <p className="mt-1 text-xs leading-normal text-[#52665A]">{t("Wongera inyuguti ku rugero ukeneye. Ushobora guhitamo 200%.")}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {scaleOptions.map((scale) => (
                     <label
                       key={scale}
-                      className={"flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-2 py-2 text-sm font-extrabold focus-within:ring-2 focus-within:ring-[#00A3E0] " + (
+                      className={"flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-2 py-2 text-sm font-extrabold focus-within:ring-2 focus-within:ring-[#00A3E0] " + (
                         textScale === scale
                           ? "border-[#20603D] bg-[#e9f4ec] text-[#123e2a]"
                           : "border-[#cbd8cf] bg-white text-[#405448] hover:border-[#20603D]"
@@ -114,7 +114,7 @@ export function AccessibilitySettings() {
                 <label className="flex min-h-[64px] cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#d5e1d8] bg-white p-3">
                   <span>
                     <span className="block text-sm font-bold">{t("Amabara asobanutse kurushaho")}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-[#52665A]">{t("Byongera itandukaniro ry'inyandiko n'aho yanditse.")}</span>
+                    <span className="mt-1 block text-xs leading-normal text-[#52665A]">{t("Byongera itandukaniro ry'inyandiko n'aho yanditse.")}</span>
                   </span>
                   <input
                     type="checkbox"
@@ -127,7 +127,7 @@ export function AccessibilitySettings() {
                 <label className="flex min-h-[64px] cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#d5e1d8] bg-white p-3">
                   <span>
                     <span className="block text-sm font-bold">{t("Kugabanya inyeganyeza")}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-[#52665A]">{t("Bigabanya animation n'ibihinduka byihuta.")}</span>
+                    <span className="mt-1 block text-xs leading-normal text-[#52665A]">{t("Bigabanya animation n'ibihinduka byihuta.")}</span>
                   </span>
                   <input
                     type="checkbox"
@@ -140,7 +140,7 @@ export function AccessibilitySettings() {
                 <label className="flex min-h-[64px] cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#d5e1d8] bg-white p-3">
                   <span>
                     <span className="block text-sm font-bold">{t("Uburyo bworoshye")}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-[#52665A]">{t("Hagaragaza serivisi z'ingenzi mu buryo bworoshye.")}</span>
+                    <span className="mt-1 block text-xs leading-normal text-[#52665A]">{t("Hagaragaza serivisi z'ingenzi mu buryo bworoshye.")}</span>
                   </span>
                   <input
                     type="checkbox"
@@ -153,7 +153,7 @@ export function AccessibilitySettings() {
                 <label className="flex min-h-[64px] cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#d5e1d8] bg-white p-3">
                   <span>
                     <span className="block text-sm font-bold">{t("Kubika internet")}</span>
-                    <span className="mt-1 block text-xs leading-relaxed text-[#52665A]">{t("Ikarita izafunguka ari uko uyisabye kandi igabanye tiles.")}</span>
+                    <span className="mt-1 block text-xs leading-normal text-[#52665A]">{t("Ikarita izafunguka ari uko uyisabye kandi igabanye tiles.")}</span>
                   </span>
                   <input
                     type="checkbox"
@@ -164,7 +164,7 @@ export function AccessibilitySettings() {
                 </label>
               </div>
 
-              <p className="rounded-xl border border-[#d7e5dc] bg-[#f1f7f3] p-3 text-xs leading-relaxed text-[#294c37]">
+              <p className="rounded-xl border border-[#d7e5dc] bg-[#f1f7f3] p-3 text-xs leading-normal text-[#294c37]">
                 {t("Amafoto meza ya IWACU RWANDA yose agumaho. Iyi gahunda yo kubika internet ntisiba amafoto; igabanya gusa amakuru y'ikarita igihe uyikoresheje.")}
               </p>
 
@@ -172,7 +172,7 @@ export function AccessibilitySettings() {
                 <button
                   type="button"
                   onClick={resetAccessibilitySettings}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#b9cbbf] bg-white px-4 py-2 text-sm font-bold text-[#294c37] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[#b9cbbf] bg-white px-4 py-2 text-sm font-bold text-[#294c37] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden />
                   {t("Subiza uko byari bisanzwe")}
@@ -180,7 +180,7 @@ export function AccessibilitySettings() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#20603D] px-5 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#20603D] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                 >
                   {t("Bika kandi ufunge")}
                 </button>

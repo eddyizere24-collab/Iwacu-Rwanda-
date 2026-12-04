@@ -65,7 +65,7 @@ export function LeaderFeedbackForm({ appointmentId, administrativeUnitId }: Prop
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-2 min-h-[44px] rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted"
+        className="mt-2 min-h-[40px] rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted"
       >
         Hari ikibazo kuri aya makuru?
       </button>
@@ -80,7 +80,7 @@ export function LeaderFeedbackForm({ appointmentId, administrativeUnitId }: Prop
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="mt-1 min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-sm"
+          className="mt-1 min-h-[40px] w-full rounded-xl border border-input bg-background px-3 text-sm"
         >
           {CATEGORIES.map((item) => (
             <option key={item.value} value={item.value}>
@@ -114,7 +114,7 @@ export function LeaderFeedbackForm({ appointmentId, administrativeUnitId }: Prop
         <button
           type="submit"
           disabled={status === "sending"}
-          className="min-h-[44px] rounded-xl bg-[#20603D] px-4 text-xs font-bold text-white disabled:opacity-50"
+          className="min-h-[40px] rounded-xl bg-[#20603D] px-4 text-xs font-bold text-white disabled:opacity-50"
         >
           {status === "sending" ? "Turimo kohereza..." : "Ohereza"}
         </button>
@@ -125,7 +125,7 @@ export function LeaderFeedbackForm({ appointmentId, administrativeUnitId }: Prop
             setStatus("idle");
             setErrorText(null);
           }}
-          className="min-h-[44px] rounded-xl border border-border px-4 text-xs font-semibold"
+          className="min-h-[40px] rounded-xl border border-border px-4 text-xs font-semibold"
         >
           Funga
         </button>

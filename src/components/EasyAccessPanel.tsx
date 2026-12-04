@@ -95,7 +95,7 @@ export function EasyAccessPanel({
         <h2 id="iwacu-easy-access-title" className="mt-1 text-xl font-extrabold text-[#123D2D]">
           {t("Serivisi z'ingenzi")}
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-[#405448]">
+        <p className="mt-1 text-sm leading-normal text-[#405448]">
           {t("Hitamo icyo ushaka gukora. Kuri buri serivisi hari n'ubundi buryo bwo kuyikoresha.")}
         </p>
         <div className="mt-3">
@@ -109,7 +109,7 @@ export function EasyAccessPanel({
           onClick={onFindLocation}
           className="flex min-h-[76px] items-center gap-4 rounded-2xl border-2 border-[#20603D] bg-[#edf6f0] p-4 text-left text-[#123D2D] shadow-sm hover:bg-[#e1f0e6] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00A3E0]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#20603D] text-white">
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-[#20603D] text-white">
             <Compass className="h-7 w-7" aria-hidden />
           </span>
           <span>
@@ -123,7 +123,7 @@ export function EasyAccessPanel({
           onClick={onFindLeaders}
           className="flex min-h-[76px] items-center gap-4 rounded-2xl border-2 border-[#c9ddcf] bg-white p-4 text-left text-[#123D2D] shadow-sm hover:border-[#20603D] hover:bg-[#f5faf6] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00A3E0]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e5f2e9] text-[#20603D]">
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e5f2e9] text-[#20603D]">
             <Users className="h-7 w-7" aria-hidden />
           </span>
           <span>
@@ -137,7 +137,7 @@ export function EasyAccessPanel({
           onClick={onChooseVillage}
           className="flex min-h-[76px] items-center gap-4 rounded-2xl border-2 border-[#c9ddcf] bg-white p-4 text-left text-[#123D2D] shadow-sm hover:border-[#20603D] hover:bg-[#f5faf6] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00A3E0]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff6d5] text-[#6b5600]">
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff6d5] text-[#6b5600]">
             <List className="h-7 w-7" aria-hidden />
           </span>
           <span>
@@ -151,7 +151,7 @@ export function EasyAccessPanel({
           onClick={openAssistant}
           className="flex min-h-[76px] items-center gap-4 rounded-2xl border-2 border-[#c9ddcf] bg-white p-4 text-left text-[#123D2D] shadow-sm hover:border-[#20603D] hover:bg-[#f5faf6] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00A3E0]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e7f3fb] text-[#006b9d]">
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e7f3fb] text-[#006b9d]">
             <MessageCircle className="h-7 w-7" aria-hidden />
           </span>
           <span>
@@ -164,7 +164,7 @@ export function EasyAccessPanel({
           href="tel:112"
           className="flex min-h-[76px] items-center gap-4 rounded-2xl border-2 border-[#f0c9c9] bg-[#fff8f8] p-4 text-left text-[#702626] shadow-sm hover:bg-[#fff0f0] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#dc2626]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#b91c1c] text-white">
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-[#b91c1c] text-white">
             <Phone className="h-7 w-7" aria-hidden />
           </span>
           <span>
@@ -181,14 +181,14 @@ export function EasyAccessPanel({
             setGuideStep(0);
             setGuideOpen(true);
           }}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#20603D] bg-white px-4 py-2 text-sm font-bold text-[#174a31] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#20603D] bg-white px-4 py-2 text-sm font-bold text-[#174a31] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
         >
           <Compass className="h-4 w-4" aria-hidden />
           {t("Mfasha intambwe ku yindi")}
         </button>
       </div>
 
-      <p className="mt-4 rounded-xl bg-[#f3f7f4] p-3 text-xs leading-relaxed text-[#405448]">
+      <p className="mt-4 rounded-xl bg-[#f3f7f4] p-3 text-xs leading-normal text-[#405448]">
         {t("Ikarita ni amahitamo gusa. Ushobora gukoresha urutonde rw'imidugudu utayirebye.")}
       </p>
 
@@ -212,7 +212,7 @@ export function EasyAccessPanel({
               <button
                 type="button"
                 onClick={() => setGuideOpen(false)}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#B9CBBF] bg-white text-[#173F2C] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-[#B9CBBF] bg-white text-[#173F2C] hover:bg-[#edf6f0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
                 aria-label={t("Funga")}
               >
                 <X className="h-5 w-5" aria-hidden />
@@ -231,7 +231,7 @@ export function EasyAccessPanel({
               >
                 {activeGuideStep.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#294c37]">
+              <p className="mt-3 text-base leading-normal text-[#294c37]">
                 {activeGuideStep.description}
               </p>
               <div className="mt-4">
@@ -244,7 +244,7 @@ export function EasyAccessPanel({
                 type="button"
                 onClick={() => setGuideStep((current) => Math.max(0, current - 1))}
                 disabled={guideStep === 0}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#B9CBBF] bg-white px-4 py-2 text-sm font-bold text-[#294c37] hover:bg-[#edf6f0] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[#B9CBBF] bg-white px-4 py-2 text-sm font-bold text-[#294c37] hover:bg-[#edf6f0] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20603D]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden />
                 {t("Subira")}
@@ -253,7 +253,7 @@ export function EasyAccessPanel({
                 <button
                   type="button"
                   onClick={() => setGuideStep((current) => Math.min(guideSteps.length - 1, current + 1))}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-5 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                 >
                   {t("Komeza")}
                   <ChevronRight className="h-4 w-4" aria-hidden />
@@ -262,7 +262,7 @@ export function EasyAccessPanel({
                 <button
                   type="button"
                   onClick={() => setGuideOpen(false)}
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#20603D] px-5 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#20603D] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#17492d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A3E0]"
                 >
                   {t("Nabyumvise")}
                 </button>

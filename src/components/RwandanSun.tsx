@@ -40,7 +40,7 @@ export function RwandanSun({
       role="img"
       aria-label="Izuba ry'u Rwanda (Rwandan Sun)"
     >
-      {glow && (
+      {false && glow && (
         <div
           className="absolute inset-0 rounded-full blur-md opacity-60 animate-pulse pointer-events-none"
           style={{

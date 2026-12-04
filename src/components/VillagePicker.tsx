@@ -289,7 +289,7 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
           <span key={crumb.level + ":" + index} className="inline-flex items-center gap-1">
             {index > 0 && <ChevronRight className="h-3 w-3 text-muted-foreground" aria-hidden />}
             <button type="button" onClick={() => goBackTo(index)}
-              className="min-h-[44px] rounded-md px-1.5 font-semibold text-[#20603D] hover:bg-[#20603D]/5">
+              className="min-h-[40px] rounded-md px-1.5 font-semibold text-[#20603D] hover:bg-[#20603D]/5">
               {crumb.label}
             </button>
           </span>
@@ -301,13 +301,13 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
           <p className="text-xs text-muted-foreground">Umudugudu wari wemeje mbere</p>
           <p className="mt-1 text-sm font-semibold">{lastVillage.name_kiny}</p>
           <button type="button" onClick={() => onSelect(lastVillage.scope_code)}
-            className="mt-2 min-h-[44px] rounded-lg border border-emerald-700/30 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+            className="mt-2 min-h-[40px] rounded-lg border border-emerald-700/30 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
             Ongera uwemeze
           </button>
         </div>
       )}
 
-      <label className="flex min-h-[46px] items-center gap-2 rounded-xl border border-border bg-background px-3">
+      <label className="flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-background px-3">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
           placeholder={t("Shakisha izina ry'ahantu…")}
@@ -318,7 +318,7 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
         <div className="mt-3">
           {canAskPosition && (
             <button type="button" onClick={askPosition}
-              className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#20603D]/30 px-3 text-xs font-semibold text-[#20603D] hover:bg-[#20603D]/5">
+              className="mb-2 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#20603D]/30 px-3 text-xs font-semibold text-[#20603D] hover:bg-[#20603D]/5">
               <Crosshair className="h-4 w-4" aria-hidden />{t("Hafi yanjye")}
             </button>
           )}
@@ -335,11 +335,11 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
             {ordered.slice(0, shown).map((unit) => (
               <li key={unit.scope_code}>
                 <button type="button" onClick={() => chooseFound(unit)}
-                  className="flex min-h-[52px] w-full items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-left text-sm hover:border-[#20603D] hover:bg-[#20603D]/5 focus:outline-none focus:ring-2 focus:ring-[#20603D]">
+                  className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-left text-sm hover:border-[#20603D] hover:bg-[#20603D]/5 focus:outline-none focus:ring-2 focus:ring-[#20603D]">
                   <span className="min-w-0">
                     <span className="block font-semibold">
                       {locale === "en" && unit.name_eng ? unit.name_eng : unit.name_kiny}{" "}
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-[#20603D]">{t(TITLE[unit.level])}</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#20603D]">{t(TITLE[unit.level])}</span>
                     </span>
                     <span className="block text-xs text-muted-foreground">
                       {unit.path.map((place) => shortName(place.name_kiny)).join(" › ")}
@@ -355,7 +355,7 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
           </ul>
           {ordered.length > shown && (
             <button type="button" onClick={() => setShown((count) => count + 30)}
-              className="mt-2 min-h-[44px] w-full rounded-xl border border-border px-3 text-xs font-semibold text-[#20603D] hover:bg-[#20603D]/5">
+              className="mt-2 min-h-[40px] w-full rounded-xl border border-border px-3 text-xs font-semibold text-[#20603D] hover:bg-[#20603D]/5">
               {t("Erekana ibindi")} ({(ordered.length - shown).toLocaleString("rw-RW")})
             </button>
           )}
@@ -379,7 +379,7 @@ export function VillagePicker({ onSelect }: { onSelect: (scopeCode: string) => v
         <div className="mt-2 grid max-h-[300px] gap-2 overflow-y-auto sm:grid-cols-2">
           {browseChoices.map((choice) => (
             <button type="button" key={choice.id} onClick={() => choose(choice)}
-              className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-left text-sm hover:border-[#20603D] hover:bg-[#20603D]/5 focus:outline-none focus:ring-2 focus:ring-[#20603D]">
+              className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-left text-sm hover:border-[#20603D] hover:bg-[#20603D]/5 focus:outline-none focus:ring-2 focus:ring-[#20603D]">
               <span>
                 <span className="block font-semibold">{locale === "en" && choice.name_eng ? choice.name_eng : choice.name_kiny}</span>
                 {locale === "en" ? (

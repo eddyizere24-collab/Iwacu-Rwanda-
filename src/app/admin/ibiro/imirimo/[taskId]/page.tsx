@@ -57,15 +57,15 @@ export default function TaskDetailPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/admin/ibiro/imirimo" className="mb-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[#0a6d96]"><ArrowLeft className="h-4 w-4" />{t("back")}</Link>
+      <Link href="/admin/ibiro/imirimo" className="mb-4 inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-[#0a6d96]"><ArrowLeft className="h-4 w-4" />{t("back")}</Link>
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {!d && !error && <p className="text-base text-muted-foreground">{t("loading")}</p>}
       {task && (
         <>
-          <header className="mb-6 rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <header className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-sm">
             <p className="text-xs font-bold text-muted-foreground">{task.reference} · {t(("pr_" + task.priority) as Key)}{task.status === "cancelled" ? " · " + t("task_cancelled") : ""}</p>
             <h1 className="mt-1 text-2xl font-extrabold text-foreground">{task.title}</h1>
-            {task.body && <p className="mt-3 whitespace-pre-wrap text-base leading-7">{task.body}</p>}
+            {task.body && <p className="mt-3 whitespace-pre-wrap text-base leading-normal">{task.body}</p>}
             <p className="mt-3 text-sm text-muted-foreground">{t("due")}: {when(task.due_at)} · {task.issuer_name} · {task.issuer_unit}</p>
             <p className="mt-3 text-sm font-semibold">
               {(["assigned", "acknowledged", "in_progress", "submitted", "returned", "approved"] as const).map((s) => t(("ts_" + s) as Key) + " " + (counts[s] ?? 0)).join(" · ")}
@@ -75,7 +75,7 @@ export default function TaskDetailPage() {
 
           <ul className="space-y-4">
             {(d?.targets ?? []).map((x) => (
-              <li key={x.unit_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <li key={x.unit_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href={unitHref(x.scope_code)} className="text-lg font-extrabold text-[#0a6d96] underline underline-offset-2">{x.name}</Link>
                   <span className="text-sm text-muted-foreground">{t(levelKey(x.level))}{x.parent_name ? " · " + x.parent_name : ""}</span>

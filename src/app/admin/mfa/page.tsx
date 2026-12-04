@@ -182,8 +182,8 @@ export default function AdminMfaPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-8">
-      <section className="w-full max-w-md rounded-3xl border border-sky-100 bg-card p-6 shadow-2xl dark:border-sky-900 sm:p-9">
+    <main className="flex min-h-screen items-center justify-center bg-rwandan-gradient px-4 py-5">
+      <section className="w-full max-w-md rounded-2xl border border-sky-100 bg-card p-4 shadow-lg dark:border-sky-900 sm:p-9">
         <div className="mb-6 flex flex-col items-center text-center">
           <RwandanSun size={48} glow />
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#00A3E0]/15 px-3 py-1 text-[11px] font-bold text-[#00A3E0]">
@@ -246,7 +246,7 @@ export default function AdminMfaPage() {
                 required
                 value={code}
                 onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                className="min-h-[50px] w-full rounded-xl border border-input bg-background px-3 text-center text-lg font-bold tracking-[0.35em] outline-none focus:ring-2 focus:ring-[#00A3E0]"
+                className="min-h-[44px] w-full rounded-xl border border-input bg-background px-3 text-center text-lg font-bold tracking-[0.35em] outline-none focus:ring-2 focus:ring-[#00A3E0]"
                 placeholder="000000"
               />
             </div>
@@ -260,7 +260,7 @@ export default function AdminMfaPage() {
             <button
               type="submit"
               disabled={busy || code.length !== 6 || !factorId}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#20603D] px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
               {busy ? "Turimo kugenzura kode..." : "Emeza kandi ukomeze"}
@@ -273,7 +273,7 @@ export default function AdminMfaPage() {
             <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
               {error}
             </div>
-            <button onClick={() => window.location.reload()} className="min-h-[44px] w-full rounded-xl border border-border text-sm font-bold">
+            <button onClick={() => window.location.reload()} className="min-h-[40px] w-full rounded-xl border border-border text-sm font-bold">
               Ongera ugerageze
             </button>
           </div>

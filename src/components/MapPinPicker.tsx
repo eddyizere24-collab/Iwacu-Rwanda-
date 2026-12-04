@@ -314,13 +314,13 @@ export function MapPinPicker({
               <button
                 type="button"
                 onClick={() => onSelect(selected.latitude, selected.longitude, 200)}
-                className="mt-3 min-h-[44px] w-full rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492D]"
+                className="mt-3 min-h-[40px] w-full rounded-xl bg-[#20603D] px-4 py-2 text-sm font-bold text-white hover:bg-[#17492D]"
               >
                 Koresha aha hantu
               </button>
             </div>
           )}
-          <p className="mt-2 text-[10px] text-muted-foreground">
+          <p className="mt-2 text-[11px] text-muted-foreground">
             Amakarita: &copy; OpenStreetMap; imbibi z'imidugudu zivanwa muri database. IP cyangwa GPS ishobora kwibeshya; genzura umudugudu mbere yo kuwemeza.
           </p>
         </div>

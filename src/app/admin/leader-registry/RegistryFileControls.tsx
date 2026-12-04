@@ -220,8 +220,8 @@ export function RegistryFileControls({ appointmentId, personId, profileExists, p
         </form>
         {employment.length === 0 ? <p className="text-[11px] text-muted-foreground">Nta mateka y'akazi arandikwa.</p> : employment.map((item) => (
           <div key={item.id} className="flex items-start justify-between gap-2 border-t border-border py-2">
-            <div><p className="text-xs font-semibold">{item.position_title} · {item.employer}</p><p className="text-[10px] text-muted-foreground">{item.started_on ?? "?"} — {item.ended_on ?? "ubu"}</p></div>
-            <button type="button" disabled={busy === item.id} onClick={() => void archiveEmployment(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[10px] font-semibold">Bika mu mateka</button>
+            <div><p className="text-xs font-semibold">{item.position_title} · {item.employer}</p><p className="text-[11px] text-muted-foreground">{item.started_on ?? "?"} — {item.ended_on ?? "ubu"}</p></div>
+            <button type="button" disabled={busy === item.id} onClick={() => void archiveEmployment(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[11px] font-semibold">Bika mu mateka</button>
           </div>
         ))}
       </section>
@@ -237,8 +237,8 @@ export function RegistryFileControls({ appointmentId, personId, profileExists, p
         </form>
         {certifications.length === 0 ? <p className="text-[11px] text-muted-foreground">Nta mpamyabumenyi irabikwa.</p> : certifications.map((item) => (
           <div key={item.id} className="flex items-start justify-between gap-2 border-t border-border py-2">
-            <div><p className="text-xs font-semibold">{item.certification_name}</p><p className="text-[10px] text-muted-foreground">{item.issuer ?? "Urwego rutazwi"} · {item.issued_on ?? "?"}</p></div>
-            <button type="button" disabled={busy === item.id} onClick={() => void archiveCertification(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[10px] font-semibold">Bika mu mateka</button>
+            <div><p className="text-xs font-semibold">{item.certification_name}</p><p className="text-[11px] text-muted-foreground">{item.issuer ?? "Urwego rutazwi"} · {item.issued_on ?? "?"}</p></div>
+            <button type="button" disabled={busy === item.id} onClick={() => void archiveCertification(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[11px] font-semibold">Bika mu mateka</button>
           </div>
         ))}
       </section>
@@ -251,16 +251,16 @@ export function RegistryFileControls({ appointmentId, personId, profileExists, p
           </select>
           <input required value={documentReference} onChange={(e) => setDocumentReference(e.target.value)} placeholder="Reference number" className="min-h-[40px] rounded-lg border border-input bg-background px-2 text-xs" />
           <input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setDocumentFile(e.target.files?.[0] ?? null)} className="min-h-[40px] text-xs sm:col-span-2" />
-          <p className="text-[10px] text-muted-foreground sm:col-span-2">PDF/JPG/PNG · ≤5 MB · private bucket · signed URL imara amasegonda 60.</p>
+          <p className="text-[11px] text-muted-foreground sm:col-span-2">PDF/JPG/PNG · ≤5 MB · private bucket · signed URL imara amasegonda 60.</p>
           <button type="submit" disabled={!documentFile || busy === "document"} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#20603D] px-3 text-xs font-bold text-white">
             {busy === "document" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Ohereza inyandiko
           </button>
         </form>
         {documents.length === 0 ? <p className="text-[11px] text-muted-foreground">Nta nyandiko y'ibanga irabikwa.</p> : documents.map((item) => (
           <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-2">
-            <div className="min-w-0"><p className="truncate text-xs font-semibold">{item.document_type} · {item.reference_number}</p><p className="text-[10px] text-muted-foreground">{Math.round(item.byte_size / 1024)} KB</p></div>
-            <button type="button" onClick={() => void openDocument(item.id)} className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold"><ExternalLink className="h-3 w-3" /> Fungura</button>
-            <button type="button" disabled={busy === item.id} onClick={() => void archiveDocument(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[10px] font-semibold">Bika mu mateka</button>
+            <div className="min-w-0"><p className="truncate text-xs font-semibold">{item.document_type} · {item.reference_number}</p><p className="text-[11px] text-muted-foreground">{Math.round(item.byte_size / 1024)} KB</p></div>
+            <button type="button" onClick={() => void openDocument(item.id)} className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-border px-2 text-[11px] font-semibold"><ExternalLink className="h-3 w-3" /> Fungura</button>
+            <button type="button" disabled={busy === item.id} onClick={() => void archiveDocument(item.id)} className="min-h-[36px] rounded-md border border-border px-2 text-[11px] font-semibold">Bika mu mateka</button>
           </div>
         ))}
       </section>

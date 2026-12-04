@@ -29,7 +29,7 @@ export default function TasksPage() {
   }, [view, t]);
   useEffect(() => { setRows(null); void load(); }, [load]);
 
-  const tab = (a: boolean) => "min-h-[44px] inline-flex items-center rounded-full px-5 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
+  const tab = (a: boolean) => "min-h-[40px] inline-flex items-center rounded-full px-4 text-sm font-bold " + (a ? "bg-[#20603D] text-white" : "bg-muted hover:bg-muted/70");
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -42,13 +42,13 @@ export default function TasksPage() {
       </div>
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("empty_tasks")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("empty_tasks")}</p>}
       <ul className="space-y-4">
         {(rows ?? []).map((k) => {
           const done = k.targets ? Math.round((k.approved / k.targets) * 100) : 0;
           return (
             <li key={k.id}>
-              <Link href={"/admin/ibiro/imirimo/" + k.id} className="block rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-[#20603D]">
+              <Link href={"/admin/ibiro/imirimo/" + k.id} className="block rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-[#20603D]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-muted-foreground">{k.reference}</span>
                   <span className={"rounded-full px-3 py-1 text-xs font-bold " + (PRIO[k.priority] ?? PRIO.normal)}>{t(("pr_" + k.priority) as Key)}</span>
@@ -129,14 +129,14 @@ function CreateSheet({ onClose, onDone }: { onClose: () => void; onDone: () => v
           <legend className="mb-2 flex items-center justify-between gap-3 text-sm font-bold">
             <span>{t("recipients")} ({t(levelKey(child, true))}) · {picked.size}</span>
             {targets && targets.length > 0 && (
-              <button type="button" onClick={() => setPicked(all ? new Set() : new Set(targets.map((x) => x.unit_id)))} className="min-h-[44px] rounded-full bg-muted px-4 text-sm font-bold">{t("select_all")}</button>
+              <button type="button" onClick={() => setPicked(all ? new Set() : new Set(targets.map((x) => x.unit_id)))} className="min-h-[40px] rounded-full bg-muted px-4 text-sm font-bold">{t("select_all")}</button>
             )}
           </legend>
           {targets === null && <p className="text-sm text-muted-foreground">{t("loading")}</p>}
           <ul className="max-h-64 divide-y divide-border overflow-y-auto rounded-xl border border-border">
             {(targets ?? []).map((x) => (
               <li key={x.unit_id}>
-                <label className="flex min-h-[52px] cursor-pointer items-center gap-3 px-4 py-2">
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-3 px-4 py-2">
                   <input type="checkbox" className="h-5 w-5 accent-[#20603D]" checked={picked.has(x.unit_id)} onChange={() => toggle(x.unit_id)} />
                   <span className="min-w-0"><span className="block font-bold">{x.name}</span>
                     <span className="block truncate text-xs text-muted-foreground">{[x.parent_name, x.leader_name].filter(Boolean).join(" · ")}</span></span>

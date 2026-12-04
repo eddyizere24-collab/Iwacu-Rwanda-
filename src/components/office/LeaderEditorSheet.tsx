@@ -109,7 +109,7 @@ export function LeaderEditorSheet({ unitId, onClose, onSaved }: { unitId: string
 
   return (
     <Sheet title={heading} onClose={onClose} wide>
-      {!card && !err && <p className="py-8 text-center text-base text-muted-foreground">{t("loading")}</p>}
+      {!card && !err && <p className="py-5 text-center text-base text-muted-foreground">{t("loading")}</p>}
       {card && (
         <form onSubmit={submit} className="space-y-5">
           <div className="flex items-center gap-5 rounded-2xl bg-muted/60 p-4">
@@ -119,7 +119,7 @@ export function LeaderEditorSheet({ unitId, onClose, onSaved }: { unitId: string
               : <LeaderPhoto name={name || null} path={shownPhoto === "blob" ? null : shownPhoto} size={96} />}
             <div className="min-w-0 space-y-2">
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => void pick(e.target.files?.[0])} />
-              <button type="button" onClick={() => fileRef.current?.click()} className={quietBtn + " !min-h-[44px] !px-4 text-sm"}>
+              <button type="button" onClick={() => fileRef.current?.click()} className={quietBtn + " !min-h-[40px] !px-4 text-sm"}>
                 <Camera className="h-4 w-4" /> {shownPhoto ? t("photo_change") : t("photo_add")}
               </button>
               {shownPhoto && (
@@ -159,10 +159,10 @@ export function LeaderEditorSheet({ unitId, onClose, onSaved }: { unitId: string
           </label>
 
           <div className="space-y-3 rounded-2xl border border-border p-4">
-            <label className="flex min-h-[44px] items-center gap-3 text-base font-semibold">
+            <label className="flex min-h-[40px] items-center gap-3 text-base font-semibold">
               <input type="checkbox" className="h-5 w-5 accent-[#20603D]" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} /> {t("f_public")}
             </label>
-            <label className="flex min-h-[44px] items-center gap-3 text-base font-semibold">
+            <label className="flex min-h-[40px] items-center gap-3 text-base font-semibold">
               <input type="checkbox" className="h-5 w-5 accent-[#20603D]" checked={showPhone} disabled={!isPublic} onChange={(e) => setShowPhone(e.target.checked)} /> {t("f_show_phone")}
             </label>
             <p className="text-xs text-muted-foreground">{t("private_note")}</p>
@@ -173,7 +173,7 @@ export function LeaderEditorSheet({ unitId, onClose, onSaved }: { unitId: string
             <button type="submit" disabled={busy} className={primaryBtn + " flex-1 sm:flex-none"}>{busy ? t("saving") : t("save")}</button>
             <button type="button" onClick={onClose} className={quietBtn}>{t("cancel")}</button>
             {canRemoveCard && (
-              <button type="button" onClick={() => void removeCard()} disabled={busy} className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl px-4 text-sm font-bold text-red-700 hover:bg-red-50">
+              <button type="button" onClick={() => void removeCard()} disabled={busy} className="ml-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-bold text-red-700 hover:bg-red-50">
                 <Trash2 className="h-4 w-4" /> {t("remove")}
               </button>
             )}

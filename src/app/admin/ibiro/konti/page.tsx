@@ -69,7 +69,7 @@ function PeopleInner() {
     const str = qs.toString();
     return "/admin/ibiro/konti" + (str ? "?" + str : "");
   };
-  const chip = (active: boolean) => "min-h-[44px] inline-flex items-center rounded-full px-5 text-sm font-bold " + (active ? "bg-[#20603D] text-white" : "bg-muted text-foreground hover:bg-muted/70");
+  const chip = (active: boolean) => "min-h-[40px] inline-flex items-center rounded-full px-4 text-sm font-bold " + (active ? "bg-[#20603D] text-white" : "bg-muted text-foreground hover:bg-muted/70");
   const label = (s: string) => (s === "" ? t("all") : s === "invited" ? t("filter_invited") : s === "active" ? t("filter_signed") : t("filter_suspended"));
 
   return (
@@ -79,7 +79,7 @@ function PeopleInner() {
       <div className="mb-6 flex flex-wrap items-center gap-2">
         {STATUSES.map((s) => <Link key={s || "all"} href={href(s, under)} className={chip(status === s)}>{label(s)}</Link>)}
         {under && (
-          <Link href={href(status, "")} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">
+          <Link href={href(status, "")} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#dff2fb] px-4 text-sm font-bold text-[#0a6d96]">
             {t("under")} {under} <X className="h-4 w-4" aria-label={t("clear")} />
           </Link>
         )}
@@ -87,12 +87,12 @@ function PeopleInner() {
 
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {rows === null && <p className="text-base text-muted-foreground">{t("loading")}</p>}
-      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-8 text-center text-base text-muted-foreground">{t("empty_people")}</p>}
+      {rows && rows.length === 0 && !error && <p className="rounded-2xl border border-dashed border-border p-4 text-center text-base text-muted-foreground">{t("empty_people")}</p>}
       {rows && rows.length > 0 && <p className="mb-3 text-sm font-semibold text-muted-foreground">{t("results")}: {total}</p>}
 
       <ul className="space-y-3">
         {(rows ?? []).map((a) => (
-          <li key={a.user_id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <li key={a.user_id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-4">
               <LeaderPhoto name={a.display_name} path={null} size={52} />
               <div className="min-w-0 flex-1 basis-52">
@@ -105,11 +105,11 @@ function PeopleInner() {
               <StatusChip status={a.status} />
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {a.phone && <a href={"tel:" + a.phone.replace(/\s/g, "")} className={quietBtn + " !min-h-[44px] text-sm"}>{t("call")} · {a.phone}</a>}
-              <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "reset")} className={quietBtn + " !min-h-[44px] text-sm"}><KeyRound className="h-4 w-4" /> {t("reset_access")}</button>
+              {a.phone && <a href={"tel:" + a.phone.replace(/\s/g, "")} className={quietBtn + " !min-h-[40px] text-sm"}>{t("call")} · {a.phone}</a>}
+              <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "reset")} className={quietBtn + " !min-h-[40px] text-sm"}><KeyRound className="h-4 w-4" /> {t("reset_access")}</button>
               {a.status === "suspended"
-                ? <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "resume")} className={quietBtn + " !min-h-[44px] text-sm"}><ShieldCheck className="h-4 w-4" /> {t("resume")}</button>
-                : <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "suspend")} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-bold text-red-700 hover:bg-red-50"><ShieldOff className="h-4 w-4" /> {t("suspend")}</button>}
+                ? <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "resume")} className={quietBtn + " !min-h-[40px] text-sm"}><ShieldCheck className="h-4 w-4" /> {t("resume")}</button>
+                : <button type="button" disabled={busy === a.user_id} onClick={() => void act(a, "suspend")} className="inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 text-sm font-bold text-red-700 hover:bg-red-50"><ShieldOff className="h-4 w-4" /> {t("suspend")}</button>}
             </div>
           </li>
         ))}
@@ -126,7 +126,7 @@ function PeopleInner() {
       {password && (
         <Sheet title={t("new_password") + " · " + password.name} onClose={() => setPassword(null)}>
           <div className="space-y-4">
-            <p className="select-all rounded-2xl bg-[#e3ede4] p-5 font-mono text-xl font-extrabold tracking-wider">{password.value}</p>
+            <p className="select-all rounded-2xl bg-[#e3ede4] p-4 font-mono text-xl font-extrabold tracking-wider">{password.value}</p>
             <p className="text-sm text-muted-foreground">{t("shown_once")}</p>
             <button type="button" onClick={() => setPassword(null)} className={quietBtn + " w-full"}>{t("close")}</button>
           </div>
