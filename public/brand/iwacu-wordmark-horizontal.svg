@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" role="img" aria-labelledby="title desc">
+  <title id="title">IWACU RWANDA</title>
+  <desc id="desc">A golden rising sun over green and blue hills, joined with the IWACU RWANDA wordmark in one horizontal logo.</desc>
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE45B"/>
+      <stop offset="1" stop-color="#F4B900"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#078447"/>
+      <stop offset="1" stop-color="#075B32"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00A4E8"/>
+      <stop offset="1" stop-color="#0874C9"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#F5C400" stroke-width="3.6" stroke-linecap="round">
+    <path d="M49 5V14 M25 13L31 21 M73 13L67 21 M10 34L21 38 M88 34L77 38 M13 18L23 25 M85 18L75 25" fill="none"/>
+  </g>
+  <path d="M27 48 A22 22 0 0 1 71 48 Z" fill="url(#sun)"/>
+  <path d="M5 68 Q48 43 93 67" fill="none" stroke="url(#green)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M13 77 Q49 62 88 76" fill="none" stroke="url(#blue)" stroke-width="3.5" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="111" y="68" font-size="43" letter-spacing="-1.9" fill="url(#green)" textLength="154" lengthAdjust="spacingAndGlyphs">IWACU</text>
+    <text x="275" y="67" font-size="32" letter-spacing="2.1" fill="url(#blue)" textLength="151" lengthAdjust="spacingAndGlyphs">RWANDA</text>
+  </g>
+</svg>
