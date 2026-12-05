@@ -684,6 +684,13 @@
         "fr": "Le Premier ministre dirige l’action du Gouvernement selon les grandes orientations du Président, suit l’exécution des lois et élabore le programme du Gouvernement en concertation avec les membres du Gouvernement."
       },
       {
+        "article": 120,
+        "subject": "Countersigning of laws and orders",
+        "rw": "Minisitiri w’Intebe ashyira umukono w’ingereka ku mategeko yemejwe n’Inteko Ishinga Amategeko, amategeko-teka n’amateka ya Perezida. Iteka rya Minisitiri w’Intebe rishyirwaho umukono w’ingereka n’ugize Guverinoma waritangije.",
+        "en": "The Prime Minister countersigns laws adopted by Parliament, decree-laws and Presidential orders. An order of the Prime Minister is countersigned by the Cabinet member who initiated it.",
+        "fr": "Le Premier ministre contresigne les lois adoptées par le Parlement, les décrets-lois et les arrêtés présidentiels. Un arrêté du Premier ministre est contresigné par le membre du Gouvernement qui l’a initié."
+      },
+      {
         "article": 121,
         "subject": "Implementation of laws by Cabinet members",
         "rw": "Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashyira mu bikorwa amategeko binyuze mu mateka igihe biri mu nshingano zabo.",
