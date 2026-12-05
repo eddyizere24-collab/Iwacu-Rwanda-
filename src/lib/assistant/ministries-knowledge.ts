@@ -9,7 +9,7 @@ interface Reference {
   prime_minister:{name:string}; minister_in_office_of_prime_minister:{name:string};
   ministries:Ministry[];
   other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text;ministerial_rank_status:string;ministerial_rank_note:Text}>;
-  constitutional_framework:{constitution_title:string;current_version:string;source_url:string;articles:Array<{article:number;subject:string;rw:string;en:string;fr:string}>};
+  constitutional_framework:{constitution_title:string;current_version:string;source_url:string;articles:Array<{article:number;subject:string;subject_rw:string;subject_fr:string;rw:string;en:string;fr:string;gazette_print_pages:string}>};
   chronology:Array<{date:string;event_rw:string;event_en:string;event_fr:string;sources:string[];status:string}>;
 }
 const ref=referenceJson as unknown as Reference;
