@@ -6,6 +6,7 @@ const config: Config = {
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
     "./src/hooks/**/*.{ts,tsx}",
+    "./src/leaders/**/*.{ts,tsx}",
   ],
   theme: {
     container: {
