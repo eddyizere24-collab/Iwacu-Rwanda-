@@ -119,14 +119,22 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
   const hasPermanent=/\b(permanent secretary|permanent secretaries|secretaire permanent|secretaires permanents|umunyamabanga uhoraho|abanyamabanga bahoraho)\b/.test(qv);
   const hasState=/\b(ministers of state|state minister|secretary of state|ministre d etat|ministres d etat|secretaire d etat|secretaires d etat|umunyamabanga wa leta|abanyamabanga ba leta)\b/.test(qv);
   const hasPrime=/\b(prime minister|premier ministre|minisitiri w intebe)\b/.test(qv);
-  const selected=ref.government_roles.filter(role=>
-    hasPermanent?role.id==="permanent_secretary":
-    hasState?role.id==="minister_of_state":
-    hasPrime?role.id==="prime_minister":
-    role.id==="minister");
+  const comparison=/\b(difference between|difference entre|itandukaniro|versus|compare|gereranya|comparaison)\b/.test(qv);
+  const selected=ref.government_roles.filter(role=>{
+    if(comparison){
+      if(hasPermanent&&hasState)return role.id==="permanent_secretary"||role.id==="minister_of_state";
+      if(hasPermanent)return role.id==="permanent_secretary"||role.id==="minister";
+      if(hasState)return role.id==="minister_of_state"||role.id==="minister";
+      if(hasPrime)return role.id==="prime_minister"||role.id==="minister";
+    }
+    return hasPermanent?role.id==="permanent_secretary":
+      hasState?role.id==="minister_of_state":
+      hasPrime?role.id==="prime_minister":
+      role.id==="minister";
+  });
   const opening=l==="en"?"Government roles are distinct.":l==="fr"?"Les fonctions gouvernementales sont distinctes.":"Imyanya yo muri Guverinoma iratandukanye.";
-  const rows=selected.map(role=>role.name[l]+": "+role.description[l]+"\\nLegal basis: "+role.legal_basis);
-  return{...base,answer:opening+"\\n\\n"+rows.join("\\n\\n")};
+  const rows=selected.map(role=>role.name[l]+": "+role.description[l]+"\nLegal basis: "+role.legal_basis);
+  return{...base,answer:opening+"\n\n"+rows.join("\n\n")};
  }
  if(s==="prime_minister")return{...base,answer:l==="en"?"The Prime Minister listed by the Government of Rwanda is "+ref.prime_minister.name+".":l==="fr"?"Le Premier ministre indiqué par le Gouvernement du Rwanda est "+ref.prime_minister.name+".":"Minisitiri w’Intebe ugaragazwa na Guverinoma y’u Rwanda ni "+ref.prime_minister.name+"."};
  if(s==="minister_in_opm")return{...base,answer:l==="en"?"Ines Mpambara is the Minister in the Office of the Prime Minister. The Cabinet page lists this office separately from the 19 titled ministries. The role supports effective Cabinet processes and consultation before policy decisions.":l==="fr"?"Ines Mpambara est ministre auprès du Premier ministre. La page du Conseil des ministres présente cette fonction séparément des 19 ministères. Elle contribue au bon déroulement des travaux du Conseil et aux consultations avant les décisions politiques.":"Ines Mpambara ni Minisitiri mu Biro bya Minisitiri w’Intebe. Cabinet igaragaza uwo mwanya ukwawo, utandukanye na minisiteri 19. Ashinzwe gufasha imirimo y’Inama y’Abaminisitiri no kureba ko habaho ibiganiro mbere y’ibyemezo bya politiki."};
