@@ -23,7 +23,7 @@ This correction is reflected in the JSON, the answer module, its source metadata
 
 ## Constitutional and governance framework
 
-The knowledge pack also includes the Constitution of the Republic of Rwanda, amended in 2023 and published in Official Gazette n° Special of 04/08/2023. It summarises Articles 115–122 on Cabinet composition, appointment, Cabinet responsibilities and accountability, oath of office, the Prime Minister's powers, implementation of laws, and collective responsibility. The source is the official Parliament-hosted Gazette text:
+The knowledge pack also includes the Constitution of the Republic of Rwanda, amended in 2023 and published in Official Gazette n° Special of 04/08/2023. It summarises Articles 112 and 115–122 on senior officials, Cabinet composition, appointment, Cabinet responsibilities and accountability, oath of office, the Prime Minister's powers, implementation of laws, and collective responsibility. The expanded Article 119 summary includes the 30-day deadline to present the Government programme to Parliament, determination of Cabinet members’ duties, convening and chairing Cabinet, and issuing orders within the Prime Minister’s competence. The source is the official Parliament-hosted Gazette text:
 
 https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf
 
