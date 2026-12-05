@@ -11,6 +11,8 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Qui est le ministre de l’Intérieur ?","ministry:mininter"],
     ["Quel est le rôle du ministère de l’Environnement ?","ministry:moe"],
     ["Minisiteri y'Ubutegetsi bw'Igihugu ishinzwe iki?","ministry:minaloc"],
+    ["What is the role of the Minister of Health?","ministry:moh"],
+    ["Inshingano za Minisitiri w'Ubuzima ni izihe?","ministry:moh"],
     ["Who is the Prime Minister of Rwanda?","prime_minister"],
     ["Umunyamabanga wa Leta ushinzwe Uburezi ni nde?","state:mineduc"],
     ["Qui sont les ministres d’État du Rwanda ?","state_ministers"],
