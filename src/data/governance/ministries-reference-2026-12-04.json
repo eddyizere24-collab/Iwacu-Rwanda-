@@ -111,7 +111,9 @@
         "ubutabera",
         "attorney general",
         "intumwa nkuru ya leta",
-        "ministry of justice"
+        "ministry of justice",
+        "garde des sceaux",
+        "droit"
       ],
       "mandate": {
         "rw": "Iteza imbere iyubahirizwa ry’amategeko, uburinganire imbere yayo n’imikorere inoze y’inzego z’ubutabera. Minisitiri w’Ubutabera ni na we Intumwa Nkuru ya Leta.",
@@ -163,7 +165,9 @@
         "children",
         "genre",
         "famille",
-        "promotion de la famille"
+        "promotion de la famille",
+        "autonomisation des femmes",
+        "protection de l enfance"
       ],
       "mandate": {
         "rw": "Ihuza ishyirwa mu bikorwa rya politiki zijyanye n’uburinganire, umuryango, guteza imbere abagore no kurengera abana.",
@@ -189,7 +193,8 @@
         "umutekano w'imbere",
         "ministry of interior",
         "interieur",
-        "securite interieure"
+        "securite interieure",
+        "sécurité intérieure"
       ],
       "mandate": {
         "rw": "Ishinzwe umutekano w’imbere mu gihugu, amahoro n’ituze rusange.",
@@ -246,7 +251,11 @@
         "water and sanitation",
         "housing",
         "infrastructures",
-        "assainissement"
+        "assainissement",
+        "transports",
+        "energie",
+        "eau et assainissement",
+        "logement"
       ],
       "mandate": {
         "rw": "Iteza imbere ibikorwa remezo birambye mu bwikorezi, ingufu, amazi n’isukura, amacumbi n’imiturire.",
@@ -354,7 +363,10 @@
         "ubuhinzi",
         "ubworozi",
         "livestock",
-        "farming"
+        "farming",
+        "ressources animales",
+        "elevage",
+        "élevage"
       ],
       "mandate": {
         "rw": "Iteza imbere ivugurura n’ivugururwa ry’ubuhinzi n’ubworozi hagamijwe umutekano w’ibiribwa no gutanga umusanzu mu bukungu bw’igihugu.",
@@ -464,7 +476,9 @@
         "climate",
         "climate change",
         "conservation",
-        "environnement"
+        "environnement",
+        "climat",
+        "changement climatique"
       ],
       "mandate": {
         "rw": "Ishinzwe kubungabunga, kurengera no guteza imbere ibidukikije, ubukungu bubungabunga ibidukikije no guhangana n’ihindagurika ry’ibihe.",
