@@ -99,7 +99,8 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  const base={topic:"rwanda_ministries" as const,confidenceLabel:l==="en"?"Current office holders and mandates are based on the Government of Rwanda Cabinet page checked on 5 December 2026. The supplied Reference Guide is a 4 December 2026 snapshot; differences are disclosed.":l==="fr"?"Les titulaires actuels et les attributions proviennent de la page officielle consultée le 5 décembre 2026. Le guide fourni est un instantané du 4 décembre 2026 ; les divergences sont signalées.":"Abayobozi bariho n’inshingano bishingiye ku rupapuro rwa Cabinet rwagenzuwe ku wa 5 Ukuboza 2026. Igitabo watanze ni ifoto y’amakuru yo ku wa 4 Ukuboza 2026; aho bitandukanye biragaragazwa.",sources:sourcesFor(s),suggestions:suggestions(l)};
  if(s==="government_framework"){
   const intro=l==="en"?"The Constitution of the Republic of Rwanda, in the version amended in 2023, explains the Government in Articles 115–122.":l==="fr"?"La Constitution de la République du Rwanda, dans sa version modifiée en 2023, présente le Gouvernement aux articles 115 à 122.":"Itegeko Nshinga rya Repubulika y’u Rwanda ryavuguruwe mu 2023 risobanura Guverinoma mu ngingo ya 115 kugeza ku ya 122.";
-  const rows=ref.constitutional_framework.articles.map(a=>"Article "+a.article+" — "+a.subject+": "+a[l]);
+  const articleLabel=l==="rw"?"Ingingo ya ":"Article ";
+  const rows=ref.constitutional_framework.articles.map(a=>articleLabel+a.article+" — "+a.subject+": "+a[l]);
   return{...base,answer:intro+"\n\n"+rows.join("\n")};
  }
  if(s==="chronology"){
