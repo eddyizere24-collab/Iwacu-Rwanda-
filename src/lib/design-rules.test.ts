@@ -55,7 +55,8 @@ test("header icons are bare: no box, border or stripe in the header", () => {
   const header = readFileSync(join(ROOT, "src/components/AppHeader.tsx"), "utf8");
   assert.ok(!header.includes("ribbon-rwanda"));
   const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
-  assert.ok(/\.iwacu-header::before \{\s*content: none;/.test(css));
+  assert.ok(/\.iwacu-header::before \{\s*content: "";[^}]*width: 50%;[^}]*mask-image/.test(css), "header: left half white-yellow blend that melts into the green");
+  assert.ok(/\.iwacu-brand-link \{[^}]*background: transparent;[^}]*box-shadow: none;/.test(css), "logo has no box or background of its own");
   const start = css.lastIndexOf(".iwacu-header-control {", css.indexOf("width: var(--iwacu-header-hit);"));
   const block = css.slice(start, css.indexOf("}", start));
   assert.ok(block.includes("border: 0;") && block.includes("background: transparent;"));
