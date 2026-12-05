@@ -14,6 +14,9 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Who is the Prime Minister of Rwanda?","prime_minister"],
     ["Umunyamabanga wa Leta ushinzwe Uburezi ni nde?","state:mineduc"],
     ["Qui sont les ministres d’État du Rwanda ?","state_ministers"],
+    ["Abanyamabanga ba Leta ni bangahe?","state_count"],
+    ["How many Ministers of State are there?","state_count"],
+    ["Combien de ministres d’État y a-t-il ?","state_count"],
     ["Itegeko Nshinga risobanura rite ishyirwaho rya Guverinoma?","government_framework"],
     ["How are ministers appointed in Rwanda?","government_framework"],
     ["Minisitiri wa MINICAAF ni nde?","minister_in_opm"],
@@ -42,6 +45,18 @@ test("ministry count clearly distinguishes 19 named ministries from the separate
   assert.match(reply.answer,/19/);
   assert.match(reply.answer,/20/);
   assert.match(reply.answer,/Minisitiri mu Biro bya Minisitiri w’Intebe/);
+});
+
+test("Minister of State count is distinct from ministry count in all three languages", () => {
+  for (const [query,langPattern] of [
+    ["Abanyamabanga ba Leta ni bangahe?",/imyanya 12/],
+    ["How many Ministers of State are there?",/12 Minister of State positions/],
+    ["Combien de ministres d’État y a-t-il ?/,/12 postes de ministre d’État/],
+  ] as Array<[string,RegExp]>) {
+    const subtopic=resolveMinistriesSubtopic(query);
+    assert.equal(subtopic,"state_count",query);
+    assert.match(getMinistriesKnowledgeReply("state_count",query).answer,langPattern);
+  }
 });
 
 test("the Cabinet data contains 19 ministry records and 12 Ministers of State", () => {
