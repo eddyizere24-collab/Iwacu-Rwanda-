@@ -72,9 +72,11 @@ test("specific ministry explanations include minister, mandate, State Ministers 
   }
 });
 
-test("Parliament is not misclassified as a ministries topic", () => {
+test("Parliament is not misclassified as a ministries topic, and ordinary Kigali lists remain geography questions", () => {
   assert.equal(isMinistriesKnowledgeQuery("Inteko Ishinga Amategeko igizwe n'imitwe ingahe?"),false);
   assert.equal(resolveMinistriesSubtopic("Who are the Members of Parliament?"),null);
+  assert.equal(resolveMinistriesSubtopic("List all sectors in Kigali City."),null);
+  assert.equal(resolveKnowledgeTopic("List all sectors in Kigali City."),"kigali");
 });
 
 test("all ministry response languages are distinct and disclose the dated source snapshot", () => {
