@@ -623,6 +623,98 @@
       "date": "2026-12-04",
       "url": null,
       "tier": "other"
+    },
+    {
+      "label": "Constitution of the Republic of Rwanda, amended 2023 — Official Gazette n° Special of 04/08/2023",
+      "date": "2023-08-04",
+      "url": "https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",
+      "tier": "official_government"
+    },
+    {
+      "label": "The New Times — Kagame appoints new ministers, ambassadors, 11 June 2026",
+      "date": "2026-06-11",
+      "url": "https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",
+      "tier": "reputable_publisher"
+    }
+  ],
+  "constitutional_framework": {
+    "constitution_title": "Constitution of the Republic of Rwanda",
+    "current_version": "Constitution of 2003 revised in 2015 and amended in 2023; Official Gazette n° Special of 04/08/2023",
+    "source_url": "https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",
+    "articles": [
+      {
+        "article": 115,
+        "subject": "Composition of Cabinet",
+        "rw": "Guverinoma igizwe na Minisitiri w’Intebe, Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashobora kugenwa na Perezida wa Repubulika.",
+        "en": "The Cabinet is composed of the Prime Minister, Ministers, Ministers of State and other members who may be determined by the President of the Republic.",
+        "fr": "Le Gouvernement est composé du Premier ministre, des ministres, des ministres d’État et d’autres membres que le Président de la République peut désigner."
+      },
+      {
+        "article": 116,
+        "subject": "Appointment of Cabinet members",
+        "rw": "Minisitiri w’Intebe ashyirwaho kandi akavanwa ku mirimo na Perezida wa Repubulika. Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashyirwaho na Perezida amaze kugisha inama Minisitiri w’Intebe.",
+        "en": "The Prime Minister is appointed and removed by the President. Ministers, Ministers of State and other Cabinet members are appointed by the President after consultation with the Prime Minister.",
+        "fr": "Le Premier ministre est nommé et démis de ses fonctions par le Président. Les ministres, les ministres d’État et les autres membres du Gouvernement sont nommés par le Président après consultation du Premier ministre."
+      },
+      {
+        "article": 117,
+        "subject": "Responsibilities of Cabinet",
+        "rw": "Guverinoma ishyira mu bikorwa politiki y’Igihugu yumvikanyweho na Perezida wa Repubulika n’Inama y’Abaminisitiri, kandi ibazwa ibyo ikora na Perezida n’Inteko Ishinga Amategeko.",
+        "en": "The Cabinet implements national policy agreed upon by the President and the Cabinet, and is accountable to the President and Parliament.",
+        "fr": "Le Gouvernement met en œuvre la politique nationale convenue par le Président et le Conseil des ministres, et répond de ses actes devant le Président et le Parlement."
+      },
+      {
+        "article": 118,
+        "subject": "Oath of Cabinet members",
+        "rw": "Mbere yo gutangira imirimo, Minisitiri w’Intebe, Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma barahirira mu ruhame imbere ya Perezida wa Repubulika.",
+        "en": "Before assuming office, the Prime Minister, Ministers, Ministers of State and other Cabinet members publicly take the oath before the President.",
+        "fr": "Avant d’entrer en fonction, le Premier ministre, les ministres, les ministres d’État et les autres membres du Gouvernement prêtent serment publiquement devant le Président."
+      },
+      {
+        "article": 119,
+        "subject": "Responsibilities and powers of the Prime Minister",
+        "rw": "Minisitiri w’Intebe ayobora imikorere ya Guverinoma akurikije umurongo ngenderwaho wa Perezida wa Repubulika, agakurikirana iyubahirizwa ry’amategeko, kandi agategura gahunda ya Guverinoma abigishije inama abandi bagize Guverinoma.",
+        "en": "The Prime Minister leads the functioning of Government according to the President’s main guidelines, follows up implementation of laws and formulates the Government programme in consultation with Cabinet members.",
+        "fr": "Le Premier ministre dirige l’action du Gouvernement selon les grandes orientations du Président, suit l’exécution des lois et élabore le programme du Gouvernement en concertation avec les membres du Gouvernement."
+      },
+      {
+        "article": 121,
+        "subject": "Implementation of laws by Cabinet members",
+        "rw": "Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashyira mu bikorwa amategeko binyuze mu mateka igihe biri mu nshingano zabo.",
+        "en": "Ministers, Ministers of State and other Cabinet members implement laws through orders within their respective responsibilities.",
+        "fr": "Les ministres, les ministres d’État et les autres membres du Gouvernement exécutent les lois par voie d’arrêtés dans le cadre de leurs attributions."
+      },
+      {
+        "article": 122,
+        "subject": "Cabinet and collective responsibility",
+        "rw": "Inama y’Abaminisitiri igendera ku ihame ryo gukorera hamwe. Isuzuma imishinga y’amategeko n’amateka n’ibindi biri mu bubasha bwayo. Iteka rya Perezida rigena imikorere yayo n’uburyo ifata ibyemezo.",
+        "en": "The Cabinet operates on the principle of collective responsibility. It deliberates on draft laws, draft orders and other matters within its competence. A Presidential Order determines its functioning and decision-making procedures.",
+        "fr": "Le Conseil des ministres fonctionne selon le principe de solidarité gouvernementale. Il examine les projets de loi, les projets d’arrêtés et les autres questions relevant de sa compétence. Un arrêté présidentiel détermine son fonctionnement et ses procédures de décision."
+      }
+    ]
+  },
+  "chronology": [
+    {
+      "date": "2026-06-10",
+      "event_rw": "Inama y’Abaminisitiri yahinduye imiterere y’imyanya imwe: Minisiteri yari mu Biro bya Perezida yavanyweho; Damien Murwanashyaka agirwa Minisitiri w’Ibikorwa Remezo, Judith Uwizeye agirwa Minisitiri w’Abakozi ba Leta n’Umurimo, naho Antoine Kajangwe agirwa Minisitiri w’Ubucuruzi n’Inganda.",
+      "event_en": "A Cabinet reshuffle ended the separate Ministry in the Office of the President and appointed Damien Murwanashyaka to Infrastructure, Judith Uwizeye to Public Service and Labour, and Antoine Kajangwe to Trade and Industry.",
+      "event_fr": "Un remaniement a supprimé le ministère distinct auprès du Bureau du Président et nommé Damien Murwanashyaka aux Infrastructures, Judith Uwizeye à la Fonction publique et au Travail, et Antoine Kajangwe au Commerce et à l’Industrie.",
+      "sources": [
+        "https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",
+        "https://www.nation.co.rw/kagame-appoints-new-ministers-in-mini-cabinet-reshuffle"
+      ],
+      "status": "reported_by_supplied_reference_and_dated_press_coverage"
+    },
+    {
+      "date": "2026-10-27",
+      "event_rw": "Julienne Uwacu yashyizweho asimbura Judith Uwizeye kuri Minisiteri y’Abakozi ba Leta n’Umurimo.",
+      "event_en": "Julienne Uwacu was appointed to replace Judith Uwizeye as Minister of Public Service and Labour.",
+      "event_fr": "Julienne Uwacu a été nommée pour remplacer Judith Uwizeye comme ministre de la Fonction publique et du Travail.",
+      "sources": [
+        "https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",
+        "https://www.gov.rw/cabinet"
+      ],
+      "status": "official_ministry_handover_and_current_cabinet"
     }
   ]
 }
