@@ -639,6 +639,7 @@ export async function runAssistant(request: AssistantRequest, dependencies: Assi
     // Genocide-history answers stay exactly as reviewed and source-bound: a model never rewrites them.
     if (
       knowledge.topic === "president"
+      || knowledge.topic === "rwanda_ministries"
       || knowledge.topic.startsWith("service_")
       || knowledge.topic === "rwanda_official_history"
       || knowledge.topic === "kwibuka"
