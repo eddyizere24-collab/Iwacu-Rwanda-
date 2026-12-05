@@ -54,8 +54,9 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  if(/\b(minister in the office of the prime minister|ministre aupres du premier ministre|minisitiri mu biro bya minisitiri w intebe|opm|minicaaf)\b/.test(v))return "minister_in_opm";
  if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
  if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
- if(/\b(how many|count|number of|angahe|zingahe|zinganahe|tungahe|combien|nombre de)\b/.test(v)&&/\b(ministry|ministries|minisiteri|minister|minisitiri|ministere|ministres|cabinet)\b/.test(v))return "count";
  const state=/\b(ministers of state|state minister|secretary of state|ministre d etat|ministres d etat|ministre detat|ministres detat|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
+ if(state&&/\b(how many|count|number of|angahe|bangahe|zingahe|zinganahe|tungahe|combien|nombre de)\b/.test(v))return "state_count";
+ if(/\b(how many|count|number of|angahe|zingahe|zinganahe|tungahe|combien|nombre de)\b/.test(v)&&/\b(ministry|ministries|minisiteri|minister|minisitiri|ministere|ministres|cabinet)\b/.test(v))return "count";
  const m=findMinistry(v);
  if(state)return m?"state:"+m.id:"state_ministers";
  if(m&&(hasMinistryCue(v)||hasAbbreviation(v)))return "ministry:"+m.id;
@@ -68,6 +69,7 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
 function sourcesFor(s:MinistriesSubtopic):AssistantSource[]{
  const out=[cabinetSource];
  if(s==="government_framework")out.push(constitutionSource);
+ if(s==="state_count")out.push(pdfSource);
  if(s==="other_institutions")out.push(pdfSource);
  if(s==="chronology")out.push(pdfSource,reshuffleSource,uwacuAppointmentSource,mifotraSource);
  if(["overview","count","list","state_ministers","minister_in_opm"].includes(s)||s.startsWith("ministry:")||s.startsWith("state:"))out.push(pdfSource);
@@ -114,6 +116,7 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  if(s==="minister_in_opm")return{...base,answer:l==="en"?"Ines Mpambara is the Minister in the Office of the Prime Minister. The Cabinet page lists this office separately from the 19 titled ministries. The role supports effective Cabinet processes and consultation before policy decisions.":l==="fr"?"Ines Mpambara est ministre auprès du Premier ministre. La page du Conseil des ministres présente cette fonction séparément des 19 ministères. Elle contribue au bon déroulement des travaux du Conseil et aux consultations avant les décisions politiques.":"Ines Mpambara ni Minisitiri mu Biro bya Minisitiri w’Intebe. Cabinet igaragaza uwo mwanya ukwawo, utandukanye na minisiteri 19. Ashinzwe gufasha imirimo y’Inama y’Abaminisitiri no kureba ko habaho ibiganiro mbere y’ibyemezo bya politiki."};
  if(s==="count")return{...base,answer:l==="en"?"The official Cabinet page checked on 5 December 2026 shows 19 separately titled ministries, plus one separate Minister in the Office of the Prime Minister. If that office is counted with them, there are 20 ministerial portfolio entries. The supplied Reference Guide uses this 20-entry count.":l==="fr"?"La page officielle consultée le 5 décembre 2026 présente 19 ministères distincts, plus un ministre auprès du Premier ministre. En comptant cette fonction, cela fait 20 fonctions ministérielles. Le guide fourni utilise ce total de 20 entrées.":"Cabinet rwagenzuwe ku wa 5 Ukuboza 2026 igaragaza minisiteri 19 zitandukanye, ikongeraho Minisitiri mu Biro bya Minisitiri w’Intebe. Iyo uwo mwanya wongewemo, imyanya y’abaminisitiri iba 20. Igitabo watanze na cyo gikoresha urutonde rw’imyanya 20."};
  if(s==="list")return{...base,answer:listMinistries(l)};
+ if(s==="state_count")return{...base,answer:l==="en"?"The Government of Rwanda Cabinet page lists 12 Minister of State positions. This is separate from the 19 ministry sections and the Minister in the Office of the Prime Minister.":l==="fr"?"La page officielle du Conseil des ministres répertorie 12 postes de ministre d’État. Ce nombre est distinct des 19 ministères et du ministre auprès du Premier ministre.":"Urupapuro rwa Cabinet rwa Guverinoma y’u Rwanda rugaragaza imyanya 12 y’Abanyamabanga ba Leta. Abo batandukanye na ba Minisitiri bayobora minisiteri 19 ndetse na Minisitiri mu Biro bya Minisitiri w’Intebe."};
  if(s==="state_ministers")return{...base,answer:listStates(l)};
  if(s==="other_institutions"){
   const title=l==="en"?"Other institutions shown on the Cabinet page, not ministries:":l==="fr"?"Autres institutions figurant sur la page, et non des ministères :":"Izindi nzego zigaragara kuri Cabinet ariko zitari minisiteri:";
