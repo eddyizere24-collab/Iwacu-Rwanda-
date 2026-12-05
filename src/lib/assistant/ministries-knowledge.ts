@@ -28,10 +28,17 @@ function languageOf(q:string):Language{
 function findMinistry(v:string):Ministry|undefined{
  return [...ref.ministries].sort((a,b)=>b.abbr.length-a.abbr.length).find(m=>[m.abbr,m.name.rw,m.name.en,m.name.fr,...m.aliases].some(t=>(" "+v+" ").includes(" "+fold(t)+" ")));
 }
+function hasAbbreviation(v:string):boolean{
+ return ref.ministries.some(m=>new RegExp("\\b"+m.abbr.toLowerCase()+"\\b").test(v));
+}
+function hasMinistryCue(v:string):boolean{
+ return /\b(minisitiri|minisiteri|abaminisitiri|minister|ministry|ministries|ministere|ministre|ministres|cabinet|prime minister|premier ministre|umunyamabanga wa leta|ministers of state|secretary of state)\b/.test(v);
+}
 export function isMinistriesKnowledgeQuery(query:string):boolean{
  const v=fold(query);
  if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return false;
- return /\b(minisitiri|minisiteri|abaminisitiri|minister|ministry|ministries|ministere|ministre|ministres|cabinet|prime minister|premier ministre|umunyamabanga wa leta|ministers of state|secretary of state)\b/.test(v)||Boolean(findMinistry(v));
+ if(hasMinistryCue(v)||hasAbbreviation(v))return true;
+ return Boolean(findMinistry(v)&&/\b(what does|what is the role|who is|responsible|responsibilities|mandate|inshinzwe|shinzwe iki|ni nde|role of|que fait|qui est|attributions)\b/.test(v));
 }
 export function resolveMinistriesSubtopic(query:string,previousTopic?:string|null):MinistriesSubtopic|null{
  const v=fold(query);
@@ -43,7 +50,7 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  const state=/\b(ministers of state|state minister|secretary of state|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
  const m=findMinistry(v);
  if(state)return m?"state:"+m.id:"state_ministers";
- if(m)return "ministry:"+m.id;
+ if(m&&(hasMinistryCue(v)||hasAbbreviation(v)))return "ministry:"+m.id;
  if(/\b(list|names|who are|abaminisitiri bose|urutonde|amazina y abaminisitiri|all ministries|ministries of rwanda|liste des ministres|liste des ministeres)\b/.test(v))return "list";
  if(isMinistriesKnowledgeQuery(query))return "overview";
  if(previousTopic==="rwanda_ministries"&&/\b(more|details|bisobanuro|sobanura|explain|plus de details)\b/.test(v))return "overview";
