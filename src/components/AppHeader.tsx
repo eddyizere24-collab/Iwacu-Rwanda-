@@ -70,7 +70,7 @@ export function AppHeader() {
             }}
             className="iwacu-brand-link flex shrink-0 items-center select-none"
           >
-            <IwacuRwandaLogo className="block h-[27px] w-auto max-w-[116px] sm:h-[34px] sm:max-w-[150px]" />
+            <IwacuRwandaLogo className="block h-[29px] w-auto max-w-[124px] sm:h-[36px] sm:max-w-[160px]" />
           </Link>
 
           {/* Navigation & Controls */}
