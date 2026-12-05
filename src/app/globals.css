@@ -1216,3 +1216,44 @@ button.iwacu-gs-cta:focus-visible {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* Brand-only contrast adjustment: keep the header, its Imigongo field and all
+   navigation controls unchanged. The light Rwanda palette is confined to the
+   measured footprint of the horizontal logo. */
+.iwacu-brand-link {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid rgba(23, 74, 49, 0.12);
+  border-radius: 10px;
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(112deg, #ffffff 0%, #fffef8 55%, #fff0a8 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='%2320603D' stroke-width='.8' stroke-opacity='.24'%3E%3Cpath d='M0 22 22 0 44 22 22 44Z M22 22 44 0 66 22 44 44Z'/%3E%3Cpath d='M-22 22 0 0 22 22 0 44Z'/%3E%3C/g%3E%3Cpath d='M22 15 29 22 22 29 15 22Z' fill='%23FAD201' fill-opacity='.24'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 48px 34px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 2px 8px rgba(6, 35, 26, 0.12);
+  transition: box-shadow 180ms ease;
+}
+
+.iwacu-brand-link:hover {
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(112deg, #ffffff 0%, #fffef5 52%, #ffe98c 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='%2320603D' stroke-width='.8' stroke-opacity='.24'%3E%3Cpath d='M0 22 22 0 44 22 22 44Z M22 22 44 0 66 22 44 44Z'/%3E%3Cpath d='M-22 22 0 0 22 22 0 44Z'/%3E%3C/g%3E%3Cpath d='M22 15 29 22 22 29 15 22Z' fill='%23FAD201' fill-opacity='.24'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.76),
+    0 3px 10px rgba(6, 35, 26, 0.14);
+  transform: none;
+}
+
+.iwacu-brand-link img {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
