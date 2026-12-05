@@ -65,6 +65,8 @@ The actual PDF binary was not mounted in this integration session. The report th
 
 ## Data-quality decisions
 
+- RDB and RGB are shown as separate institutions on the Cabinet page, not as ministry sections. The supplied Reference Guide describes their CEO roles as having ministerial rank; the knowledge answer preserves that as a claim from the supplied guide and explicitly says it has not been separately verified against a legal instrument.
+
 - Current MIFOTRA minister: Julienne Uwacu; Judith Uwizeye is historical.
 - Official Cabinet page shows 19 titled ministries plus a separately listed OPM ministerial office. The pack does not label that OPM role as a twentieth separately titled ministry.
 - Use Cabinet and ministry appointment/handover notices for current incumbents, rather than assuming the separate Ministries directory is always current.
