@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0.0",
+  "title": "The Ministries of the Government of Rwanda — Phase 1 knowledge reference",
+  "generated_at": "2026-12-05",
+  "official_cabinet_snapshot_date": "2026-12-05",
+  "supplied_pdf": {
+    "title": "The Ministries of the Government of Rwanda – Comprehensive Reference Guide",
+    "reported_page_count": 33,
+    "snapshot_date": "2026-12-04",
+    "roster_table_page": 5,
+    "processing_note": "The supplied PDF binary was not mounted in this integration session. The PDF coverage and page reference above are taken only from the owner's pasted processing report. Detailed ministry mandates and current office holders below are independently grounded in the official Government of Rwanda Cabinet page."
+  },
+  "counts": {
+    "ministry_sections_on_official_cabinet_page": 19,
+    "minister_in_office_of_prime_minister": 1,
+    "ministerial_portfolio_entries_including_opm": 20,
+    "minister_of_state_records": 12
+  },
+  "prime_minister": {
+    "name": "Dr. Justin Nsengiyumva",
+    "source": "https://www.gov.rw/cabinet"
+  },
+  "minister_in_office_of_prime_minister": {
+    "name": "Ines Mpambara",
+    "role": {
+      "rw": "Minisitiri mu Biro bya Minisitiri w’Intebe",
+      "en": "Minister in the Office of the Prime Minister",
+      "fr": "Ministre auprès du Premier ministre"
+    },
+    "mandate": {
+      "rw": "Akurikirana ko gahunda y’Inama y’Abaminisitiri ikorwa neza kandi ko habaho ibiganiro bikwiye mbere y’ibyemezo bya politiki.",
+      "en": "Ensures that Cabinet processes run effectively and that appropriate consultations take place before policy decisions.",
+      "fr": "Veille au bon déroulement des travaux du Conseil des ministres et aux consultations appropriées avant les décisions politiques."
+    },
+    "source": "https://www.gov.rw/cabinet"
+  },
+  "ministries": [
+    {
+      "id": "minecofin",
+      "abbr": "MINECOFIN",
+      "name": {
+        "rw": "Minisiteri y’Imari n’Igenamigambi",
+        "en": "Ministry of Finance and Economic Planning",
+        "fr": "Ministère des Finances et de la Planification économique"
+      },
+      "minister": "Yusuf Murangwa",
+      "states": [
+        "Godfrey Kabera — National Treasury",
+        "Mutesi Linda Rusagara — Resource Mobilisation and Public Investment"
+      ],
+      "url": "https://www.minecofin.gov.rw",
+      "aliases": [
+        "finance",
+        "imari",
+        "igenamigambi",
+        "ministry of finance"
+      ],
+      "mandate": {
+        "rw": "Guteza imbere ubukungu burambye, amahirwe y’iterambere n’imibereho myiza; kubungabunga ubukungu buhamye no kunoza igenamigambi n’ingengo y’imari.",
+        "en": "Promotes sustainable economic growth, economic opportunities and living standards; supports macroeconomic stability, evidence-based planning and performance-based budgeting.",
+        "fr": "Favorise une croissance économique durable, les possibilités économiques et le niveau de vie ; soutient la stabilité macroéconomique, la planification fondée sur des données probantes et la budgétisation axée sur les résultats."
+      }
+    },
+    {
+      "id": "minaffet",
+      "abbr": "MINAFFET",
+      "name": {
+        "rw": "Minisiteri y’Ububanyi n’Amahanga n’Ubutwererane",
+        "en": "Ministry of Foreign Affairs and International Cooperation",
+        "fr": "Ministère des Affaires étrangères et de la Coopération internationale"
+      },
+      "minister": "Amb. Olivier Nduhungirehe",
+      "states": [
+        "Hon. Dr. Usta Kaitesi — Foreign Affairs"
+      ],
+      "url": "https://www.minaffet.gov.rw",
+      "aliases": [
+        "foreign affairs",
+        "ububanyi n'amahanga",
+        "ubutwererane",
+        "diplomacy",
+        "ministry of foreign affairs"
+      ],
+      "mandate": {
+        "rw": "Yubaka kandi ikabungabunga umubano n’ibindi bihugu hagamijwe amahoro, umutekano n’ituze; iteza imbere ubufatanye, ishoramari, ubukerarugendo, ikoranabuhanga n’ubucuruzi.",
+        "en": "Builds and maintains relations with other countries for peace, security and stability, while promoting development cooperation, investment, tourism, technology transfer and trade.",
+        "fr": "Établit et entretient les relations avec les autres pays pour la paix, la sécurité et la stabilité, tout en promouvant la coopération au développement, l’investissement, le tourisme, le transfert de technologies et le commerce."
+      }
+    },
+    {
+      "id": "minijust",
+      "abbr": "MINIJUST",
+      "name": {
+        "rw": "Minisiteri y’Ubutabera",
+        "en": "Ministry of Justice",
+        "fr": "Ministère de la Justice"
+      },
+      "minister": "Dr. Ugirashebuja Emmanuel",
+      "states": [],
+      "url": "https://www.minijust.gov.rw",
+      "aliases": [
+        "justice",
+        "ubutabera",
+        "attorney general",
+        "intumwa nkuru ya leta",
+        "ministry of justice"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere iyubahirizwa ry’amategeko, uburinganire imbere yayo n’imikorere inoze y’inzego z’ubutabera. Minisitiri w’Ubutabera ni na we Intumwa Nkuru ya Leta.",
+        "en": "Promotes the rule of law, equality before the law and effective judicial institutions. The Minister of Justice also serves as Attorney General.",
+        "fr": "Promeut l’État de droit, l’égalité devant la loi et l’efficacité des institutions judiciaires. Le ministre de la Justice exerce également les fonctions de Procureur général."
+      }
+    },
+    {
+      "id": "mod",
+      "abbr": "MOD",
+      "name": {
+        "rw": "Minisiteri y’Ingabo",
+        "en": "Ministry of Defence",
+        "fr": "Ministère de la Défense"
+      },
+      "minister": "Juvenal Marizamunda",
+      "states": [],
+      "url": "https://www.mod.gov.rw",
+      "aliases": [
+        "defence",
+        "defense",
+        "ingabo",
+        "ministry of defence",
+        "ministry of defense"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe kurinda ubusugire n’umutekano w’igihugu, imbibi zacyo, inyungu z’u Rwanda n’indangagaciro z’igihugu hakurikijwe Itegeko Nshinga n’amategeko mpuzamahanga.",
+        "en": "Protects national sovereignty, defence, territorial integrity, Rwanda’s interests, vital resources and national values in accordance with the Constitution and international law.",
+        "fr": "Protège la souveraineté, la défense et l’intégrité territoriale du pays, les intérêts du Rwanda, ses ressources essentielles et ses valeurs conformément à la Constitution et au droit international."
+      }
+    },
+    {
+      "id": "migeprof",
+      "abbr": "MIGEPROF",
+      "name": {
+        "rw": "Minisiteri y’Uburinganire n’Iterambere ry’Umuryango",
+        "en": "Ministry of Gender and Family Promotion",
+        "fr": "Ministère du Genre et de la Promotion de la Famille"
+      },
+      "minister": "Consolee Uwimana",
+      "states": [],
+      "url": "https://www.migeprof.gov.rw",
+      "aliases": [
+        "gender",
+        "family promotion",
+        "uburinganire",
+        "iterambere ry'umuryango",
+        "women",
+        "children"
+      ],
+      "mandate": {
+        "rw": "Ihuza ishyirwa mu bikorwa rya politiki zijyanye n’uburinganire, umuryango, guteza imbere abagore no kurengera abana.",
+        "en": "Coordinates implementation of policies on gender, family, women’s empowerment and children’s issues.",
+        "fr": "Coordonne la mise en œuvre des politiques relatives au genre, à la famille, à l’autonomisation des femmes et aux questions concernant les enfants."
+      }
+    },
+    {
+      "id": "mininter",
+      "abbr": "MININTER",
+      "name": {
+        "rw": "Minisiteri y’Umutekano mu Gihugu",
+        "en": "Ministry of Interior",
+        "fr": "Ministère de l’Intérieur"
+      },
+      "minister": "Dr. Vincent Biruta",
+      "states": [],
+      "url": "https://www.mininter.gov.rw",
+      "aliases": [
+        "interior",
+        "internal security",
+        "umutekano mu gihugu",
+        "umutekano w'imbere",
+        "ministry of interior"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe umutekano w’imbere mu gihugu, amahoro n’ituze rusange.",
+        "en": "Ensures internal security, peace and stability.",
+        "fr": "Assure la sécurité intérieure, la paix et la stabilité."
+      }
+    },
+    {
+      "id": "minaloc",
+      "abbr": "MINALOC",
+      "name": {
+        "rw": "Minisiteri y’Ubutegetsi bw’Igihugu",
+        "en": "Ministry of Local Government",
+        "fr": "Ministère de l’Administration locale"
+      },
+      "minister": "Dominique Habimana",
+      "states": [
+        "Marie-Solange Kayisire — Local Government"
+      ],
+      "url": "https://www.minaloc.gov.rw",
+      "aliases": [
+        "local government",
+        "ubutegetsi bw'igihugu",
+        "ubuyobozi bw'inzego z'ibanze",
+        "local administration"
+      ],
+      "mandate": {
+        "rw": "Ihuza gahunda z’imiyoborere myiza n’ubuyobozi bw’inzego z’ifasi bifite ireme, hagamijwe iterambere ry’ubukungu, imibereho myiza na politiki.",
+        "en": "Coordinates good-governance programmes and quality territorial administration to promote economic, social and political development nationwide.",
+        "fr": "Coordonne les programmes de bonne gouvernance et d’administration territoriale de qualité afin de promouvoir le développement économique, social et politique dans tout le pays."
+      }
+    },
+    {
+      "id": "mininfra",
+      "abbr": "MININFRA",
+      "name": {
+        "rw": "Minisiteri y’Ibikorwa Remezo",
+        "en": "Ministry of Infrastructure",
+        "fr": "Ministère des Infrastructures"
+      },
+      "minister": "Damien Murwanashyaka",
+      "states": [
+        "Zingiro Armand — Infrastructure",
+        "Col. Claudien Bizimungu — Infrastructure"
+      ],
+      "url": "https://www.mininfra.gov.rw",
+      "aliases": [
+        "infrastructure",
+        "ibikorwaremezo",
+        "transport",
+        "energy",
+        "water and sanitation",
+        "housing"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ibikorwa remezo birambye mu bwikorezi, ingufu, amazi n’isukura, amacumbi n’imiturire.",
+        "en": "Develops sustainable infrastructure in transport, energy, water supply and sanitation, housing and human settlements.",
+        "fr": "Développe des infrastructures durables dans les transports, l’énergie, l’approvisionnement en eau et l’assainissement, le logement et les établissements humains."
+      }
+    },
+    {
+      "id": "minict",
+      "abbr": "MINICT",
+      "name": {
+        "rw": "Minisiteri y’Ikoranabuhanga na Inovasiyo",
+        "en": "Ministry of ICT and Innovation",
+        "fr": "Ministère des TIC et de l’Innovation"
+      },
+      "minister": "Paula Ingabire",
+      "states": [
+        "Yves Iradukunda — ICT and Innovation"
+      ],
+      "url": "https://www.minict.gov.rw",
+      "aliases": [
+        "ict",
+        "information communication technology",
+        "ikoranabuhanga",
+        "inovasiyo",
+        "innovation",
+        "technology"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere kandi igahuza politiki z’ikoranabuhanga n’itumanaho mu gushyigikira iterambere ry’ubukungu no kugabanya ubukene.",
+        "en": "Develops and coordinates information and communication technology policies to support economic growth and poverty reduction.",
+        "fr": "Élabore et coordonne les politiques relatives aux technologies de l’information et de la communication afin de soutenir la croissance économique et la réduction de la pauvreté."
+      }
+    },
+    {
+      "id": "mineduc",
+      "abbr": "MINEDUC",
+      "name": {
+        "rw": "Minisiteri y’Uburezi",
+        "en": "Ministry of Education",
+        "fr": "Ministère de l’Éducation"
+      },
+      "minister": "Joseph Nsengimana",
+      "states": [
+        "Claudette Irere — Education"
+      ],
+      "url": "https://www.mineduc.gov.rw",
+      "aliases": [
+        "education",
+        "uburezi",
+        "schools",
+        "amashuri",
+        "ministry of education"
+      ],
+      "mandate": {
+        "rw": "Ishyigikira uburezi bufite ireme kuri bose, kurwanya ubujiji, guteza imbere siyansi n’ikoranabuhanga, gutekereza byimbitse n’indangagaciro nziza.",
+        "en": "Promotes equitable access to quality education, literacy, science and technology, critical thinking and positive values.",
+        "fr": "Favorise l’accès équitable à une éducation de qualité, l’alphabétisation, les sciences et technologies, l’esprit critique et les valeurs positives."
+      }
+    },
+    {
+      "id": "minubumwe",
+      "abbr": "MINUBUMWE",
+      "name": {
+        "rw": "Minisiteri y’Ubumwe bw’Abanyarwanda n’Inshingano Mboneragihugu",
+        "en": "Ministry of National Unity and Civic Engagement",
+        "fr": "Ministère de l’Unité nationale et de l’Engagement civique"
+      },
+      "minister": "Dr. Jean Damascene Bizimana",
+      "states": [],
+      "url": "https://www.minubumwe.gov.rw",
+      "aliases": [
+        "national unity",
+        "civic engagement",
+        "ubumwe bw'abanyarwanda",
+        "inshingano mboneragihugu",
+        "unity"
+      ],
+      "mandate": {
+        "rw": "Ibungabunga amateka y’igihugu, ishimangira ubumwe bw’Abanyarwanda kandi iteza imbere uburere mboneragihugu n’umuco wo gukunda igihugu.",
+        "en": "Preserves historical memory, reinforces national unity and promotes civic education and culture.",
+        "fr": "Préserve la mémoire historique, renforce l’unité nationale et promeut l’éducation civique et la culture."
+      }
+    },
+    {
+      "id": "minagri",
+      "abbr": "MINAGRI",
+      "name": {
+        "rw": "Minisiteri y’Ubuhinzi n’Ubworozi",
+        "en": "Ministry of Agriculture and Animal Resources",
+        "fr": "Ministère de l’Agriculture et des Ressources animales"
+      },
+      "minister": "Dr. Telesphore Ndabamenye",
+      "states": [
+        "Dr. Solange Uwituze — Agriculture and Animal Resources"
+      ],
+      "url": "https://www.minagri.gov.rw",
+      "aliases": [
+        "agriculture",
+        "animal resources",
+        "ubuhinzi",
+        "ubworozi",
+        "livestock",
+        "farming"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ivugurura n’ivugururwa ry’ubuhinzi n’ubworozi hagamijwe umutekano w’ibiribwa no gutanga umusanzu mu bukungu bw’igihugu.",
+        "en": "Modernises agriculture and livestock programmes to support food security and contribute to the national economy.",
+        "fr": "Modernise les programmes agricoles et d’élevage afin de renforcer la sécurité alimentaire et de contribuer à l’économie nationale."
+      }
+    },
+    {
+      "id": "moh",
+      "abbr": "MOH",
+      "name": {
+        "rw": "Minisiteri y’Ubuzima",
+        "en": "Ministry of Health",
+        "fr": "Ministère de la Santé"
+      },
+      "minister": "Dr. Sabin Nsanzimana",
+      "states": [
+        "Dr. Yvan Butera — Health"
+      ],
+      "url": "https://www.moh.gov.rw",
+      "aliases": [
+        "health",
+        "ubuzima",
+        "hospital",
+        "hospitals",
+        "health services",
+        "ministry of health"
+      ],
+      "mandate": {
+        "rw": "Itanga kandi igahora inoze serivisi z’ubuzima zirimo gukumira indwara, kuvura no gufasha abarwayi gusubirana ubuzima.",
+        "en": "Provides and continually improves preventive, curative and rehabilitative health services.",
+        "fr": "Fournit et améliore continuellement les services de santé préventifs, curatifs et de réadaptation."
+      }
+    },
+    {
+      "id": "mifotra",
+      "abbr": "MIFOTRA",
+      "name": {
+        "rw": "Minisiteri y’Abakozi ba Leta n’Umurimo",
+        "en": "Ministry of Public Service and Labour",
+        "fr": "Ministère de la Fonction publique et du Travail"
+      },
+      "minister": "Julienne Uwacu",
+      "states": [],
+      "url": "https://www.mifotra.gov.rw",
+      "aliases": [
+        "public service",
+        "labour",
+        "labor",
+        "abakozi ba leta",
+        "umurimo",
+        "akazi",
+        "employment",
+        "jobs"
+      ],
+      "mandate": {
+        "rw": "Ishyigikira kubahiriza amahame agenga umurimo, guhanga imirimo no kunoza imicungire y’abakozi ba Leta n’imikorere y’inzego za Leta n’iz’abikorera.",
+        "en": "Strengthens labour standards, promotes job creation and modern, efficient public-service management across public and private organisations.",
+        "fr": "Renforce les normes du travail, encourage la création d’emplois et modernise la gestion de la fonction publique et des organisations publiques et privées."
+      }
+    },
+    {
+      "id": "minicom",
+      "abbr": "MINICOM",
+      "name": {
+        "rw": "Minisiteri y’Ubucuruzi n’Inganda",
+        "en": "Ministry of Trade and Industry",
+        "fr": "Ministère du Commerce et de l’Industrie"
+      },
+      "minister": "Antoine Kajangwe",
+      "states": [],
+      "url": "https://www.minicom.gov.rw",
+      "aliases": [
+        "trade",
+        "industry",
+        "ubucuruzi",
+        "inganda",
+        "commerce",
+        "business"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ubukungu binyuze mu bufatanye n’abikorera n’imiryango ya sosiyete sivile, koroshya ubucuruzi, kwishyira hamwe kw’akarere no guteza imbere ba rwiyemezamirimo.",
+        "en": "Drives economic development through private-sector and civil-society engagement, business facilitation, regional integration and entrepreneurship.",
+        "fr": "Stimule le développement économique grâce à la participation du secteur privé et de la société civile, à la facilitation des affaires, à l’intégration régionale et à l’entrepreneuriat."
+      }
+    },
+    {
+      "id": "moe",
+      "abbr": "MOE",
+      "name": {
+        "rw": "Minisiteri y’Ibidukikije",
+        "en": "Ministry of Environment",
+        "fr": "Ministère de l’Environnement"
+      },
+      "minister": "Dr. Bernadette Arakwiye",
+      "states": [],
+      "url": "https://environment.prod.risa.rw",
+      "aliases": [
+        "environment",
+        "ibidukikije",
+        "climate",
+        "climate change",
+        "conservation"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe kubungabunga, kurengera no guteza imbere ibidukikije, ubukungu bubungabunga ibidukikije no guhangana n’ihindagurika ry’ibihe.",
+        "en": "Conserves, protects and develops the environment, supporting a green economy and climate resilience.",
+        "fr": "Préserve, protège et développe l’environnement, en soutenant une économie verte et la résilience climatique."
+      }
+    },
+    {
+      "id": "minema",
+      "abbr": "MINEMA",
+      "name": {
+        "rw": "Minisiteri ishinzwe Ibikorwa by’Ubutabazi",
+        "en": "Ministry in Charge of Emergency Management",
+        "fr": "Ministère chargé de la Gestion des urgences"
+      },
+      "minister": "Maj Gen Albert Murasira",
+      "states": [],
+      "url": "https://www.minema.gov.rw",
+      "aliases": [
+        "emergency management",
+        "disaster management",
+        "ibiza",
+        "ubutabazi",
+        "refugees",
+        "impunzi"
+      ],
+      "mandate": {
+        "rw": "Itegura uburyo bwo gukumira, kugabanya, gutabara, gukira no gukurikirana ingaruka z’ibiza; inita kuri politiki n’imicungire y’impunzi.",
+        "en": "Develops systems to prevent, mitigate, respond to and recover from disasters, monitors risks and handles refugee-policy matters.",
+        "fr": "Met en place des mécanismes de prévention, d’atténuation, d’intervention et de relèvement après les catastrophes, surveille les risques et traite les questions de politique relative aux réfugiés."
+      }
+    },
+    {
+      "id": "minisports",
+      "abbr": "MINISPORTS",
+      "name": {
+        "rw": "Minisiteri ya Siporo",
+        "en": "Ministry of Sports",
+        "fr": "Ministère des Sports"
+      },
+      "minister": "Nelly Mukazayire",
+      "states": [
+        "Rwego Ngarambe — Sports"
+      ],
+      "url": "https://www.minisports.gov.rw",
+      "aliases": [
+        "sports",
+        "siporo",
+        "sport",
+        "ministry of sports"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere kandi igashyigikira ishyirwa mu bikorwa rya politiki n’ingamba zigamije guteza imbere umuco wo gutsinda muri siporo.",
+        "en": "Develops and supports policies and strategies that promote a winning culture in sports.",
+        "fr": "Élabore et soutient les politiques et stratégies visant à promouvoir une culture de la réussite dans le sport."
+      }
+    },
+    {
+      "id": "miniyouth",
+      "abbr": "MINIYOUTH",
+      "name": {
+        "rw": "Minisiteri y’Urubyiruko n’Ubuhanzi",
+        "en": "Ministry of Youth and Arts",
+        "fr": "Ministère de la Jeunesse et des Arts"
+      },
+      "minister": "Dr. Utumatwishima Jean Nepo Abdallah",
+      "states": [
+        "Sandrine Umutoni — Youth"
+      ],
+      "url": "https://moya.gov.rw",
+      "aliases": [
+        "youth",
+        "arts",
+        "urubyiruko",
+        "ubuhanzi",
+        "young people",
+        "ministry of youth"
+      ],
+      "mandate": {
+        "rw": "Ishyiraho uburyo bufasha urubyiruko kwiteza imbere mu bukungu no mu mibereho, kwihangira imirimo no kugira uruhare mu iterambere ry’igihugu.",
+        "en": "Creates an enabling environment for young people’s socio-economic empowerment, entrepreneurship and participation in national development.",
+        "fr": "Crée un environnement favorable à l’autonomisation socio-économique des jeunes, à l’entrepreneuriat et à leur participation au développement national."
+      }
+    }
+  ],
+  "other_cabinet_institutions": [
+    {
+      "id": "rdb",
+      "name": "Rwanda Development Board",
+      "leader": "Jean-Guy Afrika",
+      "role": "Chief Executive Officer",
+      "url": "https://rdb.rw",
+      "mandate": {
+        "en": "Accelerates economic development by enabling private-sector growth and supporting business, investment and innovation.",
+        "rw": "Yihutisha iterambere ry’ubukungu iteza imbere abikorera, ubucuruzi, ishoramari n’udushya.",
+        "fr": "Accélère le développement économique en favorisant le secteur privé, les affaires, l’investissement et l’innovation."
+      }
+    },
+    {
+      "id": "rgb",
+      "name": "Rwanda Governance Board",
+      "leader": "Dr. Doris Uwicyeza Picard",
+      "role": "Chief Executive Officer",
+      "url": "https://www.rgb.rw",
+      "mandate": {
+        "en": "Promotes good-governance principles and monitors service delivery across public and private institutions and civil-society organisations.",
+        "rw": "Iteza imbere imiyoborere myiza kandi ikurikirana itangwa rya serivisi mu nzego za Leta, iz’abikorera n’imiryango ya sosiyete sivile.",
+        "fr": "Promeut les principes de bonne gouvernance et suit la prestation des services dans les institutions publiques et privées ainsi que dans les organisations de la société civile."
+      }
+    }
+  ],
+  "verification_notes": [
+    {
+      "id": "counting",
+      "status": "clarified",
+      "detail": "The official Cabinet page displays 19 named ministry sections and separately lists the Minister in the Office of the Prime Minister. The supplied PDF report calls its 20-entry roster 20 ministries. This reference preserves both descriptions and does not silently equate the OPM ministerial office with a separately named ministry."
+    },
+    {
+      "id": "mifotra-current-minister",
+      "status": "corrected",
+      "detail": "The PDF extraction report lists Judith Uwizeye. The current Government of Rwanda Cabinet page lists Julienne Uwacu, and the MIFOTRA handover notice identifies Uwizeye as outgoing and Uwacu as incoming. Current office holder is Julienne Uwacu; Judith Uwizeye is historical."
+    },
+    {
+      "id": "directory-staleness",
+      "status": "warning",
+      "detail": "The separate gov.rw Ministries directory contains stale office-holder entries. Use the Cabinet page and relevant dated ministry handover/appointment notices for current office holders."
+    },
+    {
+      "id": "parliament",
+      "status": "phase-2",
+      "detail": "Parliament, Senate, Chamber of Deputies and Members of Parliament are intentionally not covered in Phase 1."
+    },
+    {
+      "id": "pdf-page-citations",
+      "status": "limited",
+      "detail": "The PDF table on page 5 is the only page-level roster reference exposed in the supplied processing report. Other page numbers are not guessed. Ministry mandates cite the official Cabinet page."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Government of Rwanda — Cabinet",
+      "date": "2026-12-05",
+      "url": "https://www.gov.rw/cabinet",
+      "tier": "official_government"
+    },
+    {
+      "label": "Ministry of Public Service and Labour — Ministry welcomes new Minister in official handover",
+      "date": null,
+      "url": "https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",
+      "tier": "official_government"
+    },
+    {
+      "label": "The Ministries of the Government of Rwanda — Comprehensive Reference Guide (roster table, p. 5; snapshot 4 December 2026)",
+      "date": "2026-12-04",
+      "url": null,
+      "tier": "other"
+    }
+  ]
+}
