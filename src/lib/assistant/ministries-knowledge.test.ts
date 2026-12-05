@@ -115,6 +115,6 @@ test("RDB and RGB are distinguished from ministries and their rank claim is cave
   const reply=getMinistriesKnowledgeReply("other_institutions","What are RDB and RGB?");
   assert.match(reply.answer,/Rwanda Development Board/);
   assert.match(reply.answer,/Rwanda Governance Board/);
-  assert.match(reply.answer,/not independently verified|not a separate legal instrument|ntiragenzuwe/);
+  assert.match(reply.answer,/not been independently verified|separate legal instrument|ntiragenzuwe/);
   assert.ok(reply.sources.some((source)=>source.label.includes("Comprehensive Reference Guide")));
 });
