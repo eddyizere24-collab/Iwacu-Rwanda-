@@ -566,7 +566,13 @@
         "rw": "Yihutisha iterambere ry’ubukungu iteza imbere abikorera, ubucuruzi, ishoramari n’udushya.",
         "fr": "Accélère le développement économique en favorisant le secteur privé, les affaires, l’investissement et l’innovation."
       },
-      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry."
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry.",
+      "ministerial_rank_status": "claim_from_supplied_guide_not_independently_verified",
+      "ministerial_rank_note": {
+        "rw": "Igitabo cyatanzwe kivuga ko umwanya w’Umuyobozi Mukuru w’uru rwego ufite urwego rungana n’urw’umwanya wa Minisitiri. Icyakora, urupapuro rwa Cabinet rugaragaza uru rwego ukwarwo, rutari muri minisiteri 19; iyi nyito y’urwego rwa Minisitiri ntiragenzuwe ukwawo mu iteka ryihariye.",
+        "en": "The supplied Reference Guide states that this institution’s Chief Executive Officer position has ministerial rank. The Cabinet page lists the institution separately from the 19 ministries. This rank claim has not been independently verified against a separate legal instrument.",
+        "fr": "Le guide fourni indique que le poste de directeur général de cette institution a rang ministériel. La page du Conseil des ministres présente l’institution séparément des 19 ministères. Cette affirmation de rang n’a pas été vérifiée indépendamment dans un instrument juridique distinct."
+      }
     },
     {
       "id": "rgb",
@@ -579,7 +585,13 @@
         "rw": "Iteza imbere imiyoborere myiza kandi ikurikirana itangwa rya serivisi mu nzego za Leta, iz’abikorera n’imiryango ya sosiyete sivile.",
         "fr": "Promeut les principes de bonne gouvernance et suit la prestation des services dans les institutions publiques et privées ainsi que dans les organisations de la société civile."
       },
-      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry."
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry.",
+      "ministerial_rank_status": "claim_from_supplied_guide_not_independently_verified",
+      "ministerial_rank_note": {
+        "rw": "Igitabo cyatanzwe kivuga ko umwanya w’Umuyobozi Mukuru w’uru rwego ufite urwego rungana n’urw’umwanya wa Minisitiri. Icyakora, urupapuro rwa Cabinet rugaragaza uru rwego ukwarwo, rutari muri minisiteri 19; iyi nyito y’urwego rwa Minisitiri ntiragenzuwe ukwawo mu iteka ryihariye.",
+        "en": "The supplied Reference Guide states that this institution’s Chief Executive Officer position has ministerial rank. The Cabinet page lists the institution separately from the 19 ministries. This rank claim has not been independently verified against a separate legal instrument.",
+        "fr": "Le guide fourni indique que le poste de directeur général de cette institution a rang ministériel. La page du Conseil des ministres présente l’institution séparément des 19 ministères. Cette affirmation de rang n’a pas été vérifiée indépendamment dans un instrument juridique distinct."
+      }
     }
   ],
   "verification_notes": [
