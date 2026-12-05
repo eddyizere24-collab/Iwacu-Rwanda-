@@ -8,7 +8,7 @@ interface Reference {
   counts:{ministry_sections_on_official_cabinet_page:number;minister_in_office_of_prime_minister:number;ministerial_portfolio_entries_including_opm:number;minister_of_state_records:number};
   prime_minister:{name:string}; minister_in_office_of_prime_minister:{name:string};
   ministries:Ministry[];
-  other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text}>;
+  other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text;ministerial_rank_status:string;ministerial_rank_note:Text}>;
   constitutional_framework:{constitution_title:string;current_version:string;source_url:string;articles:Array<{article:number;subject:string;rw:string;en:string;fr:string}>};
   chronology:Array<{date:string;event_rw:string;event_en:string;event_fr:string;sources:string[];status:string}>;
 }
@@ -66,6 +66,7 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
 function sourcesFor(s:MinistriesSubtopic):AssistantSource[]{
  const out=[cabinetSource];
  if(s==="government_framework")out.push(constitutionSource);
+ if(s==="other_institutions")out.push(pdfSource);
  if(s==="chronology")out.push(pdfSource,reshuffleSource,uwacuAppointmentSource,mifotraSource);
  if(["overview","count","list","state_ministers","minister_in_opm"].includes(s)||s.startsWith("ministry:")||s.startsWith("state:"))out.push(pdfSource);
  if(s==="ministry:mifotra")out.push(mifotraSource);
@@ -114,7 +115,7 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  if(s==="state_ministers")return{...base,answer:listStates(l)};
  if(s==="other_institutions"){
   const title=l==="en"?"Other institutions shown on the Cabinet page, not ministries:":l==="fr"?"Autres institutions figurant sur la page, et non des ministères :":"Izindi nzego zigaragara kuri Cabinet ariko zitari minisiteri:";
-  return{...base,answer:title+"\n\n"+ref.other_cabinet_institutions.map(x=>x.name+" — "+x.role+": "+x.leader+". "+x.mandate[l]).join("\n")};
+  return{...base,answer:title+"\n\n"+ref.other_cabinet_institutions.map(x=>x.name+" — "+x.role+": "+x.leader+". "+x.mandate[l]+"\\n"+x.ministerial_rank_note[l]).join("\n")};
  }
  if(s.startsWith("state:")){
   const m=ref.ministries.find(x=>x.id===s.slice(6));
