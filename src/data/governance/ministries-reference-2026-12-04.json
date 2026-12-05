@@ -635,6 +635,12 @@
       "date": "2026-06-11",
       "url": "https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",
       "tier": "reputable_publisher"
+    },
+    {
+      "label": "The New Times — Julienne Uwacu returns to Cabinet as Irembo gets new boss, 27 October 2026",
+      "date": "2026-10-27",
+      "url": "https://www.newtimes.co.rw/article/40013/news/rwanda/julienne-uwacu-returns-to-cabinet-as-irembo-gets-new-boss/amp",
+      "tier": "reputable_publisher"
     }
   ],
   "constitutional_framework": {
@@ -711,6 +717,7 @@
       "event_en": "Julienne Uwacu was appointed to replace Judith Uwizeye as Minister of Public Service and Labour.",
       "event_fr": "Julienne Uwacu a été nommée pour remplacer Judith Uwizeye comme ministre de la Fonction publique et du Travail.",
       "sources": [
+        "https://www.newtimes.co.rw/article/40013/news/rwanda/julienne-uwacu-returns-to-cabinet-as-irembo-gets-new-boss/amp",
         "https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",
         "https://www.gov.rw/cabinet"
       ],
