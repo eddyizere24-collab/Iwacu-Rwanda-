@@ -11,7 +11,7 @@ interface Reference {
   other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text}>;
 }
 const ref=referenceJson as unknown as Reference;
-export type MinistriesSubtopic="overview"|"count"|"list"|"state_ministers"|"prime_minister"|"minister_in_opm"|"other_institutions"|"ministry:"+string|"state:"+string;
+export type MinistriesSubtopic = string;
 export interface MinistriesKnowledgeReply {topic:"rwanda_ministries";answer:string;confidenceLabel:string;sources:AssistantSource[];suggestions:string[]}
 
 const cabinetSource:AssistantSource={label:"Government of Rwanda — Cabinet",data_date:"2026-12-05",url:"https://www.gov.rw/cabinet",trust_tier:"official_government"};
@@ -74,7 +74,8 @@ function listStates(l:Language,m?:Ministry):string{
  }
  const rows=ref.ministries.filter(x=>x.states.length).map(x=>x.abbr+" — "+x.name[l]+": "+x.states.map(n=>n.split(" — ")[0]).join(", "));
  const head=l==="en"?"Ministers of State listed by the Government of Rwanda:":l==="fr"?"Ministres d’État indiqués par le Gouvernement du Rwanda :":"Abanyamabanga ba Leta bagaragazwa na Guverinoma y’u Rwanda:";
- return head+"\n\n"+rows.join("\n")+"\n\n"+ref.counts.minister_of_state_records+" positions are listed.";
+ const total=ref.counts.minister_of_state_records;
+ return head+"\n\n"+rows.join("\n")+"\n\n"+(l==="en"?total+" positions are listed.":l==="fr"?total+" fonctions sont répertoriées.": "Habarurwa imyanya "+total+".");
 }
 export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):MinistriesKnowledgeReply{
  const l=languageOf(q);
