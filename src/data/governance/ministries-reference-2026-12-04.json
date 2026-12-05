@@ -32,7 +32,9 @@
       "en": "Ensures that Cabinet processes run effectively and that appropriate consultations take place before policy decisions.",
       "fr": "Veille au bon déroulement des travaux du Conseil des ministres et aux consultations appropriées avant les décisions politiques."
     },
-    "source": "https://www.gov.rw/cabinet"
+    "source": "https://www.gov.rw/cabinet",
+    "abbreviation": "MINICAAF / OPM",
+    "classification_note": "The supplied Reference Guide includes this ministerial office as one of its 20 portfolio entries. The current official Cabinet page lists it separately from the 19 titled ministries."
   },
   "ministries": [
     {
@@ -563,7 +565,8 @@
         "en": "Accelerates economic development by enabling private-sector growth and supporting business, investment and innovation.",
         "rw": "Yihutisha iterambere ry’ubukungu iteza imbere abikorera, ubucuruzi, ishoramari n’udushya.",
         "fr": "Accélère le développement économique en favorisant le secteur privé, les affaires, l’investissement et l’innovation."
-      }
+      },
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry."
     },
     {
       "id": "rgb",
@@ -575,7 +578,8 @@
         "en": "Promotes good-governance principles and monitors service delivery across public and private institutions and civil-society organisations.",
         "rw": "Iteza imbere imiyoborere myiza kandi ikurikirana itangwa rya serivisi mu nzego za Leta, iz’abikorera n’imiryango ya sosiyete sivile.",
         "fr": "Promeut les principes de bonne gouvernance et suit la prestation des services dans les institutions publiques et privées ainsi que dans les organisations de la société civile."
-      }
+      },
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry."
     }
   ],
   "verification_notes": [
