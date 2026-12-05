@@ -12,6 +12,10 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Who is the Prime Minister of Rwanda?","prime_minister"],
     ["Umunyamabanga wa Leta ushinzwe Uburezi ni nde?","state:mineduc"],
     ["Qui sont les ministres d’État du Rwanda ?","state_ministers"],
+    ["Itegeko Nshinga risobanura rite ishyirwaho rya Guverinoma?","government_framework"],
+    ["How are ministers appointed in Rwanda?","government_framework"],
+    ["Comment sont nommés les ministres ?","government_framework"],
+    ["Minisiteri zahindutse gute mu 2026?","chronology"],
     ["Who are Rwanda's ministers?","list"],
   ];
   for (const [query,expected] of cases) {
@@ -78,4 +82,25 @@ test("all ministry response languages are distinct and disclose the dated source
   assert.match(rw.confidenceLabel,/5 Ukuboza 2026/);
   assert.match(en.confidenceLabel,/5 December 2026/);
   assert.match(fr.confidenceLabel,/5 décembre 2026/);
+});
+
+test("constitutional answers use the 2023 amended Constitution and cite the official source", () => {
+  const rw=getMinistriesKnowledgeReply("government_framework","Itegeko Nshinga risobanura rite ishyirwaho rya Guverinoma?");
+  const en=getMinistriesKnowledgeReply("government_framework","How are ministers appointed in Rwanda?");
+  const fr=getMinistriesKnowledgeReply("government_framework","Comment sont nommés les ministres ?");
+  assert.match(rw.answer,/Ingingo ya 116/);
+  assert.match(rw.answer,/Ingingo ya 122/);
+  assert.match(en.answer,/Article 116/);
+  assert.match(en.answer,/collective responsibility/);
+  assert.match(fr.answer,/Article 116/);
+  for(const item of [rw,en,fr]) assert.ok(item.sources.some((source)=>source.url?.includes("The_Constitution_of_the_Republic_of_Rwanda.pdf")));
+});
+
+test("dated ministry chronology identifies the June 2026 change and the MIFOTRA replacement", () => {
+  const reply=getMinistriesKnowledgeReply("chronology","Minisiteri zahindutse gute mu 2026?");
+  assert.match(reply.answer,/2026-06-10/);
+  assert.match(reply.answer,/2026-10-27/);
+  assert.match(reply.answer,/Julienne Uwacu/);
+  assert.ok(reply.sources.some((source)=>source.url?.includes("newtimes.co.rw")));
+  assert.ok(reply.sources.some((source)=>source.url?.includes("mifotra.gov.rw")));
 });
