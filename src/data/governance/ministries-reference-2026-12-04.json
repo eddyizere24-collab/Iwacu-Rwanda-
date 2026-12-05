@@ -1,0 +1,846 @@
+{
+  "schema_version": "1.0.0",
+  "title": "The Ministries of the Government of Rwanda — Phase 1 knowledge reference",
+  "generated_at": "2026-12-05",
+  "official_cabinet_snapshot_date": "2026-12-05",
+  "supplied_pdf": {
+    "title": "The Ministries of the Government of Rwanda – Comprehensive Reference Guide",
+    "reported_page_count": 33,
+    "snapshot_date": "2026-12-04",
+    "roster_table_page": 5,
+    "processing_note": "The supplied PDF binary was not mounted in this integration session. The PDF coverage and page reference above are taken only from the owner's pasted processing report. Detailed ministry mandates and current office holders below are independently grounded in the official Government of Rwanda Cabinet page."
+  },
+  "counts": {
+    "ministry_sections_on_official_cabinet_page": 19,
+    "minister_in_office_of_prime_minister": 1,
+    "ministerial_portfolio_entries_including_opm": 20,
+    "minister_of_state_records": 12
+  },
+  "prime_minister": {
+    "name": "Dr. Justin Nsengiyumva",
+    "source": "https://www.gov.rw/cabinet"
+  },
+  "minister_in_office_of_prime_minister": {
+    "name": "Ines Mpambara",
+    "role": {
+      "rw": "Minisitiri mu Biro bya Minisitiri w’Intebe",
+      "en": "Minister in the Office of the Prime Minister",
+      "fr": "Ministre auprès du Premier ministre"
+    },
+    "mandate": {
+      "rw": "Akurikirana ko gahunda y’Inama y’Abaminisitiri ikorwa neza kandi ko habaho ibiganiro bikwiye mbere y’ibyemezo bya politiki.",
+      "en": "Ensures that Cabinet processes run effectively and that appropriate consultations take place before policy decisions.",
+      "fr": "Veille au bon déroulement des travaux du Conseil des ministres et aux consultations appropriées avant les décisions politiques."
+    },
+    "source": "https://www.gov.rw/cabinet",
+    "abbreviation": "MINICAAF / OPM",
+    "classification_note": "The supplied Reference Guide includes this ministerial office as one of its 20 portfolio entries. The current official Cabinet page lists it separately from the 19 titled ministries."
+  },
+  "ministries": [
+    {
+      "id": "minecofin",
+      "abbr": "MINECOFIN",
+      "name": {
+        "rw": "Minisiteri y’Imari n’Igenamigambi",
+        "en": "Ministry of Finance and Economic Planning",
+        "fr": "Ministère des Finances et de la Planification économique"
+      },
+      "minister": "Yusuf Murangwa",
+      "states": [
+        "Godfrey Kabera — National Treasury",
+        "Mutesi Linda Rusagara — Resource Mobilisation and Public Investment"
+      ],
+      "url": "https://www.minecofin.gov.rw",
+      "aliases": [
+        "finance",
+        "imari",
+        "igenamigambi",
+        "ministry of finance",
+        "finances",
+        "planification economique",
+        "budget"
+      ],
+      "mandate": {
+        "rw": "Guteza imbere ubukungu burambye, amahirwe y’iterambere n’imibereho myiza; kubungabunga ubukungu buhamye no kunoza igenamigambi n’ingengo y’imari.",
+        "en": "Promotes sustainable economic growth, economic opportunities and living standards; supports macroeconomic stability, evidence-based planning and performance-based budgeting.",
+        "fr": "Favorise une croissance économique durable, les possibilités économiques et le niveau de vie ; soutient la stabilité macroéconomique, la planification fondée sur des données probantes et la budgétisation axée sur les résultats."
+      }
+    },
+    {
+      "id": "minaffet",
+      "abbr": "MINAFFET",
+      "name": {
+        "rw": "Minisiteri y’Ububanyi n’Amahanga n’Ubutwererane",
+        "en": "Ministry of Foreign Affairs and International Cooperation",
+        "fr": "Ministère des Affaires étrangères et de la Coopération internationale"
+      },
+      "minister": "Amb. Olivier Nduhungirehe",
+      "states": [
+        "Hon. Dr. Usta Kaitesi — Foreign Affairs"
+      ],
+      "url": "https://www.minaffet.gov.rw",
+      "aliases": [
+        "foreign affairs",
+        "ububanyi n'amahanga",
+        "ubutwererane",
+        "diplomacy",
+        "ministry of foreign affairs",
+        "affaires etrangeres",
+        "cooperation internationale",
+        "diplomatie"
+      ],
+      "mandate": {
+        "rw": "Yubaka kandi ikabungabunga umubano n’ibindi bihugu hagamijwe amahoro, umutekano n’ituze; iteza imbere ubufatanye, ishoramari, ubukerarugendo, ikoranabuhanga n’ubucuruzi.",
+        "en": "Builds and maintains relations with other countries for peace, security and stability, while promoting development cooperation, investment, tourism, technology transfer and trade.",
+        "fr": "Établit et entretient les relations avec les autres pays pour la paix, la sécurité et la stabilité, tout en promouvant la coopération au développement, l’investissement, le tourisme, le transfert de technologies et le commerce."
+      }
+    },
+    {
+      "id": "minijust",
+      "abbr": "MINIJUST",
+      "name": {
+        "rw": "Minisiteri y’Ubutabera",
+        "en": "Ministry of Justice",
+        "fr": "Ministère de la Justice"
+      },
+      "minister": "Dr. Ugirashebuja Emmanuel",
+      "states": [],
+      "url": "https://www.minijust.gov.rw",
+      "aliases": [
+        "justice",
+        "ubutabera",
+        "attorney general",
+        "intumwa nkuru ya leta",
+        "ministry of justice",
+        "garde des sceaux",
+        "droit"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere iyubahirizwa ry’amategeko, uburinganire imbere yayo n’imikorere inoze y’inzego z’ubutabera. Minisitiri w’Ubutabera ni na we Intumwa Nkuru ya Leta.",
+        "en": "Promotes the rule of law, equality before the law and effective judicial institutions. The Minister of Justice also serves as Attorney General.",
+        "fr": "Promeut l’État de droit, l’égalité devant la loi et l’efficacité des institutions judiciaires. Le ministre de la Justice exerce également les fonctions de Procureur général."
+      }
+    },
+    {
+      "id": "mod",
+      "abbr": "MOD",
+      "name": {
+        "rw": "Minisiteri y’Ingabo",
+        "en": "Ministry of Defence",
+        "fr": "Ministère de la Défense"
+      },
+      "minister": "Juvenal Marizamunda",
+      "states": [],
+      "url": "https://www.mod.gov.rw",
+      "aliases": [
+        "defence",
+        "defense",
+        "ingabo",
+        "ministry of defence",
+        "ministry of defense"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe kurinda ubusugire n’umutekano w’igihugu, imbibi zacyo, inyungu z’u Rwanda n’indangagaciro z’igihugu hakurikijwe Itegeko Nshinga n’amategeko mpuzamahanga.",
+        "en": "Protects national sovereignty, defence, territorial integrity, Rwanda’s interests, vital resources and national values in accordance with the Constitution and international law.",
+        "fr": "Protège la souveraineté, la défense et l’intégrité territoriale du pays, les intérêts du Rwanda, ses ressources essentielles et ses valeurs conformément à la Constitution et au droit international."
+      }
+    },
+    {
+      "id": "migeprof",
+      "abbr": "MIGEPROF",
+      "name": {
+        "rw": "Minisiteri y’Uburinganire n’Iterambere ry’Umuryango",
+        "en": "Ministry of Gender and Family Promotion",
+        "fr": "Ministère du Genre et de la Promotion de la Famille"
+      },
+      "minister": "Consolee Uwimana",
+      "states": [],
+      "url": "https://www.migeprof.gov.rw",
+      "aliases": [
+        "gender",
+        "family promotion",
+        "uburinganire",
+        "iterambere ry'umuryango",
+        "women",
+        "children",
+        "genre",
+        "famille",
+        "promotion de la famille",
+        "autonomisation des femmes",
+        "protection de l enfance"
+      ],
+      "mandate": {
+        "rw": "Ihuza ishyirwa mu bikorwa rya politiki zijyanye n’uburinganire, umuryango, guteza imbere abagore no kurengera abana.",
+        "en": "Coordinates implementation of policies on gender, family, women’s empowerment and children’s issues.",
+        "fr": "Coordonne la mise en œuvre des politiques relatives au genre, à la famille, à l’autonomisation des femmes et aux questions concernant les enfants."
+      }
+    },
+    {
+      "id": "mininter",
+      "abbr": "MININTER",
+      "name": {
+        "rw": "Minisiteri y’Umutekano mu Gihugu",
+        "en": "Ministry of Interior",
+        "fr": "Ministère de l’Intérieur"
+      },
+      "minister": "Dr. Vincent Biruta",
+      "states": [],
+      "url": "https://www.mininter.gov.rw",
+      "aliases": [
+        "interior",
+        "internal security",
+        "umutekano mu gihugu",
+        "umutekano w'imbere",
+        "ministry of interior",
+        "interieur",
+        "securite interieure",
+        "sécurité intérieure"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe umutekano w’imbere mu gihugu, amahoro n’ituze rusange.",
+        "en": "Ensures internal security, peace and stability.",
+        "fr": "Assure la sécurité intérieure, la paix et la stabilité."
+      }
+    },
+    {
+      "id": "minaloc",
+      "abbr": "MINALOC",
+      "name": {
+        "rw": "Minisiteri y’Ubutegetsi bw’Igihugu",
+        "en": "Ministry of Local Government",
+        "fr": "Ministère de l’Administration locale"
+      },
+      "minister": "Dominique Habimana",
+      "states": [
+        "Marie-Solange Kayisire — Local Government"
+      ],
+      "url": "https://www.minaloc.gov.rw",
+      "aliases": [
+        "local government",
+        "ubutegetsi bw'igihugu",
+        "ubuyobozi bw'inzego z'ibanze",
+        "local administration",
+        "administration locale",
+        "collectivites territoriales"
+      ],
+      "mandate": {
+        "rw": "Ihuza gahunda z’imiyoborere myiza n’ubuyobozi bw’inzego z’ifasi bifite ireme, hagamijwe iterambere ry’ubukungu, imibereho myiza na politiki.",
+        "en": "Coordinates good-governance programmes and quality territorial administration to promote economic, social and political development nationwide.",
+        "fr": "Coordonne les programmes de bonne gouvernance et d’administration territoriale de qualité afin de promouvoir le développement économique, social et politique dans tout le pays."
+      }
+    },
+    {
+      "id": "mininfra",
+      "abbr": "MININFRA",
+      "name": {
+        "rw": "Minisiteri y’Ibikorwa Remezo",
+        "en": "Ministry of Infrastructure",
+        "fr": "Ministère des Infrastructures"
+      },
+      "minister": "Damien Murwanashyaka",
+      "states": [
+        "Zingiro Armand — Infrastructure",
+        "Col. Claudien Bizimungu — Infrastructure"
+      ],
+      "url": "https://www.mininfra.gov.rw",
+      "aliases": [
+        "infrastructure",
+        "ibikorwaremezo",
+        "transport",
+        "energy",
+        "water and sanitation",
+        "housing",
+        "infrastructures",
+        "assainissement",
+        "transports",
+        "energie",
+        "eau et assainissement",
+        "logement"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ibikorwa remezo birambye mu bwikorezi, ingufu, amazi n’isukura, amacumbi n’imiturire.",
+        "en": "Develops sustainable infrastructure in transport, energy, water supply and sanitation, housing and human settlements.",
+        "fr": "Développe des infrastructures durables dans les transports, l’énergie, l’approvisionnement en eau et l’assainissement, le logement et les établissements humains."
+      }
+    },
+    {
+      "id": "minict",
+      "abbr": "MINICT",
+      "name": {
+        "rw": "Minisiteri y’Ikoranabuhanga na Inovasiyo",
+        "en": "Ministry of ICT and Innovation",
+        "fr": "Ministère des TIC et de l’Innovation"
+      },
+      "minister": "Paula Ingabire",
+      "states": [
+        "Yves Iradukunda — ICT and Innovation"
+      ],
+      "url": "https://www.minict.gov.rw",
+      "aliases": [
+        "ict",
+        "information communication technology",
+        "ikoranabuhanga",
+        "inovasiyo",
+        "innovation",
+        "technology",
+        "tic",
+        "technologies de l information"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere kandi igahuza politiki z’ikoranabuhanga n’itumanaho mu gushyigikira iterambere ry’ubukungu no kugabanya ubukene.",
+        "en": "Develops and coordinates information and communication technology policies to support economic growth and poverty reduction.",
+        "fr": "Élabore et coordonne les politiques relatives aux technologies de l’information et de la communication afin de soutenir la croissance économique et la réduction de la pauvreté."
+      }
+    },
+    {
+      "id": "mineduc",
+      "abbr": "MINEDUC",
+      "name": {
+        "rw": "Minisiteri y’Uburezi",
+        "en": "Ministry of Education",
+        "fr": "Ministère de l’Éducation"
+      },
+      "minister": "Joseph Nsengimana",
+      "states": [
+        "Claudette Irere — Education"
+      ],
+      "url": "https://www.mineduc.gov.rw",
+      "aliases": [
+        "education",
+        "uburezi",
+        "schools",
+        "amashuri",
+        "ministry of education"
+      ],
+      "mandate": {
+        "rw": "Ishyigikira uburezi bufite ireme kuri bose, kurwanya ubujiji, guteza imbere siyansi n’ikoranabuhanga, gutekereza byimbitse n’indangagaciro nziza.",
+        "en": "Promotes equitable access to quality education, literacy, science and technology, critical thinking and positive values.",
+        "fr": "Favorise l’accès équitable à une éducation de qualité, l’alphabétisation, les sciences et technologies, l’esprit critique et les valeurs positives."
+      }
+    },
+    {
+      "id": "minubumwe",
+      "abbr": "MINUBUMWE",
+      "name": {
+        "rw": "Minisiteri y’Ubumwe bw’Abanyarwanda n’Inshingano Mboneragihugu",
+        "en": "Ministry of National Unity and Civic Engagement",
+        "fr": "Ministère de l’Unité nationale et de l’Engagement civique"
+      },
+      "minister": "Dr. Jean Damascene Bizimana",
+      "states": [],
+      "url": "https://www.minubumwe.gov.rw",
+      "aliases": [
+        "national unity",
+        "civic engagement",
+        "ubumwe bw'abanyarwanda",
+        "inshingano mboneragihugu",
+        "unity",
+        "unite nationale",
+        "engagement civique"
+      ],
+      "mandate": {
+        "rw": "Ibungabunga amateka y’igihugu, ishimangira ubumwe bw’Abanyarwanda kandi iteza imbere uburere mboneragihugu n’umuco wo gukunda igihugu.",
+        "en": "Preserves historical memory, reinforces national unity and promotes civic education and culture.",
+        "fr": "Préserve la mémoire historique, renforce l’unité nationale et promeut l’éducation civique et la culture."
+      }
+    },
+    {
+      "id": "minagri",
+      "abbr": "MINAGRI",
+      "name": {
+        "rw": "Minisiteri y’Ubuhinzi n’Ubworozi",
+        "en": "Ministry of Agriculture and Animal Resources",
+        "fr": "Ministère de l’Agriculture et des Ressources animales"
+      },
+      "minister": "Dr. Telesphore Ndabamenye",
+      "states": [
+        "Dr. Solange Uwituze — Agriculture and Animal Resources"
+      ],
+      "url": "https://www.minagri.gov.rw",
+      "aliases": [
+        "agriculture",
+        "animal resources",
+        "ubuhinzi",
+        "ubworozi",
+        "livestock",
+        "farming",
+        "ressources animales",
+        "elevage",
+        "élevage"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ivugurura n’ivugururwa ry’ubuhinzi n’ubworozi hagamijwe umutekano w’ibiribwa no gutanga umusanzu mu bukungu bw’igihugu.",
+        "en": "Modernises agriculture and livestock programmes to support food security and contribute to the national economy.",
+        "fr": "Modernise les programmes agricoles et d’élevage afin de renforcer la sécurité alimentaire et de contribuer à l’économie nationale."
+      }
+    },
+    {
+      "id": "moh",
+      "abbr": "MOH",
+      "name": {
+        "rw": "Minisiteri y’Ubuzima",
+        "en": "Ministry of Health",
+        "fr": "Ministère de la Santé"
+      },
+      "minister": "Dr. Sabin Nsanzimana",
+      "states": [
+        "Dr. Yvan Butera — Health"
+      ],
+      "url": "https://www.moh.gov.rw",
+      "aliases": [
+        "health",
+        "ubuzima",
+        "hospital",
+        "hospitals",
+        "health services",
+        "ministry of health",
+        "sante",
+        "soins de sante"
+      ],
+      "mandate": {
+        "rw": "Itanga kandi igahora inoze serivisi z’ubuzima zirimo gukumira indwara, kuvura no gufasha abarwayi gusubirana ubuzima.",
+        "en": "Provides and continually improves preventive, curative and rehabilitative health services.",
+        "fr": "Fournit et améliore continuellement les services de santé préventifs, curatifs et de réadaptation."
+      }
+    },
+    {
+      "id": "mifotra",
+      "abbr": "MIFOTRA",
+      "name": {
+        "rw": "Minisiteri y’Abakozi ba Leta n’Umurimo",
+        "en": "Ministry of Public Service and Labour",
+        "fr": "Ministère de la Fonction publique et du Travail"
+      },
+      "minister": "Julienne Uwacu",
+      "states": [],
+      "url": "https://www.mifotra.gov.rw",
+      "aliases": [
+        "public service",
+        "labour",
+        "labor",
+        "abakozi ba leta",
+        "umurimo",
+        "akazi",
+        "employment",
+        "jobs",
+        "fonction publique",
+        "travail",
+        "emploi"
+      ],
+      "mandate": {
+        "rw": "Ishyigikira kubahiriza amahame agenga umurimo, guhanga imirimo no kunoza imicungire y’abakozi ba Leta n’imikorere y’inzego za Leta n’iz’abikorera.",
+        "en": "Strengthens labour standards, promotes job creation and modern, efficient public-service management across public and private organisations.",
+        "fr": "Renforce les normes du travail, encourage la création d’emplois et modernise la gestion de la fonction publique et des organisations publiques et privées."
+      }
+    },
+    {
+      "id": "minicom",
+      "abbr": "MINICOM",
+      "name": {
+        "rw": "Minisiteri y’Ubucuruzi n’Inganda",
+        "en": "Ministry of Trade and Industry",
+        "fr": "Ministère du Commerce et de l’Industrie"
+      },
+      "minister": "Antoine Kajangwe",
+      "states": [],
+      "url": "https://www.minicom.gov.rw",
+      "aliases": [
+        "trade",
+        "industry",
+        "ubucuruzi",
+        "inganda",
+        "commerce",
+        "business",
+        "industrie"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere ubukungu binyuze mu bufatanye n’abikorera n’imiryango ya sosiyete sivile, koroshya ubucuruzi, kwishyira hamwe kw’akarere no guteza imbere ba rwiyemezamirimo.",
+        "en": "Drives economic development through private-sector and civil-society engagement, business facilitation, regional integration and entrepreneurship.",
+        "fr": "Stimule le développement économique grâce à la participation du secteur privé et de la société civile, à la facilitation des affaires, à l’intégration régionale et à l’entrepreneuriat."
+      }
+    },
+    {
+      "id": "moe",
+      "abbr": "MOE",
+      "name": {
+        "rw": "Minisiteri y’Ibidukikije",
+        "en": "Ministry of Environment",
+        "fr": "Ministère de l’Environnement"
+      },
+      "minister": "Dr. Bernadette Arakwiye",
+      "states": [],
+      "url": "https://environment.prod.risa.rw",
+      "aliases": [
+        "environment",
+        "ibidukikije",
+        "climate",
+        "climate change",
+        "conservation",
+        "environnement",
+        "climat",
+        "changement climatique"
+      ],
+      "mandate": {
+        "rw": "Ishinzwe kubungabunga, kurengera no guteza imbere ibidukikije, ubukungu bubungabunga ibidukikije no guhangana n’ihindagurika ry’ibihe.",
+        "en": "Conserves, protects and develops the environment, supporting a green economy and climate resilience.",
+        "fr": "Préserve, protège et développe l’environnement, en soutenant une économie verte et la résilience climatique."
+      }
+    },
+    {
+      "id": "minema",
+      "abbr": "MINEMA",
+      "name": {
+        "rw": "Minisiteri ishinzwe Ibikorwa by’Ubutabazi",
+        "en": "Ministry in Charge of Emergency Management",
+        "fr": "Ministère chargé de la Gestion des urgences"
+      },
+      "minister": "Maj Gen Albert Murasira",
+      "states": [],
+      "url": "https://www.minema.gov.rw",
+      "aliases": [
+        "emergency management",
+        "disaster management",
+        "ibiza",
+        "ubutabazi",
+        "refugees",
+        "impunzi",
+        "gestion des urgences",
+        "urgences",
+        "catastrophes"
+      ],
+      "mandate": {
+        "rw": "Itegura uburyo bwo gukumira, kugabanya, gutabara, gukira no gukurikirana ingaruka z’ibiza; inita kuri politiki n’imicungire y’impunzi.",
+        "en": "Develops systems to prevent, mitigate, respond to and recover from disasters, monitors risks and handles refugee-policy matters.",
+        "fr": "Met en place des mécanismes de prévention, d’atténuation, d’intervention et de relèvement après les catastrophes, surveille les risques et traite les questions de politique relative aux réfugiés."
+      }
+    },
+    {
+      "id": "minisports",
+      "abbr": "MINISPORTS",
+      "name": {
+        "rw": "Minisiteri ya Siporo",
+        "en": "Ministry of Sports",
+        "fr": "Ministère des Sports"
+      },
+      "minister": "Nelly Mukazayire",
+      "states": [
+        "Rwego Ngarambe — Sports"
+      ],
+      "url": "https://www.minisports.gov.rw",
+      "aliases": [
+        "sports",
+        "siporo",
+        "sport",
+        "ministry of sports"
+      ],
+      "mandate": {
+        "rw": "Iteza imbere kandi igashyigikira ishyirwa mu bikorwa rya politiki n’ingamba zigamije guteza imbere umuco wo gutsinda muri siporo.",
+        "en": "Develops and supports policies and strategies that promote a winning culture in sports.",
+        "fr": "Élabore et soutient les politiques et stratégies visant à promouvoir une culture de la réussite dans le sport."
+      }
+    },
+    {
+      "id": "miniyouth",
+      "abbr": "MINIYOUTH",
+      "name": {
+        "rw": "Minisiteri y’Urubyiruko n’Ubuhanzi",
+        "en": "Ministry of Youth and Arts",
+        "fr": "Ministère de la Jeunesse et des Arts"
+      },
+      "minister": "Dr. Utumatwishima Jean Nepo Abdallah",
+      "states": [
+        "Sandrine Umutoni — Youth"
+      ],
+      "url": "https://moya.gov.rw",
+      "aliases": [
+        "youth",
+        "arts",
+        "urubyiruko",
+        "ubuhanzi",
+        "young people",
+        "ministry of youth",
+        "jeunesse"
+      ],
+      "mandate": {
+        "rw": "Ishyiraho uburyo bufasha urubyiruko kwiteza imbere mu bukungu no mu mibereho, kwihangira imirimo no kugira uruhare mu iterambere ry’igihugu.",
+        "en": "Creates an enabling environment for young people’s socio-economic empowerment, entrepreneurship and participation in national development.",
+        "fr": "Crée un environnement favorable à l’autonomisation socio-économique des jeunes, à l’entrepreneuriat et à leur participation au développement national."
+      }
+    }
+  ],
+  "other_cabinet_institutions": [
+    {
+      "id": "rdb",
+      "name": "Rwanda Development Board",
+      "leader": "Jean-Guy Afrika",
+      "role": "Chief Executive Officer",
+      "url": "https://rdb.rw",
+      "mandate": {
+        "en": "Accelerates economic development by enabling private-sector growth and supporting business, investment and innovation.",
+        "rw": "Yihutisha iterambere ry’ubukungu iteza imbere abikorera, ubucuruzi, ishoramari n’udushya.",
+        "fr": "Accélère le développement économique en favorisant le secteur privé, les affaires, l’investissement et l’innovation."
+      },
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry.",
+      "ministerial_rank_status": "claim_from_supplied_guide_not_independently_verified",
+      "ministerial_rank_note": {
+        "rw": "Igitabo cyatanzwe kivuga ko umwanya w’Umuyobozi Mukuru w’uru rwego ufite urwego rungana n’urw’umwanya wa Minisitiri. Icyakora, urupapuro rwa Cabinet rugaragaza uru rwego ukwarwo, rutari muri minisiteri 19; iyi nyito y’urwego rwa Minisitiri ntiragenzuwe ukwawo mu iteka ryihariye.",
+        "en": "The supplied Reference Guide states that this institution’s Chief Executive Officer position has ministerial rank. The Cabinet page lists the institution separately from the 19 ministries. This rank claim has not been independently verified against a separate legal instrument.",
+        "fr": "Le guide fourni indique que le poste de directeur général de cette institution a rang ministériel. La page du Conseil des ministres présente l’institution séparément des 19 ministères. Cette affirmation de rang n’a pas été vérifiée indépendamment dans un instrument juridique distinct."
+      }
+    },
+    {
+      "id": "rgb",
+      "name": "Rwanda Governance Board",
+      "leader": "Dr. Doris Uwicyeza Picard",
+      "role": "Chief Executive Officer",
+      "url": "https://www.rgb.rw",
+      "mandate": {
+        "en": "Promotes good-governance principles and monitors service delivery across public and private institutions and civil-society organisations.",
+        "rw": "Iteza imbere imiyoborere myiza kandi ikurikirana itangwa rya serivisi mu nzego za Leta, iz’abikorera n’imiryango ya sosiyete sivile.",
+        "fr": "Promeut les principes de bonne gouvernance et suit la prestation des services dans les institutions publiques et privées ainsi que dans les organisations de la société civile."
+      },
+      "rank_note": "The supplied Reference Guide identifies the CEO position as having ministerial rank. The Cabinet page lists the institution and CEO separately from the ministries; do not count it as an additional ministry.",
+      "ministerial_rank_status": "claim_from_supplied_guide_not_independently_verified",
+      "ministerial_rank_note": {
+        "rw": "Igitabo cyatanzwe kivuga ko umwanya w’Umuyobozi Mukuru w’uru rwego ufite urwego rungana n’urw’umwanya wa Minisitiri. Icyakora, urupapuro rwa Cabinet rugaragaza uru rwego ukwarwo, rutari muri minisiteri 19; iyi nyito y’urwego rwa Minisitiri ntiragenzuwe ukwawo mu iteka ryihariye.",
+        "en": "The supplied Reference Guide states that this institution’s Chief Executive Officer position has ministerial rank. The Cabinet page lists the institution separately from the 19 ministries. This rank claim has not been independently verified against a separate legal instrument.",
+        "fr": "Le guide fourni indique que le poste de directeur général de cette institution a rang ministériel. La page du Conseil des ministres présente l’institution séparément des 19 ministères. Cette affirmation de rang n’a pas été vérifiée indépendamment dans un instrument juridique distinct."
+      }
+    }
+  ],
+  "verification_notes": [
+    {
+      "id": "counting",
+      "status": "clarified",
+      "detail": "The official Cabinet page displays 19 named ministry sections and separately lists the Minister in the Office of the Prime Minister. The supplied PDF report calls its 20-entry roster 20 ministries. This reference preserves both descriptions and does not silently equate the OPM ministerial office with a separately named ministry."
+    },
+    {
+      "id": "mifotra-current-minister",
+      "status": "corrected",
+      "detail": "The PDF extraction report lists Judith Uwizeye. The current Government of Rwanda Cabinet page lists Julienne Uwacu, and the MIFOTRA handover notice identifies Uwizeye as outgoing and Uwacu as incoming. Current office holder is Julienne Uwacu; Judith Uwizeye is historical."
+    },
+    {
+      "id": "directory-staleness",
+      "status": "warning",
+      "detail": "The separate gov.rw Ministries directory contains stale office-holder entries. Use the Cabinet page and relevant dated ministry handover/appointment notices for current office holders."
+    },
+    {
+      "id": "parliament",
+      "status": "phase-2",
+      "detail": "Parliament, Senate, Chamber of Deputies and Members of Parliament are intentionally not covered in Phase 1."
+    },
+    {
+      "id": "pdf-page-citations",
+      "status": "limited",
+      "detail": "The PDF table on page 5 is the only page-level roster reference exposed in the supplied processing report. Other page numbers are not guessed. Ministry mandates cite the official Cabinet page."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Government of Rwanda — Cabinet",
+      "date": "2026-12-05",
+      "url": "https://www.gov.rw/cabinet",
+      "tier": "official_government"
+    },
+    {
+      "label": "Ministry of Public Service and Labour — Ministry welcomes new Minister in official handover",
+      "date": null,
+      "url": "https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",
+      "tier": "official_government"
+    },
+    {
+      "label": "The Ministries of the Government of Rwanda — Comprehensive Reference Guide (roster table, p. 5; snapshot 4 December 2026)",
+      "date": "2026-12-04",
+      "url": null,
+      "tier": "other"
+    },
+    {
+      "label": "Constitution of the Republic of Rwanda, amended 2023 — Official Gazette n° Special of 04/08/2023",
+      "date": "2023-08-04",
+      "url": "https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",
+      "tier": "official_government"
+    },
+    {
+      "label": "The New Times — Kagame appoints new ministers, ambassadors, 11 June 2026",
+      "date": "2026-06-11",
+      "url": "https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",
+      "tier": "reputable_publisher"
+    },
+    {
+      "label": "The New Times — Julienne Uwacu returns to Cabinet as Irembo gets new boss, 27 October 2026",
+      "date": "2026-10-27",
+      "url": "https://www.newtimes.co.rw/article/40013/news/rwanda/julienne-uwacu-returns-to-cabinet-as-irembo-gets-new-boss/amp",
+      "tier": "reputable_publisher"
+    }
+  ],
+  "constitutional_framework": {
+    "constitution_title": "Constitution of the Republic of Rwanda",
+    "current_version": "Constitution of 2003 revised in 2015 and amended in 2023; Official Gazette n° Special of 04/08/2023",
+    "source_url": "https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",
+    "articles": [
+      {
+        "article": 115,
+        "subject": "Composition of Cabinet",
+        "rw": "Guverinoma igizwe na Minisitiri w’Intebe, Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashobora kugenwa na Perezida wa Repubulika.",
+        "en": "The Cabinet is composed of the Prime Minister, Ministers, Ministers of State and other members who may be determined by the President of the Republic.",
+        "fr": "Le Gouvernement est composé du Premier ministre, des ministres, des ministres d’État et d’autres membres que le Président de la République peut désigner.",
+        "gazette_print_pages": "104–105",
+        "subject_rw": "Abagize Guverinoma",
+        "subject_fr": "Composition du Gouvernement"
+      },
+      {
+        "article": 116,
+        "subject": "Appointment of Cabinet members",
+        "rw": "(1) Minisitiri w’Intebe ashyirwaho kandi akavanwa ku mirimo na Perezida wa Repubulika. (2) Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashyirwaho na Perezida wa Repubulika amaze kugisha inama Minisitiri w’Intebe. (3) Minisitiri w’Intebe ashyirwaho bitarenze iminsi 15 nyuma y’irahira rya Perezida; abandi bagize Guverinoma na bo bagashyirwaho bitarenze iminsi 15 nyuma y’ishyirwaho rya Minisitiri w’Intebe.",
+        "en": "(1) The Prime Minister is appointed and removed by the President. (2) Ministers, Ministers of State and other Cabinet members are appointed by the President after consultation with the Prime Minister. (3) The Prime Minister is appointed within 15 days after the President takes the oath; other Cabinet members are appointed within 15 days after the Prime Minister’s appointment.",
+        "fr": "(1) Le Premier ministre est nommé et démis de ses fonctions par le Président. (2) Les ministres, les secrétaires d’État et les autres membres du Gouvernement sont nommés par le Président après consultation du Premier ministre. (3) Le Premier ministre est nommé dans les 15 jours suivant la prestation de serment du Président ; les autres membres du Gouvernement sont nommés dans les 15 jours suivant la nomination du Premier ministre.",
+        "gazette_print_pages": "105",
+        "subject_rw": "Ishyirwaho ry’abagize Guverinoma",
+        "subject_fr": "Nomination des membres du Gouvernement"
+      },
+      {
+        "article": 117,
+        "subject": "Responsibilities of Cabinet",
+        "rw": "Guverinoma ishyira mu bikorwa politiki y’Igihugu yumvikanyweho na Perezida wa Repubulika n’Inama y’Abaminisitiri, kandi ibazwa ibyo ikora na Perezida n’Inteko Ishinga Amategeko.",
+        "en": "The Cabinet implements national policy agreed upon by the President and the Cabinet, and is accountable to the President and Parliament.",
+        "fr": "Le Gouvernement met en œuvre la politique nationale convenue par le Président et le Conseil des ministres, et répond de ses actes devant le Président et le Parlement.",
+        "gazette_print_pages": "105–106",
+        "subject_rw": "Inshingano za Guverinoma",
+        "subject_fr": "Attributions du Gouvernement"
+      },
+      {
+        "article": 118,
+        "subject": "Oath of Cabinet members",
+        "rw": "Mbere yo gutangira imirimo, Minisitiri w’Intebe, Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma barahirira mu ruhame imbere ya Perezida wa Repubulika.",
+        "en": "Before assuming office, the Prime Minister, Ministers, Ministers of State and other Cabinet members publicly take the oath before the President.",
+        "fr": "Avant d’entrer en fonction, le Premier ministre, les ministres, les ministres d’État et les autres membres du Gouvernement prêtent serment publiquement devant le Président.",
+        "gazette_print_pages": "106",
+        "subject_rw": "Irahira ry’abagize Guverinoma",
+        "subject_fr": "Prestation de serment des membres du Gouvernement"
+      },
+      {
+        "article": 119,
+        "subject": "Responsibilities and powers of the Prime Minister",
+        "rw": "Minisitiri w’Intebe: (a) ayobora imikorere ya Guverinoma akurikije imirongo mikuru yatanzwe na Perezida wa Repubulika, akanakurikirana iyubahirizwa ry’amategeko; (b) ategura gahunda ya Guverinoma abigiyeho inama n’abandi bagize Guverinoma; (c) ashyikiriza Inteko Ishinga Amategeko gahunda ya Guverinoma bitarenze iminsi 30 atangiye imirimo; (d) agena inshingano z’Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma; (e) ahamagaza Inama y’Abaminisitiri, agategura ibyigwa agishije inama abandi bagize Guverinoma kandi akabibamenyesha nibura iminsi 3 mbere y’inama, uretse ibibazo byihutirwa; (f) ayobora Inama y’Abaminisitiri, ariko iyo Perezida ayirimo ni we uyiyobora; (g) ashyiraho amateka agena intego, inshingano n’imiterere y’inzego za Leta ziri mu nshingano ze; (h) ashyiraho amateka ashyira mu bikorwa amategeko igihe biri mu nshingano ze.",
+        "en": "The Prime Minister: (a) leads Government in accordance with the President’s main guidelines and ensures implementation of laws; (b) formulates Government programmes in consultation with other Cabinet members; (c) presents the Government programme to Parliament within 30 days of taking office; (d) determines the duties of Ministers, Ministers of State and other Cabinet members; (e) convenes Cabinet, prepares its agenda in consultation with its members and circulates it at least three days before the meeting except for urgent matters; (f) chairs Cabinet meetings, unless the President is present and chairs; (g) issues orders determining the mission, responsibilities and organisational structure of public services under the Prime Minister’s authority; and (h) issues orders implementing laws where within the Prime Minister’s responsibility.",
+        "fr": "Le Premier ministre : (a) dirige l’action du Gouvernement selon les orientations principales du Président et assure le suivi de l’exécution des lois ; (b) élabore le programme du Gouvernement en concertation avec les autres membres ; (c) présente le programme au Parlement dans les 30 jours suivant son entrée en fonction ; (d) détermine les attributions des ministres, secrétaires d’État et autres membres du Gouvernement ; (e) convoque le Conseil des ministres, prépare l’ordre du jour en concertation avec ses membres et le communique au moins trois jours avant la réunion, sauf urgence ; (f) préside le Conseil, sauf lorsque le Président est présent ; (g) prend des arrêtés définissant la mission, les attributions et la structure organisationnelle des services publics sous sa supervision ; et (h) prend des arrêtés d’exécution des lois dans le cadre de ses attributions.",
+        "gazette_print_pages": "106–107",
+        "subject_rw": "Inshingano n’ububasha bya Minisitiri w’Intebe",
+        "subject_fr": "Attributions et compétences du Premier Ministre"
+      },
+      {
+        "article": 120,
+        "subject": "Countersigning of laws and orders",
+        "rw": "Minisitiri w’Intebe ashyira umukono w’ingereka ku mategeko yemejwe n’Inteko Ishinga Amategeko, amategeko-teka n’amateka ya Perezida. Iteka rya Minisitiri w’Intebe rishyirwaho umukono w’ingereka n’ugize Guverinoma waritangije.",
+        "en": "The Prime Minister countersigns laws adopted by Parliament, decree-laws and Presidential orders. An order of the Prime Minister is countersigned by the Cabinet member who initiated it.",
+        "fr": "Le Premier ministre contresigne les lois adoptées par le Parlement, les décrets-lois et les arrêtés présidentiels. Un arrêté du Premier ministre est contresigné par le membre du Gouvernement qui l’a initié.",
+        "gazette_print_pages": "108",
+        "subject_rw": "Gushyira umukono w’ingereka ku mategeko n’amateka",
+        "subject_fr": "Contreseignature des lois et arrêtés"
+      },
+      {
+        "article": 121,
+        "subject": "Implementation of laws by Cabinet members",
+        "rw": "Abaminisitiri, Abanyamabanga ba Leta n’abandi bagize Guverinoma bashyira mu bikorwa amategeko binyuze mu mateka igihe biri mu nshingano zabo.",
+        "en": "Ministers, Ministers of State and other Cabinet members implement laws through orders within their respective responsibilities.",
+        "fr": "Les ministres, les ministres d’État et les autres membres du Gouvernement exécutent les lois par voie d’arrêtés dans le cadre de leurs attributions.",
+        "gazette_print_pages": "108–109",
+        "subject_rw": "Ishyirwa mu bikorwa ry’amategeko n’abagize Guverinoma",
+        "subject_fr": "Exécution des lois par les membres du Gouvernement"
+      },
+      {
+        "article": 122,
+        "subject": "Cabinet and collective responsibility",
+        "rw": "Inama y’Abaminisitiri igendera ku ihame ryo gukorera hamwe (ubufatanye mu nshingano). Isuzuma imishinga y’amategeko n’amategeko-teka; imishinga y’amateka ya Perezida, aya Minisitiri w’Intebe n’ay’Abaminisitiri cyangwa Abanyamabanga ba Leta; n’ibindi bibazo biri mu bubasha bwayo. Iteka rya Perezida rigena amateka ashobora gufatwa atabanje kuganirwaho n’Inama y’Abaminisitiri, ndetse rigena imikorere yayo n’uburyo ifata ibyemezo.",
+        "en": "The Cabinet operates on the principle of collective responsibility. It deliberates on draft laws and decree-laws; draft Presidential, Prime Minister’s and Ministerial Orders, including orders of Ministers of State and other Cabinet members; and other matters within its constitutional and legal competence. A Presidential Order determines which orders may be adopted without prior Cabinet consideration and sets the Cabinet’s functioning and decision-making procedures.",
+        "fr": "Le Conseil des ministres fonctionne selon le principe de solidarité gouvernementale. Il délibère sur les projets de loi et de décret-loi ; les projets d’arrêtés présidentiels, du Premier ministre et ministériels, y compris ceux des secrétaires d’État et autres membres du Gouvernement ; ainsi que sur les autres questions relevant de sa compétence constitutionnelle et légale. Un arrêté présidentiel détermine les arrêtés pouvant être adoptés sans examen préalable du Conseil et fixe le fonctionnement et les procédures de décision du Conseil.",
+        "gazette_print_pages": "109",
+        "subject_rw": "Inama y’Abaminisitiri",
+        "subject_fr": "Conseil des Ministres"
+      }
+    ]
+  },
+  "chronology": [
+    {
+      "date": "2026-06-10",
+      "event_rw": "Inama y’Abaminisitiri yahinduye imiterere y’imyanya imwe: Minisiteri yari mu Biro bya Perezida yavanyweho; Damien Murwanashyaka agirwa Minisitiri w’Ibikorwa Remezo, Judith Uwizeye agirwa Minisitiri w’Abakozi ba Leta n’Umurimo, naho Antoine Kajangwe agirwa Minisitiri w’Ubucuruzi n’Inganda.",
+      "event_en": "A Cabinet reshuffle ended the separate Ministry in the Office of the President and appointed Damien Murwanashyaka to Infrastructure, Judith Uwizeye to Public Service and Labour, and Antoine Kajangwe to Trade and Industry.",
+      "event_fr": "Un remaniement a supprimé le ministère distinct auprès du Bureau du Président et nommé Damien Murwanashyaka aux Infrastructures, Judith Uwizeye à la Fonction publique et au Travail, et Antoine Kajangwe au Commerce et à l’Industrie.",
+      "sources": [
+        "https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",
+        "https://www.nation.co.rw/kagame-appoints-new-ministers-in-mini-cabinet-reshuffle"
+      ],
+      "status": "reported_by_supplied_reference_and_dated_press_coverage"
+    },
+    {
+      "date": "2026-10-27",
+      "event_rw": "Julienne Uwacu yashyizweho asimbura Judith Uwizeye kuri Minisiteri y’Abakozi ba Leta n’Umurimo.",
+      "event_en": "Julienne Uwacu was appointed to replace Judith Uwizeye as Minister of Public Service and Labour.",
+      "event_fr": "Julienne Uwacu a été nommée pour remplacer Judith Uwizeye comme ministre de la Fonction publique et du Travail.",
+      "sources": [
+        "https://www.newtimes.co.rw/article/40013/news/rwanda/julienne-uwacu-returns-to-cabinet-as-irembo-gets-new-boss/amp",
+        "https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",
+        "https://www.gov.rw/cabinet"
+      ],
+      "status": "official_ministry_handover_and_current_cabinet"
+    }
+  ],
+  "government_roles": [
+    {
+      "id": "prime_minister",
+      "name": {
+        "rw": "Minisitiri w’Intebe",
+        "en": "Prime Minister",
+        "fr": "Premier ministre"
+      },
+      "description": {
+        "rw": "Minisitiri w’Intebe ayobora imikorere ya Guverinoma akurikije umurongo wa Perezida, akurikirana ishyirwa mu bikorwa ry’amategeko, ategura gahunda ya Guverinoma akabishyikiriza Inteko mu minsi 30, agena inshingano z’abandi bagize Guverinoma, ahamagaza akanayobora Inama y’Abaminisitiri uretse iyo Perezida ayirimo, kandi agena imiterere n’inshingano z’inzego za Leta ziri mu nshingano ze.",
+        "en": "The Prime Minister leads Government in accordance with the President’s main guidelines, follows up implementation of laws, prepares the Government programme and presents it to Parliament within 30 days, determines the duties of other Cabinet members, convenes and chairs Cabinet meetings unless the President is present, and issues orders defining the mission, responsibilities and organisational structure of public services under the Prime Minister’s authority.",
+        "fr": "Le Premier ministre dirige l’action du Gouvernement conformément aux grandes orientations du Président, suit l’exécution des lois, prépare le programme du Gouvernement et le présente au Parlement dans les 30 jours, détermine les attributions des autres membres du Gouvernement, convoque et préside le Conseil des ministres sauf en présence du Président, et prend des arrêtés définissant la mission, les attributions et la structure des services publics relevant de son autorité."
+      },
+      "legal_basis": "Constitution Articles 116 and 119; Official Gazette pp. 105–107"
+    },
+    {
+      "id": "minister",
+      "name": {
+        "rw": "Minisitiri",
+        "en": "Minister",
+        "fr": "Ministre"
+      },
+      "description": {
+        "rw": "Minisitiri ni umwe mu bagize Guverinoma kandi ayobora minisiteri cyangwa urwego rwahawe inshingano runaka. Perezida wa Repubulika amushyiraho amaze kugisha inama Minisitiri w’Intebe. Minisitiri w’Intebe ni we ugena inshingano za buri wese mu bagize Guverinoma, kandi Abaminisitiri bashyira mu bikorwa amategeko binyuze mu mateka igihe biri mu nshingano zabo.",
+        "en": "A Minister is a member of Cabinet who leads a ministry or assigned government portfolio. The President appoints Ministers after consulting the Prime Minister. The Prime Minister determines the duties of Cabinet members, and Ministers implement laws through orders within their respective responsibilities.",
+        "fr": "Un ministre est membre du Gouvernement et dirige un ministère ou un portefeuille gouvernemental déterminé. Le Président le nomme après consultation du Premier ministre. Le Premier ministre détermine les attributions des membres du Gouvernement, et les ministres exécutent les lois par voie d’arrêtés dans le cadre de leurs compétences."
+      },
+      "legal_basis": "Constitution Articles 115, 116, 119(d) and 121; Official Gazette pp. 104–109"
+    },
+    {
+      "id": "minister_of_state",
+      "name": {
+        "rw": "Umunyamabanga wa Leta",
+        "en": "Minister of State",
+        "fr": "Secrétaire d’État"
+      },
+      "description": {
+        "rw": "Umunyamabanga wa Leta na we ni umwe mu bagize Guverinoma. Perezida wa Repubulika amushyiraho amaze kugisha inama Minisitiri w’Intebe, kandi inshingano ze zigenwa na Minisitiri w’Intebe. Ashobora guhabwa inshingano zihariye mu rwego rwa minisiteri cyangwa urundi rwego rwa Guverinoma. Ntavangwe n’Umunyamabanga Uhoraho.",
+        "en": "A Minister of State is also a member of Cabinet. The President appoints the office-holder after consulting the Prime Minister, and the Prime Minister determines the duties. A Minister of State may be assigned a specific portfolio within a ministry or another area of Government. This is not the same role as a Permanent Secretary.",
+        "fr": "Un secrétaire d’État est également membre du Gouvernement. Le Président le nomme après consultation du Premier ministre, qui détermine ses attributions. Il peut se voir confier un portefeuille particulier au sein d’un ministère ou un autre domaine de l’action gouvernementale. Cette fonction n’est pas celle d’un secrétaire permanent."
+      },
+      "legal_basis": "Constitution Articles 115, 116, 119(d) and 121; Official Gazette pp. 104–109"
+    },
+    {
+      "id": "permanent_secretary",
+      "name": {
+        "rw": "Umunyamabanga Uhoraho",
+        "en": "Permanent Secretary",
+        "fr": "Secrétaire permanent"
+      },
+      "description": {
+        "rw": "Umunyamabanga Uhoraho ni umuyobozi mukuru wa Leta ukorera muri minisiteri. Itegeko Nshinga rimuvuga mu rutonde rw’abayobozi bakuru bashyirwaho kandi bakavanwa ku mirimo hakurikijwe amateka ya Perezida (Ingingo ya 112(4)(g)). Ntabwo ari Umunyamabanga wa Leta: Umunyamabanga wa Leta ari mu bagize Guverinoma, naho Umunyamabanga Uhoraho ni umuyobozi mukuru wa Leta muri minisiteri. Kuko PDF yatanzwe yagaragazaga amwe mu mazina yabo asaba kugenzurwa, iyi Phase 1 ntitanga urutonde rw’amazina y’Abanyamabanga Bahoraho nk’amakuru yemejwe.",
+        "en": "A Permanent Secretary is a senior public official serving in a ministry. The Constitution lists Permanent Secretaries among senior officials whose appointment and termination are governed by Presidential Orders (Article 112(4)(g)). This is not the same as a Minister of State: a Minister of State is a Cabinet member, while a Permanent Secretary is a senior public official in a ministry. Because the supplied PDF marked some Permanent Secretary names for verification, this Phase 1 pack does not present a complete current name list as verified fact.",
+        "fr": "Un secrétaire permanent est un haut fonctionnaire travaillant au sein d’un ministère. La Constitution le cite parmi les hauts cadres dont la nomination et la cessation de fonctions sont régies par des arrêtés présidentiels (article 112(4)(g)). Il ne s’agit pas d’un secrétaire d’État : le secrétaire d’État est membre du Gouvernement, tandis que le secrétaire permanent est un haut fonctionnaire du ministère. Comme le PDF fourni signalait certains noms de secrétaires permanents à vérifier, cette phase 1 ne présente pas une liste complète de noms actuels comme des faits confirmés."
+      },
+      "legal_basis": "Constitution Article 112(4)(g) and Article 115; Official Gazette pp. 102–104"
+    }
+  ]
+}

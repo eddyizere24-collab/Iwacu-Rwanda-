@@ -3,9 +3,10 @@ import { getSiteExplainerReply, isSiteExplainerTopic, resolveSiteExplainerTopic,
 import { getRwandaHistoryReply, isRwandaHistoryTopic, resolveRwandaHistoryTopic, type RwandaHistoryTopic } from "./history-knowledge";
 import { getKigaliKnowledgeReply } from "./kigali-knowledge";
 import { getPresidentKnowledgeReply, resolvePresidentSubtopic } from "./president-knowledge";
+import { getMinistriesKnowledgeReply, resolveMinistriesSubtopic } from "./ministries-knowledge";
 import { getServiceReply, isServiceTopic, resolveServiceTopic, type ServiceTopic } from "./services-knowledge";
 
-export type KnowledgeTopic = "iwacu_rwanda" | "rwanda" | "kigali" | "nyamasheke" | "rwanda_population" | "rwanda_geography" | "rwanda_languages" | "rwanda_symbols" | "rwanda_governance" | "rwanda_parliament" | "rwanda_basics" | "rwanda_culture" | "president" | ServiceTopic | RwandaHistoryTopic | SiteExplainerTopic;
+export type KnowledgeTopic = "iwacu_rwanda" | "rwanda" | "kigali" | "nyamasheke" | "rwanda_population" | "rwanda_geography" | "rwanda_languages" | "rwanda_symbols" | "rwanda_governance" | "rwanda_parliament" | "rwanda_basics" | "rwanda_culture" | "president" | "rwanda_ministries" | ServiceTopic | RwandaHistoryTopic | SiteExplainerTopic;
 export type KnowledgeLanguage = "rw" | "en" | "fr";
 
 export interface CuratedKnowledgeReply {
@@ -92,6 +93,8 @@ export function resolveKnowledgeTopic(query: string, previousTopic?: KnowledgeTo
   // Questions about how the website itself works (location, leaders' data, privacy, accuracy...).
   const siteTopic = resolveSiteExplainerTopic(query);
   if (siteTopic) return siteTopic;
+  // Rwanda ministries and Cabinet are served from a reviewed, source-cited knowledge pack.
+  if (resolveMinistriesSubtopic(query, previousTopic)) return "rwanda_ministries";
   // Public services citizens ask about (mituweli, Irembo, laws): reviewed, source-bound answers.
   const serviceTopic = resolveServiceTopic(query);
   if (serviceTopic) return serviceTopic;
@@ -126,6 +129,11 @@ export function resolveKnowledgeTopic(query: string, previousTopic?: KnowledgeTo
 
 export function getCuratedKnowledgeReply(topic: KnowledgeTopic, query: string): CuratedKnowledgeReply {
   if (isSiteExplainerTopic(topic)) return getSiteExplainerReply(topic, query);
+  if (topic === "rwanda_ministries") {
+    const subtopic = resolveMinistriesSubtopic(query, "rwanda_ministries") ?? "overview";
+    const ministries = getMinistriesKnowledgeReply(subtopic, query);
+    return { topic: ministries.topic, answer: ministries.answer, confidenceLabel: ministries.confidenceLabel, sources: ministries.sources, suggestions: ministries.suggestions };
+  }
   if (isServiceTopic(topic)) return getServiceReply(topic, languageOf(query));
   if (isRwandaHistoryTopic(topic)) {
     const history = getRwandaHistoryReply(topic, query);
