@@ -1,0 +1,109 @@
+import referenceJson from "@/data/governance/ministries-reference-2026-12-04.json";
+import type { AssistantSource } from "./contracts";
+
+type Language = "rw" | "en" | "fr";
+type Text = Record<Language, string>;
+interface Ministry { id:string; abbr:string; name:Text; minister:string; states:string[]; url:string; aliases:string[]; mandate:Text }
+interface Reference {
+  counts:{ministry_sections_on_official_cabinet_page:number;minister_in_office_of_prime_minister:number;ministerial_portfolio_entries_including_opm:number;minister_of_state_records:number};
+  prime_minister:{name:string}; minister_in_office_of_prime_minister:{name:string};
+  ministries:Ministry[];
+  other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text}>;
+}
+const ref=referenceJson as unknown as Reference;
+export type MinistriesSubtopic="overview"|"count"|"list"|"state_ministers"|"prime_minister"|"minister_in_opm"|"other_institutions"|"ministry:"+string|"state:"+string;
+export interface MinistriesKnowledgeReply {topic:"rwanda_ministries";answer:string;confidenceLabel:string;sources:AssistantSource[];suggestions:string[]}
+
+const cabinetSource:AssistantSource={label:"Government of Rwanda — Cabinet",data_date:"2026-12-05",url:"https://www.gov.rw/cabinet",trust_tier:"official_government"};
+const pdfSource:AssistantSource={label:"The Ministries of the Government of Rwanda — Comprehensive Reference Guide (roster table, p. 5; snapshot 4 December 2026)",data_date:"2026-12-04",trust_tier:"other"};
+const mifotraSource:AssistantSource={label:"MIFOTRA — Ministry welcomes new Minister in official handover",data_date:null,url:"https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",trust_tier:"official_government"};
+
+function fold(v:string):string{return v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘´]/g,"'").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()}
+function languageOf(q:string):Language{
+ const v=fold(q);
+ if(/\b(what|who|which|how many|tell me|explain|minister of|ministry of|cabinet|prime minister|secretary of state)\b/.test(v))return "en";
+ if(/\b(qui|quel|quelle|combien|explique|ministere|ministre|premier ministre|gouvernement)\b/.test(v))return "fr";
+ return "rw";
+}
+function findMinistry(v:string):Ministry|undefined{
+ return [...ref.ministries].sort((a,b)=>b.abbr.length-a.abbr.length).find(m=>[m.abbr,m.name.rw,m.name.en,m.name.fr,...m.aliases].some(t=>(" "+v+" ").includes(" "+fold(t)+" ")));
+}
+export function isMinistriesKnowledgeQuery(query:string):boolean{
+ const v=fold(query);
+ if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return false;
+ return /\b(minisitiri|minisiteri|abaminisitiri|minister|ministry|ministries|ministere|ministre|ministres|cabinet|prime minister|premier ministre|umunyamabanga wa leta|ministers of state|secretary of state)\b/.test(v)||Boolean(findMinistry(v));
+}
+export function resolveMinistriesSubtopic(query:string,previousTopic?:string|null):MinistriesSubtopic|null{
+ const v=fold(query);
+ if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return null;
+ if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
+ if(/\b(minister in the office of the prime minister|minisitiri mu biro bya minisitiri w intebe|opm)\b/.test(v))return "minister_in_opm";
+ if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
+ if(/\b(how many|count|number of|angahe|zingahe|tungahe|combien|nombre de)\b/.test(v)&&/\b(ministry|ministries|minisiteri|minister|minisitiri|ministere|ministres|cabinet)\b/.test(v))return "count";
+ const state=/\b(ministers of state|state minister|secretary of state|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
+ const m=findMinistry(v);
+ if(state)return m?"state:"+m.id:"state_ministers";
+ if(m)return "ministry:"+m.id;
+ if(/\b(list|names|who are|abaminisitiri bose|urutonde|amazina y abaminisitiri|all ministries|ministries of rwanda|liste des ministres|liste des ministeres)\b/.test(v))return "list";
+ if(isMinistriesKnowledgeQuery(query))return "overview";
+ if(previousTopic==="rwanda_ministries"&&/\b(more|details|bisobanuro|sobanura|explain|plus de details)\b/.test(v))return "overview";
+ return null;
+}
+function sourcesFor(s:MinistriesSubtopic):AssistantSource[]{
+ const out=[cabinetSource];
+ if(["overview","count","list","state_ministers","minister_in_opm"].includes(s)||s.startsWith("ministry:")||s.startsWith("state:"))out.push(pdfSource);
+ if(s==="ministry:mifotra")out.push(mifotraSource);
+ return out;
+}
+function suggestions(l:Language):string[]{
+ if(l==="en")return["How many ministries are in Rwanda?","Who is the Minister of Health?","What does MINALOC do?"];
+ if(l==="fr")return["Combien de ministères le Rwanda compte-t-il ?","Qui est le ministre de la Santé ?","Quel est le rôle de MINALOC ?"];
+ return["U Rwanda rufite minisiteri zingahe?","Minisitiri w’Ubuzima ni nde?","MINALOC ishinzwe iki?"];
+}
+function listMinistries(l:Language):string{
+ const title=l==="en"?"Current ministers listed on the official Cabinet page:":l==="fr"?"Ministres indiqués sur la page officielle du Conseil des ministres :":"Abaminisitiri bagaragara ku rutonde rwa Cabinet:";
+ const lines=ref.ministries.map(m=>m.abbr+" — "+m.name[l]+": "+m.minister);
+ const opm=l==="en"?"Separate ministerial office in the Office of the Prime Minister: Ines Mpambara.":l==="fr"?"Fonction distincte auprès du Premier ministre : Ines Mpambara.":"Umwanya wihariye mu Biro bya Minisitiri w’Intebe: Ines Mpambara.";
+ return title+"\n\n"+lines.join("\n")+"\n\n"+opm;
+}
+function listStates(l:Language,m?:Ministry):string{
+ if(m){
+  const names=m.states.map(x=>x.split(" — ")[0]);
+  if(!names.length)return l==="en"?"No Minister of State is listed for this ministry.":l==="fr"?"Aucun ministre d’État n’est indiqué pour ce ministère.":"Nta Munyamabanga wa Leta ugaragazwa muri iyi minisiteri.";
+  return (l==="en"?"Minister(s) of State: ":l==="fr"?"Ministre(s) d’État : ":"Abanyamabanga ba Leta: ")+names.join(", ")+".";
+ }
+ const rows=ref.ministries.filter(x=>x.states.length).map(x=>x.abbr+" — "+x.name[l]+": "+x.states.map(n=>n.split(" — ")[0]).join(", "));
+ const head=l==="en"?"Ministers of State listed by the Government of Rwanda:":l==="fr"?"Ministres d’État indiqués par le Gouvernement du Rwanda :":"Abanyamabanga ba Leta bagaragazwa na Guverinoma y’u Rwanda:";
+ return head+"\n\n"+rows.join("\n")+"\n\n"+ref.counts.minister_of_state_records+" positions are listed.";
+}
+export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):MinistriesKnowledgeReply{
+ const l=languageOf(q);
+ const base={topic:"rwanda_ministries" as const,confidenceLabel:l==="en"?"Current office holders and mandates are based on the Government of Rwanda Cabinet page checked on 5 December 2026. The supplied Reference Guide is a 4 December 2026 snapshot; differences are disclosed.":l==="fr"?"Les titulaires actuels et les attributions proviennent de la page officielle consultée le 5 décembre 2026. Le guide fourni est un instantané du 4 décembre 2026 ; les divergences sont signalées.":"Abayobozi bariho n’inshingano bishingiye ku rupapuro rwa Cabinet rwagenzuwe ku wa 5 Ukuboza 2026. Igitabo watanze ni ifoto y’amakuru yo ku wa 4 Ukuboza 2026; aho bitandukanye biragaragazwa.",sources:sourcesFor(s),suggestions:suggestions(l)};
+ if(s==="prime_minister")return{...base,answer:l==="en"?"The Prime Minister listed by the Government of Rwanda is "+ref.prime_minister.name+".":l==="fr"?"Le Premier ministre indiqué par le Gouvernement du Rwanda est "+ref.prime_minister.name+".":"Minisitiri w’Intebe ugaragazwa na Guverinoma y’u Rwanda ni "+ref.prime_minister.name+"."};
+ if(s==="minister_in_opm")return{...base,answer:l==="en"?"Ines Mpambara is the Minister in the Office of the Prime Minister. The Cabinet page lists this office separately from the 19 titled ministries. The role supports effective Cabinet processes and consultation before policy decisions.":l==="fr"?"Ines Mpambara est ministre auprès du Premier ministre. La page du Conseil des ministres présente cette fonction séparément des 19 ministères. Elle contribue au bon déroulement des travaux du Conseil et aux consultations avant les décisions politiques.":"Ines Mpambara ni Minisitiri mu Biro bya Minisitiri w’Intebe. Cabinet igaragaza uwo mwanya ukwawo, utandukanye na minisiteri 19. Ashinzwe gufasha imirimo y’Inama y’Abaminisitiri no kureba ko habaho ibiganiro mbere y’ibyemezo bya politiki."};
+ if(s==="count")return{...base,answer:l==="en"?"The official Cabinet page checked on 5 December 2026 shows 19 separately titled ministries, plus one separate Minister in the Office of the Prime Minister. If that office is counted with them, there are 20 ministerial portfolio entries. The supplied Reference Guide uses this 20-entry count.":l==="fr"?"La page officielle consultée le 5 décembre 2026 présente 19 ministères distincts, plus un ministre auprès du Premier ministre. En comptant cette fonction, cela fait 20 fonctions ministérielles. Le guide fourni utilise ce total de 20 entrées.":"Cabinet rwagenzuwe ku wa 5 Ukuboza 2026 igaragaza minisiteri 19 zitandukanye, ikongeraho Minisitiri mu Biro bya Minisitiri w’Intebe. Iyo uwo mwanya wongewemo, imyanya y’abaminisitiri iba 20. Igitabo watanze na cyo gikoresha urutonde rw’imyanya 20."};
+ if(s==="list")return{...base,answer:listMinistries(l)};
+ if(s==="state_ministers")return{...base,answer:listStates(l)};
+ if(s==="other_institutions"){
+  const title=l==="en"?"Other institutions shown on the Cabinet page, not ministries:":l==="fr"?"Autres institutions figurant sur la page, et non des ministères :":"Izindi nzego zigaragara kuri Cabinet ariko zitari minisiteri:";
+  return{...base,answer:title+"\n\n"+ref.other_cabinet_institutions.map(x=>x.name+" — "+x.role+": "+x.leader+". "+x.mandate[l]).join("\n")};
+ }
+ if(s.startsWith("state:")){
+  const m=ref.ministries.find(x=>x.id===s.slice(6));
+  return{...base,answer:m?m.name[l]+"\n"+listStates(l,m):listStates(l)};
+ }
+ if(s.startsWith("ministry:")){
+  const m=ref.ministries.find(x=>x.id===s.slice(9));
+  if(m){
+   const names=m.states.map(x=>x.split(" — ")[0]);
+   const minister=l==="en"?"Current Minister":l==="fr"?"Ministre actuel":"Minisitiri uriho";
+   const state=l==="en"?"Minister(s) of State":l==="fr"?"Ministre(s) d’État":"Abanyamabanga ba Leta";
+   const mandate=l==="en"?"Main responsibilities":l==="fr"?"Attributions principales":"Inshingano z’ingenzi";
+   let answer=m.name[l]+" ("+m.abbr+").\n"+minister+": "+m.minister+".\n"+state+": "+(names.length?names.join(", "):(l==="en"?"None listed":l==="fr"?"Aucun indiqué":"Nta n’umwe ugaragajwe"))+".\n"+mandate+": "+m.mandate[l];
+   if(m.id==="mifotra")answer+=l==="en"?"\nCorrection: the PDF extraction report listed Judith Uwizeye. The current Cabinet page lists Julienne Uwacu, and MIFOTRA's handover notice identifies Uwizeye as outgoing and Uwacu as incoming. Judith Uwizeye is historical, not the current minister.":l==="fr"?"\nCorrection : l’extraction du PDF indiquait Judith Uwizeye. La page actuelle indique Julienne Uwacu et l’avis de passation de MIFOTRA identifie Uwizeye comme sortante et Uwacu comme entrante. Judith Uwizeye est une ancienne titulaire.":"\nUbugororangingo: raporo yakuye muri PDF yagaragaje Judith Uwizeye. Cabinet iriho ubu igaragaza Julienne Uwacu, kandi itangazo rya MIFOTRA rivuga ko Uwizeye yasimbuwe na Uwacu. Judith Uwizeye ni uwahoze kuri uwo mwanya.";
+   return{...base,answer,sources:m.id==="mifotra"?[...base.sources,mifotraSource]:base.sources};
+  }
+ }
+ const answer=l==="en"?"I can explain Rwanda's ministries, ministers, Ministers of State, responsibilities and Cabinet structure. Ask by ministry name or abbreviation, for example MINALOC, MINEDUC or MINECOFIN. Parliament is reserved for Phase 2.":l==="fr"?"Je peux expliquer les ministères du Rwanda, les ministres, les ministres d’État, leurs attributions et la structure du Conseil des ministres. Le Parlement sera traité dans la phase 2.":"Nshobora gusobanura minisiteri z’u Rwanda, abaminisitiri, Abanyamabanga ba Leta, inshingano zabo n’imiterere ya Guverinoma. Inteko Ishinga Amategeko izongerwamo muri Phase 2.";
+ return{...base,answer};
+}
