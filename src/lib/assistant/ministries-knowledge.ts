@@ -47,7 +47,7 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  if(/\b(minister in the office of the prime minister|minisitiri mu biro bya minisitiri w intebe|opm)\b/.test(v))return "minister_in_opm";
  if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
  if(/\b(how many|count|number of|angahe|zingahe|tungahe|combien|nombre de)\b/.test(v)&&/\b(ministry|ministries|minisiteri|minister|minisitiri|ministere|ministres|cabinet)\b/.test(v))return "count";
- const state=/\b(ministers of state|state minister|secretary of state|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
+ const state=/\b(ministers of state|state minister|secretary of state|ministre d etat|ministres d etat|ministre detat|ministres detat|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
  const m=findMinistry(v);
  if(state)return m?"state:"+m.id:"state_ministers";
  if(m&&(hasMinistryCue(v)||hasAbbreviation(v)))return "ministry:"+m.id;
