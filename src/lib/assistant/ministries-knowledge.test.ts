@@ -108,3 +108,11 @@ test("dated ministry chronology identifies the June 2026 change and the MIFOTRA 
   assert.ok(reply.sources.some((source)=>source.url?.includes("newtimes.co.rw")));
   assert.ok(reply.sources.some((source)=>source.url?.includes("mifotra.gov.rw")));
 });
+
+test("RDB and RGB are distinguished from ministries and their rank claim is caveated", () => {
+  const reply=getMinistriesKnowledgeReply("other_institutions","What are RDB and RGB?");
+  assert.match(reply.answer,/Rwanda Development Board/);
+  assert.match(reply.answer,/Rwanda Governance Board/);
+  assert.match(reply.answer,/not independently verified|not a separate legal instrument|ntiragenzuwe/);
+  assert.ok(reply.sources.some((source)=>source.label.includes("Comprehensive Reference Guide")));
+});
