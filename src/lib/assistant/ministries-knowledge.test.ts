@@ -51,7 +51,7 @@ test("Minister of State count is distinct from ministry count in all three langu
   for (const [query,langPattern] of [
     ["Abanyamabanga ba Leta ni bangahe?",/imyanya 12/],
     ["How many Ministers of State are there?",/12 Minister of State positions/],
-    ["Combien de ministres d’État y a-t-il ?/,/12 postes de ministre d’État/],
+    ["Combien de ministres d’État y a-t-il ?",/12 postes de ministre d’État/],
   ] as Array<[string,RegExp]>) {
     const subtopic=resolveMinistriesSubtopic(query);
     assert.equal(subtopic,"state_count",query);
