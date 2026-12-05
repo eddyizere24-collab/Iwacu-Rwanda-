@@ -26,8 +26,8 @@ const uwacuAppointmentSource:AssistantSource={label:"The New Times — Julienne 
 function fold(v:string):string{return v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘´]/g,"'").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()}
 function languageOf(q:string):Language{
  const v=fold(q);
- if(/\b(what|who|which|how many|tell me|explain|minister of|ministry of|cabinet|prime minister|secretary of state)\b/.test(v))return "en";
- if(/\b(qui|quel|quelle|combien|explique|ministere|ministre|premier ministre|gouvernement)\b/.test(v))return "fr";
+ if(/\b(what|who|which|how many|how are|how is|when|where|why|tell me|explain|minister of|ministry of|cabinet|prime minister|secretary of state)\b/.test(v))return "en";
+ if(/\b(qui|quel|quelle|combien|comment|explique|ministere|ministre|ministres|premier ministre|gouvernement)\b/.test(v))return "fr";
  return "rw";
 }
 function findMinistry(v:string):Ministry|undefined{
@@ -43,6 +43,7 @@ export function isMinistriesKnowledgeQuery(query:string):boolean{
  const v=fold(query);
  if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return false;
  if(hasMinistryCue(v)||hasAbbreviation(v))return true;
+ if(/\b(constitution|itegeko nshinga|appointment of cabinet|how are ministers appointed|how is cabinet formed|collective responsibility|inshingano za guverinoma|abagize guverinoma|inshingano za minisitiri w intebe|ububasha bwa minisitiri w intebe|comment sont nommes les ministres|nomination des ministres|nomination du gouvernement|responsabilite collective|chronology|timeline|amateka ya minisiteri|uko minisiteri zahindutse|minisiteri zahindutse|impinduka za minisiteri|ministries changed|changes to ministries|cabinet reshuffle|remaniement)\b/.test(v))return true;
  return Boolean(findMinistry(v)&&/\b(what does|what is the role|who is|responsible|responsibilities|mandate|inshinzwe|shinzwe iki|ni nde|role of|que fait|qui est|attributions)\b/.test(v));
 }
 export function resolveMinistriesSubtopic(query:string,previousTopic?:string|null):MinistriesSubtopic|null{
@@ -58,7 +59,8 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  const m=findMinistry(v);
  if(state)return m?"state:"+m.id:"state_ministers";
  if(m&&(hasMinistryCue(v)||hasAbbreviation(v)))return "ministry:"+m.id;
- if(/\b(list|names|who are|abaminisitiri bose|urutonde|amazina y abaminisitiri|all ministries|ministries of rwanda|liste des ministres|liste des ministeres)\b/.test(v))return "list";
+ if(/\b(abaminisitiri bose|urutonde rw abaminisitiri|amazina y abaminisitiri|all ministries|list of ministries|ministries of rwanda|liste des ministres|liste des ministeres)\b/.test(v)
+   || (/\b(list|names|who are)\b/.test(v)&&(hasMinistryCue(v)||hasAbbreviation(v))))return "list";
  if(isMinistriesKnowledgeQuery(query))return "overview";
  if(previousTopic==="rwanda_ministries"&&/\b(more|details|bisobanuro|sobanura|explain|plus de details)\b/.test(v))return "overview";
  return null;
