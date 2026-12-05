@@ -47,7 +47,7 @@ test("the Cabinet data contains 19 ministry records and 12 Ministers of State", 
 });
 
 test("specific ministry explanations include minister, mandate, State Ministers and sources", () => {
-  const rw=getMinistriesKnowledgeReply("ministry:minimaloc","Minisiteri y'Ubutegetsi bw'Igihugu ishinzwe iki?");
+  const rw=getMinistriesKnowledgeReply("ministry:minaloc","Minisiteri y'Ubutegetsi bw'Igihugu ishinzwe iki?");
   const en=getMinistriesKnowledgeReply("ministry:mineduc","What does the Ministry of Education do?");
   const fr=getMinistriesKnowledgeReply("ministry:moh","Quel est le rôle du ministère de la Santé ?");
   assert.match(rw.answer,/Dominique Habimana/);
