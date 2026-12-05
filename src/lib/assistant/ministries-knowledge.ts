@@ -49,6 +49,8 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return null;
  if(/\b(constitution|itegeko nshinga|appointment of cabinet|how are ministers appointed|how is cabinet formed|collective responsibility|inshingano za guverinoma|abagize guverinoma|inshingano za minisitiri w intebe|ububasha bwa minisitiri w intebe|comment les ministres sont nommes|responsabilite collective)\b/.test(v))return "government_framework";
  if(/\b(chronology|timeline|amateka ya minisiteri|uko minisiteri zahindutse|ryari minisiteri|when was.*ministry|cabinet reshuffle|reorganisation|reorganization|remaniement)\b/.test(v))return "chronology";
+ if(/\b(constitution|itegeko nshinga|appointment of cabinet|how are ministers appointed|how is cabinet formed|collective responsibility|inshingano za guverinoma|abagize guverinoma|inshingano za minisitiri w intebe|ububasha bwa minisitiri w intebe|comment les ministres sont nommes|responsabilite collective)\b/.test(v))return "government_framework";
+ if(/\b(chronology|timeline|amateka ya minisiteri|uko minisiteri zahindutse|impinduka za minisiteri|ryari minisiteri|when was.*ministry|cabinet reshuffle|reorganisation|reorganization|remaniement)\b/.test(v))return "chronology";
  if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
  if(/\b(minister in the office of the prime minister|minisitiri mu biro bya minisitiri w intebe|opm)\b/.test(v))return "minister_in_opm";
  if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
@@ -98,12 +100,12 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  if(s==="government_framework"){
   const intro=l==="en"?"The Constitution of the Republic of Rwanda, in the version amended in 2023, explains the Government in Articles 115–122.":l==="fr"?"La Constitution de la République du Rwanda, dans sa version modifiée en 2023, présente le Gouvernement aux articles 115 à 122.":"Itegeko Nshinga rya Repubulika y’u Rwanda ryavuguruwe mu 2023 risobanura Guverinoma mu ngingo ya 115 kugeza ku ya 122.";
   const rows=ref.constitutional_framework.articles.map(a=>"Article "+a.article+" — "+a.subject+": "+a[l]);
-  return{...base,answer:intro+"\\n\\n"+rows.join("\\n")};
+  return{...base,answer:intro+"\n\n"+rows.join("\n")};
  }
  if(s==="chronology"){
   const title=l==="en"?"Selected dated changes in the ministries:":l==="fr"?"Quelques changements datés concernant les ministères :":"Dore zimwe mu mpinduka z’amateka ya minisiteri zifite amatariki:";
   const rows=ref.chronology.map(item=>item.date+" — "+item[l==="rw"?"event_rw":l==="en"?"event_en":"event_fr"]);
-  return{...base,answer:title+"\\n\\n"+rows.join("\\n")};
+  return{...base,answer:title+"\n\n"+rows.join("\n")};
  }
  if(s==="prime_minister")return{...base,answer:l==="en"?"The Prime Minister listed by the Government of Rwanda is "+ref.prime_minister.name+".":l==="fr"?"Le Premier ministre indiqué par le Gouvernement du Rwanda est "+ref.prime_minister.name+".":"Minisitiri w’Intebe ugaragazwa na Guverinoma y’u Rwanda ni "+ref.prime_minister.name+"."};
  if(s==="minister_in_opm")return{...base,answer:l==="en"?"Ines Mpambara is the Minister in the Office of the Prime Minister. The Cabinet page lists this office separately from the 19 titled ministries. The role supports effective Cabinet processes and consultation before policy decisions.":l==="fr"?"Ines Mpambara est ministre auprès du Premier ministre. La page du Conseil des ministres présente cette fonction séparément des 19 ministères. Elle contribue au bon déroulement des travaux du Conseil et aux consultations avant les décisions politiques.":"Ines Mpambara ni Minisitiri mu Biro bya Minisitiri w’Intebe. Cabinet igaragaza uwo mwanya ukwawo, utandukanye na minisiteri 19. Ashinzwe gufasha imirimo y’Inama y’Abaminisitiri no kureba ko habaho ibiganiro mbere y’ibyemezo bya politiki."};
@@ -130,6 +132,10 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
    return{...base,answer,sources:m.id==="mifotra"?[...base.sources,mifotraSource]:base.sources};
   }
  }
- const answer=l==="en"?"I can explain Rwanda's ministries, ministers, Ministers of State, responsibilities and Cabinet structure. Ask by ministry name or abbreviation, for example MINALOC, MINEDUC or MINECOFIN. Parliament is reserved for Phase 2.":l==="fr"?"Je peux expliquer les ministères du Rwanda, les ministres, les ministres d’État, leurs attributions et la structure du Conseil des ministres. Le Parlement sera traité dans la phase 2.":"Nshobora gusobanura minisiteri z’u Rwanda, abaminisitiri, Abanyamabanga ba Leta, inshingano zabo n’imiterere ya Guverinoma. Inteko Ishinga Amategeko izongerwamo muri Phase 2.";
+ const answer=l==="en"
+  ?"Rwanda’s Cabinet has 19 separately titled ministries on the official Cabinet page, plus a separately listed Minister in the Office of the Prime Minister. The Constitution sets out how Cabinet members are appointed, the Cabinet’s responsibilities, the Prime Minister’s powers and collective responsibility. Each ministry has its own sector mandate. Ask about a ministry by name or abbreviation for its current minister, State Minister(s) and responsibilities. Parliament is reserved for Phase 2."
+  :l==="fr"
+   ?"La page officielle du Conseil des ministres présente 19 ministères distincts, ainsi qu’un ministre auprès du Premier ministre indiqué séparément. La Constitution précise la nomination des membres du Gouvernement, les responsabilités du Conseil, les pouvoirs du Premier ministre et le principe de responsabilité collective. Chaque ministère a son propre mandat sectoriel. Citez un ministère pour connaître son ministre actuel, ses ministres d’État et ses attributions. Le Parlement sera traité dans la phase 2."
+   :"Urupapuro rwa Cabinet rugaragaza minisiteri 19 zitandukanye, rukanagaragaza ukwawo Minisitiri mu Biro bya Minisitiri w’Intebe. Itegeko Nshinga risobanura uko abagize Guverinoma bashyirwaho, inshingano za Guverinoma, ububasha bwa Minisitiri w’Intebe n’ihame ryo gukorera hamwe. Buri minisiteri igira urwego rw’ibikorwa ishinzwe. Baza izina cyangwa impine ya minisiteri kugira ngo umenye Minisitiri uyiyobora, Abanyamabanga ba Leta n’inshingano zayo. Inteko Ishinga Amategeko izongerwamo muri Phase 2.";
  return{...base,answer};
 }
