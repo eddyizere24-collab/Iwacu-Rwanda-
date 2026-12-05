@@ -9,6 +9,8 @@ interface Reference {
   prime_minister:{name:string}; minister_in_office_of_prime_minister:{name:string};
   ministries:Ministry[];
   other_cabinet_institutions:Array<{name:string;leader:string;role:string;mandate:Text}>;
+  constitutional_framework:{constitution_title:string;current_version:string;source_url:string;articles:Array<{article:number;subject:string;rw:string;en:string;fr:string}>};
+  chronology:Array<{date:string;event_rw:string;event_en:string;event_fr:string;sources:string[];status:string}>;
 }
 const ref=referenceJson as unknown as Reference;
 export type MinistriesSubtopic = string;
@@ -17,6 +19,8 @@ export interface MinistriesKnowledgeReply {topic:"rwanda_ministries";answer:stri
 const cabinetSource:AssistantSource={label:"Government of Rwanda — Cabinet",data_date:"2026-12-05",url:"https://www.gov.rw/cabinet",trust_tier:"official_government"};
 const pdfSource:AssistantSource={label:"The Ministries of the Government of Rwanda — Comprehensive Reference Guide (roster table, p. 5; snapshot 4 December 2026)",data_date:"2026-12-04",trust_tier:"other"};
 const mifotraSource:AssistantSource={label:"MIFOTRA — Ministry welcomes new Minister in official handover",data_date:null,url:"https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",trust_tier:"official_government"};
+const constitutionSource:AssistantSource={label:"Constitution of the Republic of Rwanda, amended 2023 — Official Gazette n° Special of 04/08/2023",data_date:"2023-08-04",url:"https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",trust_tier:"official_government"};
+const reshuffleSource:AssistantSource={label:"The New Times — Kagame appoints new ministers, ambassadors, 11 June 2026",data_date:"2026-06-11",url:"https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",trust_tier:"reputable_publisher"};
 
 function fold(v:string):string{return v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘´]/g,"'").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()}
 function languageOf(q:string):Language{
@@ -43,6 +47,8 @@ export function isMinistriesKnowledgeQuery(query:string):boolean{
 export function resolveMinistriesSubtopic(query:string,previousTopic?:string|null):MinistriesSubtopic|null{
  const v=fold(query);
  if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return null;
+ if(/\b(constitution|itegeko nshinga|appointment of cabinet|how are ministers appointed|how is cabinet formed|collective responsibility|inshingano za guverinoma|abagize guverinoma|inshingano za minisitiri w intebe|ububasha bwa minisitiri w intebe|comment les ministres sont nommes|responsabilite collective)\b/.test(v))return "government_framework";
+ if(/\b(chronology|timeline|amateka ya minisiteri|uko minisiteri zahindutse|ryari minisiteri|when was.*ministry|cabinet reshuffle|reorganisation|reorganization|remaniement)\b/.test(v))return "chronology";
  if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
  if(/\b(minister in the office of the prime minister|minisitiri mu biro bya minisitiri w intebe|opm)\b/.test(v))return "minister_in_opm";
  if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
@@ -58,6 +64,8 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
 }
 function sourcesFor(s:MinistriesSubtopic):AssistantSource[]{
  const out=[cabinetSource];
+ if(s==="government_framework")out.push(constitutionSource);
+ if(s==="chronology")out.push(pdfSource,reshuffleSource,mifotraSource);
  if(["overview","count","list","state_ministers","minister_in_opm"].includes(s)||s.startsWith("ministry:")||s.startsWith("state:"))out.push(pdfSource);
  if(s==="ministry:mifotra")out.push(mifotraSource);
  return out;
@@ -87,6 +95,16 @@ function listStates(l:Language,m?:Ministry):string{
 export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):MinistriesKnowledgeReply{
  const l=languageOf(q);
  const base={topic:"rwanda_ministries" as const,confidenceLabel:l==="en"?"Current office holders and mandates are based on the Government of Rwanda Cabinet page checked on 5 December 2026. The supplied Reference Guide is a 4 December 2026 snapshot; differences are disclosed.":l==="fr"?"Les titulaires actuels et les attributions proviennent de la page officielle consultée le 5 décembre 2026. Le guide fourni est un instantané du 4 décembre 2026 ; les divergences sont signalées.":"Abayobozi bariho n’inshingano bishingiye ku rupapuro rwa Cabinet rwagenzuwe ku wa 5 Ukuboza 2026. Igitabo watanze ni ifoto y’amakuru yo ku wa 4 Ukuboza 2026; aho bitandukanye biragaragazwa.",sources:sourcesFor(s),suggestions:suggestions(l)};
+ if(s==="government_framework"){
+  const intro=l==="en"?"The Constitution of the Republic of Rwanda, in the version amended in 2023, explains the Government in Articles 115–122.":l==="fr"?"La Constitution de la République du Rwanda, dans sa version modifiée en 2023, présente le Gouvernement aux articles 115 à 122.":"Itegeko Nshinga rya Repubulika y’u Rwanda ryavuguruwe mu 2023 risobanura Guverinoma mu ngingo ya 115 kugeza ku ya 122.";
+  const rows=ref.constitutional_framework.articles.map(a=>"Article "+a.article+" — "+a.subject+": "+a[l]);
+  return{...base,answer:intro+"\\n\\n"+rows.join("\\n")};
+ }
+ if(s==="chronology"){
+  const title=l==="en"?"Selected dated changes in the ministries:":l==="fr"?"Quelques changements datés concernant les ministères :":"Dore zimwe mu mpinduka z’amateka ya minisiteri zifite amatariki:";
+  const rows=ref.chronology.map(item=>item.date+" — "+item[l==="rw"?"event_rw":l==="en"?"event_en":"event_fr"]);
+  return{...base,answer:title+"\\n\\n"+rows.join("\\n")};
+ }
  if(s==="prime_minister")return{...base,answer:l==="en"?"The Prime Minister listed by the Government of Rwanda is "+ref.prime_minister.name+".":l==="fr"?"Le Premier ministre indiqué par le Gouvernement du Rwanda est "+ref.prime_minister.name+".":"Minisitiri w’Intebe ugaragazwa na Guverinoma y’u Rwanda ni "+ref.prime_minister.name+"."};
  if(s==="minister_in_opm")return{...base,answer:l==="en"?"Ines Mpambara is the Minister in the Office of the Prime Minister. The Cabinet page lists this office separately from the 19 titled ministries. The role supports effective Cabinet processes and consultation before policy decisions.":l==="fr"?"Ines Mpambara est ministre auprès du Premier ministre. La page du Conseil des ministres présente cette fonction séparément des 19 ministères. Elle contribue au bon déroulement des travaux du Conseil et aux consultations avant les décisions politiques.":"Ines Mpambara ni Minisitiri mu Biro bya Minisitiri w’Intebe. Cabinet igaragaza uwo mwanya ukwawo, utandukanye na minisiteri 19. Ashinzwe gufasha imirimo y’Inama y’Abaminisitiri no kureba ko habaho ibiganiro mbere y’ibyemezo bya politiki."};
  if(s==="count")return{...base,answer:l==="en"?"The official Cabinet page checked on 5 December 2026 shows 19 separately titled ministries, plus one separate Minister in the Office of the Prime Minister. If that office is counted with them, there are 20 ministerial portfolio entries. The supplied Reference Guide uses this 20-entry count.":l==="fr"?"La page officielle consultée le 5 décembre 2026 présente 19 ministères distincts, plus un ministre auprès du Premier ministre. En comptant cette fonction, cela fait 20 fonctions ministérielles. Le guide fourni utilise ce total de 20 entrées.":"Cabinet rwagenzuwe ku wa 5 Ukuboza 2026 igaragaza minisiteri 19 zitandukanye, ikongeraho Minisitiri mu Biro bya Minisitiri w’Intebe. Iyo uwo mwanya wongewemo, imyanya y’abaminisitiri iba 20. Igitabo watanze na cyo gikoresha urutonde rw’imyanya 20."};
