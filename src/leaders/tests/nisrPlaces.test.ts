@@ -45,3 +45,19 @@ test("search finds places inside a scope only", async () => {
   assert.ok(inGasabo.every((p) => p.code.startsWith("RW-P1-D12-")));
   assert.deepEqual(await provider.search("   ", "RW"), []);
 });
+
+test("provinces are a browsing step: 5 of them, each listing its own districts, together all 30", async () => {
+  const provinces = await provider.listProvinces();
+  assert.equal(provinces.length, 5);
+  assert.equal(provinces[0]!.nameRw, "Umujyi wa Kigali");
+  let total = 0;
+  for (const province of provinces) {
+    const districts = await provider.listChildren(province.code);
+    assert.ok(districts.length > 0);
+    assert.ok(districts.every((d) => d.level === "district" && d.code.startsWith(`${province.code}-`)));
+    total += districts.length;
+  }
+  assert.equal(total, 30);
+  const kigali = await provider.listChildren("RW-P1");
+  assert.deepEqual(kigali.map((d) => d.nameRw).sort(), ["Gasabo", "Kicukiro", "Nyarugenge"]);
+});

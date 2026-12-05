@@ -45,3 +45,9 @@ export async function getPlaceSearch(req: Request, deps: ApiDeps): Promise<Respo
   const results = await deps.placeProvider.search(q, within, 20);
   return jsonOk(results);
 }
+
+/** The provinces (incl. the City of Kigali) to start browsing from. Reference data, no session needed. */
+export async function getPlaceProvinces(_req: Request, deps: ApiDeps): Promise<Response> {
+  const provinces = deps.placeProvider.listProvinces ? await deps.placeProvider.listProvinces() : [];
+  return jsonOk(provinces);
+}

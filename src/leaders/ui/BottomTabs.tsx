@@ -25,8 +25,7 @@ export function BottomTabs({
   const { dict } = useLang();
   return (
     <nav
-      className="sticky bottom-[8.5rem] z-20 flex h-14 items-stretch border-y border-border bg-card"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      className="lw-sticky flex h-14 items-stretch border-b border-border bg-card"
       aria-label={dict.tabs.home}
     >
       <div className="mx-auto flex w-full max-w-[1100px] items-stretch lg:justify-center lg:gap-10">
@@ -38,7 +37,7 @@ export function BottomTabs({
               type="button"
               onClick={() => onChange(key)}
               aria-current={isActive ? "page" : undefined}
-              className="relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 lg:flex-none lg:px-4"
+              className="lw-tab relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 lg:flex-none lg:px-4"
             >
               <Icon size={22} color={isActive ? "#20603D" : "currentColor"} aria-hidden="true" />
               <span className={`text-[11px] ${isActive ? "font-semibold text-[#20603D]" : "text-muted-foreground"}`}>

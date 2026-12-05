@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./leaders.css";
 import { TopBar } from "./TopBar";
 import { BottomTabs, type TabKey } from "./BottomTabs";
 import { HomeScreen } from "./HomeScreen";
@@ -45,10 +46,13 @@ export function WorkspaceShell({ office, onSignOut }: { office: OfficeIdentity; 
   return (
     <div className="flex min-h-[calc(100dvh-4rem)] flex-col bg-background" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
       <TopBar officeName={office.displayName} level={office.level} onSignOut={onSignOut} />
+      <BottomTabs active={tab} onChange={setTab} unreadMessages={unread} />
       <div className="mx-auto min-h-0 w-full max-w-[1100px] flex-1">
         {tab === "home" && (
           <HomeScreen
             officeName={office.displayName}
+            officeLevel={office.level}
+            officePlaceCode={office.placeCode}
             onAddLeaderAt={(code) => {
               setAddLeaderAt(code);
               setTab("leaders");
@@ -68,7 +72,6 @@ export function WorkspaceShell({ office, onSignOut }: { office: OfficeIdentity; 
         {tab === "messages" && <MessagesScreen sessionOffice={{ level: office.level, placeScopeCode: office.placeCode }} />}
         {tab === "assistant" && <AssistantScreen />}
       </div>
-      <BottomTabs active={tab} onChange={setTab} unreadMessages={unread} />
     </div>
   );
 }

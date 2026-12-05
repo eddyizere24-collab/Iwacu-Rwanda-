@@ -27,6 +27,12 @@ function normalise(value: string): string {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase();
 }
 
+export interface ProvinceInfo {
+  code: string;
+  nameRw: string;
+  nameEn?: string;
+}
+
 interface Entry {
   place: Place;
   searchText: string;
@@ -36,6 +42,9 @@ export class NisrPlaceProvider implements PlaceProvider {
   private readonly byCode = new Map<string, Entry>();
   private readonly children = new Map<string, Place[]>();
   private readonly ordered: Entry[] = [];
+  /** Provinces are only a browsing step (not an office tier): the 5 provinces and the districts under each. */
+  private readonly provinces: ProvinceInfo[] = [];
+  private readonly districtsByProvince = new Map<string, Place[]>();
 
   constructor() {
     const country: Place = { code: COUNTRY_PLACE_CODE, level: "country", nameRw: "u Rwanda", nameEn: "Rwanda", parentCode: null };
@@ -43,14 +52,25 @@ export class NisrPlaceProvider implements PlaceProvider {
 
     const provinceParent = new Map<string, string>();
     for (const row of (index as unknown as { rows: Row[] }).rows) {
-      if (row[3] === "province") provinceParent.set(row[0], row[4]);
+      if (row[3] === "province") {
+        provinceParent.set(row[0], row[4]);
+        this.provinces.push({ code: row[0], nameRw: row[1], nameEn: row[2] && row[2] !== row[1] ? row[2] : undefined });
+      }
     }
     for (const [code, nameRw, nameEn, level, parent] of (index as unknown as { rows: Row[] }).rows) {
       const placeLevel = LEVELS[level];
       if (!placeLevel) continue; // provinces are skipped
       const parentCode = placeLevel === "district" ? COUNTRY_PLACE_CODE : parent;
-      this.add({ code, level: placeLevel, nameRw, nameEn: nameEn && nameEn !== nameRw ? nameEn : undefined, parentCode });
+      const added: Place = { code, level: placeLevel, nameRw, nameEn: nameEn && nameEn !== nameRw ? nameEn : undefined, parentCode };
+      this.add(added);
+      if (placeLevel === "district" && provinceParent.has(parent)) {
+        const inProvince = this.districtsByProvince.get(parent);
+        if (inProvince) inProvince.push(added);
+        else this.districtsByProvince.set(parent, [added]);
+      }
     }
+    for (const list of this.districtsByProvince.values()) list.sort((a, b) => a.nameRw.localeCompare(b.nameRw, "rw"));
+    this.provinces.sort((a, b) => (a.code === b.code ? 0 : a.code < b.code ? -1 : 1));
     for (const list of this.children.values()) list.sort((a, b) => a.nameRw.localeCompare(b.nameRw, "rw") || a.code.localeCompare(b.code));
   }
 
@@ -69,7 +89,13 @@ export class NisrPlaceProvider implements PlaceProvider {
     return this.byCode.get(code)?.place ?? null;
   }
 
+  async listProvinces(): Promise<ProvinceInfo[]> {
+    return [...this.provinces];
+  }
+
   async listChildren(parentCode: string): Promise<Place[]> {
+    const inProvince = this.districtsByProvince.get(parentCode);
+    if (inProvince) return [...inProvince];
     return [...(this.children.get(parentCode) ?? [])];
   }
 

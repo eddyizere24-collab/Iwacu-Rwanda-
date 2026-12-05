@@ -135,7 +135,7 @@ export function LeadersScreen({
         type="button"
         onClick={() => setSheet("add")}
         aria-label={dict.leaders.addLeader}
-        className="fixed bottom-[13rem] right-4 z-30 flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#20603D] text-white shadow-sm"
+        className="fixed bottom-20 right-4 z-30 flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#20603D] text-white shadow-sm"
       >
         <Plus size={24} aria-hidden="true" />
       </button>

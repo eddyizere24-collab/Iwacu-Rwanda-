@@ -25,7 +25,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[13rem] left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-foreground px-4 py-2 text-[13px] font-semibold text-background shadow-sm"
+          className="fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-foreground px-4 py-2 text-[13px] font-semibold text-background shadow-sm"
         >
           {text}
         </div>

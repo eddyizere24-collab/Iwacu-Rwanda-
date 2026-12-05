@@ -132,7 +132,7 @@ export function MessagesScreen({ sessionOffice }: { sessionOffice: OfficeRef }) 
           type="button"
           onClick={() => setBroadcastOpen(true)}
           aria-label={dict.messages.broadcast}
-          className="fixed bottom-[13rem] right-4 z-30 flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#20603D] text-white shadow-sm lg:absolute lg:bottom-4 lg:right-4"
+          className="fixed bottom-20 right-4 z-30 flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#20603D] text-white shadow-sm lg:absolute lg:bottom-4 lg:right-4"
         >
           <Megaphone size={22} aria-hidden="true" />
         </button>

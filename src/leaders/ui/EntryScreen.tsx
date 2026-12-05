@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Search, ChevronRight, Landmark, Building2, MapPinned, Home as HomeIcon } from "lucide-react";
+import { useState } from "react";
+import { ChevronRight, Landmark, Building2, MapPinned, Home as HomeIcon } from "lucide-react";
 import { useLang } from "./LangContext";
 import { PrimaryButton } from "./components/PrimaryButton";
+import { PlaceBrowser, type BrowserPlace } from "./components/PlaceBrowser";
 import { api } from "./apiClient";
 import { COUNTRY_PLACE_CODE } from "../constants";
 import type { OfficeLevel } from "../scope";
@@ -17,6 +18,13 @@ const LEVEL_ROWS: { level: OfficeLevel; Icon: typeof Landmark; depth: number }[]
   { level: "umurenge", Icon: MapPinned, depth: 2 },
   { level: "akagari", Icon: HomeIcon, depth: 3 },
 ];
+
+const PICK_LEVEL: Record<OfficeLevel, "country" | "district" | "sector" | "cell"> = {
+  igihugu: "country",
+  akarere: "district",
+  umurenge: "sector",
+  akagari: "cell",
+};
 
 const LEVEL_LABEL_KEY = {
   igihugu: "country",
@@ -34,8 +42,6 @@ export function EntryScreen({ onSignedIn }: { onSignedIn: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const requiredDepth = level ? LEVEL_ROWS.find((r) => r.level === level)!.depth : 0;
-
   function chooseLevel(next: OfficeLevel) {
     setLevel(next);
     setTrail([]);
@@ -43,12 +49,9 @@ export function EntryScreen({ onSignedIn }: { onSignedIn: () => void }) {
     setStep(next === "igihugu" ? "key" : "place");
   }
 
-  function placeChosen(place: Place) {
-    const nextTrail = [...trail, place];
-    setTrail(nextTrail);
-    if (nextTrail.length >= requiredDepth) {
-      setStep("key");
-    }
+  function placeChosen(place: BrowserPlace) {
+    setTrail([{ code: place.code, level: (place.level as Place["level"]) ?? "district", nameRw: place.nameRw, nameEn: place.nameEn, parentCode: null }]);
+    setStep("key");
   }
 
   async function submitKey() {
@@ -97,10 +100,15 @@ export function EntryScreen({ onSignedIn }: { onSignedIn: () => void }) {
         )}
 
         {step === "place" && level && (
-          <PlacePicker
-            parentCode={trail.length > 0 ? trail[trail.length - 1]!.code : COUNTRY_PLACE_CODE}
-            onChoose={placeChosen}
-          />
+          <div>
+            <p className="mb-3 text-[13px] font-semibold text-muted-foreground">{dict.auth.choosePlace}</p>
+            <PlaceBrowser
+              rootCode={COUNTRY_PLACE_CODE}
+              rootName="u Rwanda"
+              onPick={placeChosen}
+              pickLevels={[PICK_LEVEL[level]]}
+            />
+          </div>
         )}
 
         {step === "key" && (
@@ -122,62 +130,6 @@ export function EntryScreen({ onSignedIn }: { onSignedIn: () => void }) {
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-function PlacePicker({ parentCode, onChoose }: { parentCode: string; onChoose: (place: Place) => void }) {
-  const { dict } = useLang();
-  const [query, setQuery] = useState("");
-  const [places, setPlaces] = useState<Place[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    setPlaces(null);
-    const url = query.trim()
-      ? `/places/search?q=${encodeURIComponent(query.trim())}&within=${encodeURIComponent(parentCode)}`
-      : `/places/children?parent=${encodeURIComponent(parentCode)}`;
-    api.get<Place[]>(url).then((result) => {
-      if (!cancelled && result.ok) setPlaces(result.data);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [parentCode, query]);
-
-  return (
-    <div>
-      <p className="mb-3 text-[13px] font-semibold text-muted-foreground">{dict.auth.choosePlace}</p>
-      <div className="mb-3 flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-3">
-        <Search size={18} aria-hidden="true" className="text-muted-foreground" />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={dict.auth.searchPlacePlaceholder}
-          className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none"
-        />
-      </div>
-      {places === null ? (
-        <div className="flex flex-col gap-2" aria-hidden="true">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-14 animate-pulse rounded-xl bg-black/5" />
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-2">
-          {places.map((place) => (
-            <button
-              key={place.code}
-              type="button"
-              onClick={() => onChoose(place)}
-              className="flex h-14 min-h-[44px] items-center justify-between rounded-xl border border-border bg-card px-4 text-left"
-            >
-              <span className="text-[15px] text-foreground">{place.nameRw}</span>
-              <ChevronRight size={20} aria-hidden="true" className="text-muted-foreground" />
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

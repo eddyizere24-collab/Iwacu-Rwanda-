@@ -66,6 +66,11 @@ export interface Dictionary {
     tapToAdd: string;
     unreadMessages: string;
     allDone: string;
+    searchPlaceholder: string;
+    backToParent: string;
+    noPlacesHere: string;
+    leaderRecorded: string;
+    provincesTitle: string;
   };
   leaders: {
     title: string;
@@ -210,6 +215,11 @@ export const rw: Dictionary = {
     todoTitle: "Ibikenewe",
     noLeaderRecorded: "Nta muyobozi wanditswe",
     tapToAdd: "Kanda wongere",
+    searchPlaceholder: "Shakisha ahantu hose",
+    backToParent: "Subira inyuma",
+    noPlacesHere: "Nta hantu hari hano.",
+    leaderRecorded: "Hari umuyobozi wanditswe",
+    provincesTitle: "Intara n'Umujyi wa Kigali",
     unreadMessages: "Ubutumwa butarasomwa",
     allDone: "Nta kindi gikenewe ubu. Byose biratunganye.",
   },

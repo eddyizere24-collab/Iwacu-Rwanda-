@@ -27,11 +27,11 @@ export function TopBar({
   const levelLabel = dict.levels[LEVEL_LABEL_KEY[level]];
 
   return (
-    <header className="relative flex h-[52px] items-center justify-between border-b border-border bg-card px-3 lg:px-0">
+    <header className="lw-band relative flex h-[52px] items-center justify-between border-b border-border px-3 lg:px-0">
       <div className="mx-auto flex h-full w-full max-w-[1100px] items-center justify-between lg:px-6">
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-[16px] font-semibold text-foreground">{officeName}</span>
-          <span className="shrink-0 rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+          <span className="shrink-0 rounded-full bg-white/70 px-2 py-0.5 text-[11px] font-semibold text-[#174a31]">
             {levelLabel}
           </span>
         </div>

@@ -41,6 +41,8 @@ export interface PlaceProvider {
   /** Root (country) first, immediate parent last. Empty for the country itself. */
   getAncestors(code: string): Promise<Place[]>;
   search(query: string, withinCode: string, limit?: number): Promise<Place[]>;
+  /** Optional: the provinces (a browsing step only). When present, listChildren(<province code>) returns its districts. */
+  listProvinces?(): Promise<Array<{ code: string; nameRw: string; nameEn?: string }>>;
 }
 
 /** Secrets and configuration this module needs, never read directly from process.env elsewhere. */
