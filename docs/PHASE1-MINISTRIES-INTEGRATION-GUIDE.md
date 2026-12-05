@@ -17,6 +17,10 @@ No separate model call is needed for these curated facts. The existing assistant
 
 ## Supported question groups
 
+- Constitutional composition of Cabinet and appointment rules (Articles 115–116).
+- Government accountability, oath of office, Prime Minister powers, implementation of laws and collective responsibility (Articles 117–122).
+- Selected dated changes to ministry portfolios and leadership.
+
 - Number and structure of ministry portfolios.
 - Full ministry list and current ministers.
 - Prime Minister.
