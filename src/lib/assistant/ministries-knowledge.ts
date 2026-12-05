@@ -37,7 +37,7 @@ function hasAbbreviation(v:string):boolean{
  return ref.ministries.some(m=>new RegExp("\\b"+m.abbr.toLowerCase()+"\\b").test(v));
 }
 function hasMinistryCue(v:string):boolean{
- return /\b(minisitiri|minisiteri|abaminisitiri|minister|ministers|ministry|ministries|ministere|ministre|ministres|cabinet|prime minister|premier ministre|umunyamabanga wa leta|ministers of state|secretary of state)\b/.test(v);
+ return /\b(minisitiri|minisiteri|abaminisitiri|minister|ministers|ministry|ministries|ministere|ministre|ministres|cabinet|prime minister|premier ministre|umunyamabanga wa leta|abanyamabanga ba leta|ministers of state|secretary of state)\b/.test(v);
 }
 export function isMinistriesKnowledgeQuery(query:string):boolean{
  const v=fold(query);
