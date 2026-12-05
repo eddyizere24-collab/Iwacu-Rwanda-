@@ -14,6 +14,8 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Qui sont les ministres d’État du Rwanda ?","state_ministers"],
     ["Itegeko Nshinga risobanura rite ishyirwaho rya Guverinoma?","government_framework"],
     ["How are ministers appointed in Rwanda?","government_framework"],
+    ["Minisitiri wa MINICAAF ni nde?","minister_in_opm"],
+    ["Qui est la ministre auprès du Premier ministre ?","minister_in_opm"],
     ["Comment sont nommés les ministres ?","government_framework"],
     ["Minisiteri zahindutse gute mu 2026?","chronology"],
     ["Who are Rwanda's ministers?","list"],
@@ -89,8 +91,10 @@ test("constitutional answers use the 2023 amended Constitution and cite the offi
   const en=getMinistriesKnowledgeReply("government_framework","How are ministers appointed in Rwanda?");
   const fr=getMinistriesKnowledgeReply("government_framework","Comment sont nommés les ministres ?");
   assert.match(rw.answer,/Ingingo ya 116/);
+  assert.match(rw.answer,/Ingingo ya 120/);
   assert.match(rw.answer,/Ingingo ya 122/);
   assert.match(en.answer,/Article 116/);
+  assert.match(en.answer,/Article 120/);
   assert.match(en.answer,/collective responsibility/);
   assert.match(fr.answer,/Article 116/);
   for(const item of [rw,en,fr]) assert.ok(item.sources.some((source)=>source.url?.includes("The_Constitution_of_the_Republic_of_Rwanda.pdf")));
