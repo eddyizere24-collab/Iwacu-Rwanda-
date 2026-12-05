@@ -17,6 +17,9 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Abanyamabanga ba Leta ni bangahe?","state_count"],
     ["How many Ministers of State are there?","state_count"],
     ["Combien de ministres d’État y a-t-il ?","state_count"],
+    ["Itandukaniro hagati y'Umunyamabanga wa Leta n'Umunyamabanga Uhoraho ni irihe?","government_roles"],
+    ["What is a Permanent Secretary in a ministry?","government_roles"],
+    ["Quelle est la différence entre un ministre d’État et un secrétaire permanent ?","government_roles"],
     ["Itegeko Nshinga risobanura rite ishyirwaho rya Guverinoma?","government_framework"],
     ["How are ministers appointed in Rwanda?","government_framework"],
     ["Minisitiri wa MINICAAF ni nde?","minister_in_opm"],
@@ -126,6 +129,19 @@ test("dated ministry chronology identifies the June 2026 change and the MIFOTRA 
   assert.match(reply.answer,/Julienne Uwacu/);
   assert.ok(reply.sources.some((source)=>source.url?.includes("newtimes.co.rw")));
   assert.ok(reply.sources.some((source)=>source.url?.includes("mifotra.gov.rw")));
+});
+
+test("Iwacu AI distinguishes Ministers of State from Permanent Secretaries in all three languages", () => {
+  const rw=getMinistriesKnowledgeReply("government_roles","Itandukaniro hagati y'Umunyamabanga wa Leta n'Umunyamabanga Uhoraho ni irihe?");
+  const en=getMinistriesKnowledgeReply("government_roles","What is a Permanent Secretary in a ministry?");
+  const fr=getMinistriesKnowledgeReply("government_roles","Quelle est la différence entre un ministre d’État et un secrétaire permanent ?");
+  assert.match(rw.answer,/Umunyamabanga wa Leta/);
+  assert.match(rw.answer,/Umunyamabanga Uhoraho/);
+  assert.match(en.answer,/Permanent Secretary/);
+  assert.match(en.answer,/Minister of State/);
+  assert.match(fr.answer,/secrétaire permanent/);
+  assert.match(fr.answer,/secrétaire d’État/);
+  for(const item of [rw,en,fr]) assert.ok(item.sources.some((source)=>source.label.includes("Articles 112 and 115–122")));
 });
 
 test("RDB and RGB are distinguished from ministries and their rank claim is caveated", () => {
