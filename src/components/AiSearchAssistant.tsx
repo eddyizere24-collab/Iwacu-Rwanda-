@@ -375,6 +375,20 @@ export function AiSearchAssistant({
     await requestReply(textToSearch, location);
   }
 
+  // The home-page showcase asks Iwacu AI a ready question and the answer appears by itself.
+  const handleSearchRef = useRef(handleSearch);
+  handleSearchRef.current = handleSearch;
+  useEffect(() => {
+    function onAsk(event: Event) {
+      const question = (event as CustomEvent<{ question?: string }>).detail?.question;
+      if (!question) return;
+      dialogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      void handleSearchRef.current(question);
+    }
+    window.addEventListener("iwacu:ask-ai", onAsk);
+    return () => window.removeEventListener("iwacu:ask-ai", onAsk);
+  }, []);
+
   function getRecognitionConstructor(): (new () => SpeechRecognitionLike) | null {
     const browser = window as typeof window & {
       SpeechRecognition?: new () => SpeechRecognitionLike;

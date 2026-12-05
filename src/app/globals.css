@@ -971,8 +971,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 13.5rem;
-  padding: 1.25rem 1.1rem 2rem;
+  position: relative;
+  padding: 0.9rem 1rem 0.85rem;
   visibility: hidden;
 }
 .iwacu-gs-slide[data-state="previous"] {
@@ -1020,13 +1020,13 @@ body {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 4.25rem;
+  height: 4.25rem;
 }
 .iwacu-gs-diamond,
 .iwacu-gs-ring {
   position: absolute;
-  inset: 0.9rem;
+  inset: 0.7rem;
   border: 1.5px solid currentColor;
   transform: rotate(45deg);
 }
@@ -1040,14 +1040,14 @@ body {
 }
 .iwacu-gs-icon {
   position: relative;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 .iwacu-gs-dots {
   position: absolute;
-  left: 1.1rem;
-  bottom: 0.7rem;
+  right: 1rem;
+  bottom: 0.9rem;
   z-index: 3;
   display: flex;
   gap: 0.5rem;
@@ -1116,9 +1116,45 @@ body {
   transform: rotate(45deg);
 }
 @media (min-width: 640px) {
-  .iwacu-gs-slide { min-height: 14rem; padding: 1.5rem 1.75rem 2.25rem; }
-  .iwacu-gs-emblem { width: 7rem; height: 7rem; }
-  .iwacu-gs-diamond, .iwacu-gs-ring { inset: 1.25rem; }
-  .iwacu-gs-icon { width: 2.4rem; height: 2.4rem; }
-  .iwacu-gs-dots { left: 1.75rem; }
+  .iwacu-gs-slide { padding: 1.25rem 1.75rem 1.1rem; }
+  .iwacu-gs-emblem { width: 5.5rem; height: 5.5rem; }
+  .iwacu-gs-diamond, .iwacu-gs-ring { inset: 0.9rem; }
+  .iwacu-gs-icon { width: 2rem; height: 2rem; }
+  .iwacu-gs-dots { right: 1.75rem; bottom: 1.15rem; }
+}
+
+/* Tap target covering the active slide, and the call-to-action line (plain text with an arrow, not a box). */
+.iwacu-gs-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.iwacu-gs-hit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.iwacu-gs-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.iwacu-gs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+.iwacu-gs-link:hover,
+.iwacu-gs-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

@@ -2220,3 +2220,23 @@ Object.assign(fr, {
   "Serivisi zose, hamwe": "Tous les services, ensemble",
   "Leta mu kiganza cyawe.": "L'État au creux de la main.",
 });
+
+Object.assign(en, {
+  "Kanda ubaze Iwacu AI": "Tap to ask Iwacu AI",
+  "urubuga rwa nyarwo": "official website",
+  "Menya aho wishyurira mituweli n'uko bikorwa, Iwacu AI iragusobanurira ako kanya. Kwishyurira muri IWACU biraza vuba.": "Learn where and how to pay your Mutuelle de Santé; Iwacu AI explains it right away. Paying inside IWACU is coming soon.",
+  "Menya Irembo icyo ari cyo n'uko uyikoresha, Iwacu AI iragusobanurira ako kanya. Kuyikoresha muri IWACU biraza vuba.": "Learn what Irembo is and how to use it; Iwacu AI explains it right away. Using it inside IWACU is coming soon.",
+  "Menya uko inzego zikurikirana n'uko zingana, kuva ku Ntara kugeza ku Mudugudu.": "Learn how the levels follow each other and how many there are, from province to village.",
+  "Mituweli": "Mutuelle de Santé",
+  "Irembo": "Irembo",
+});
+
+Object.assign(fr, {
+  "Kanda ubaze Iwacu AI": "Touchez pour demander à Iwacu AI",
+  "urubuga rwa nyarwo": "site officiel",
+  "Menya aho wishyurira mituweli n'uko bikorwa, Iwacu AI iragusobanurira ako kanya. Kwishyurira muri IWACU biraza vuba.": "Apprenez où et comment payer la Mutuelle de Santé ; Iwacu AI l'explique tout de suite. Le paiement dans IWACU arrive bientôt.",
+  "Menya Irembo icyo ari cyo n'uko uyikoresha, Iwacu AI iragusobanurira ako kanya. Kuyikoresha muri IWACU biraza vuba.": "Découvrez ce qu'est Irembo et comment l'utiliser ; Iwacu AI l'explique tout de suite. L'utiliser dans IWACU arrive bientôt.",
+  "Menya uko inzego zikurikirana n'uko zingana, kuva ku Ntara kugeza ku Mudugudu.": "Découvrez comment les niveaux s'enchaînent et combien il y en a, de la province au village.",
+  "Mituweli": "Mutuelle de Santé",
+  "Irembo": "Irembo",
+});

@@ -108,5 +108,8 @@ test("home page: government showcase replaces the notification card", () => {
   assert.ok(!notifications.includes("Ubutumwa bw'aho uri n'imbibi z'imidugudu\"</h2>") && !/<section/.test(notifications), "notification card must not render");
   assert.match(showcase, /Biraza vuba/);
   assert.match(showcase, /prefers-reduced-motion/);
-  assert.doesNotMatch(showcase, /<button/, "showcase has no control buttons (owner order)");
+  assert.doesNotMatch(showcase, /ChevronLeft|ChevronRight|Pause|Play/, "showcase has no pause or arrow controls (owner order)");
+  assert.match(showcase, /iwacu:ask-ai/);
+  assert.match(showcase, /ROTATE_MS = 10000/);
+  assert.match(showcase, /GOV_INSTITUTIONS/);
 });

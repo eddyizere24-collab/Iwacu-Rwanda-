@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FileCheck2, HeartPulse, Landmark, LayoutGrid, Network, Scale, type LucideIcon } from "lucide-react";
+import { ArrowRight, FileCheck2, HeartPulse, Landmark, LayoutGrid, Network, Scale, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/components/LocaleProvider";
+import { GOV_INSTITUTIONS } from "@/lib/gov-institutions";
 
 /**
  * Government-services showcase for the middle of the home page.
  * - Six slides that alternate green and yellow; each new slide opens from the centre as an
  *   Imigongo diamond. They move by themselves; touching or hovering holds the current slide.
- * - A continuous strip of national institution names runs along the bottom. Plain text, no boxes.
- *   If the owner supplies an official logo file, put it in /public/brand/gov/ and add `logo`
- *   to that entry: the logo is then shown instead of the name. Logos are never fetched from the web.
+ * - Tapping a slide asks Iwacu AI a ready question (event "iwacu:ask-ai"); the answer appears by itself.
+ * - A continuous strip of national institution names runs along the bottom. Each name is a link to
+ *   that institution's real website (list and logo slots: src/lib/gov-institutions.ts).
  * - Services that are not built yet say "Biraza vuba" and use the future tense. Never claim more.
  */
 type Slide = {
@@ -20,6 +21,8 @@ type Slide = {
   label: string;
   title: string;
   body: string;
+  /** Ready question sent to Iwacu AI when the slide is tapped. */
+  ask: string;
 };
 
 const SLIDES: Slide[] = [
@@ -30,22 +33,25 @@ const SLIDES: Slide[] = [
     label: "MINALOC",
     title: "Abayobozi bawe, hafi yawe.",
     body: "Menya aho uri, ubone abayobozi kuva ku Mudugudu kugeza ku Karere. Ubu birakora.",
+    ask: "Ninde uyobora aho ndi?",
   },
   {
     id: "mituweli",
     tone: "yellow",
     Icon: HeartPulse,
-    label: "Mituweli · Biraza vuba",
+    label: "Mituweli",
     title: "Mituweli mu ntoki zawe.",
-    body: "Kwishyura mituweli no kureba uko uhagaze bizaba byoroshye nko kohereza ubutumwa. Telefone yawe gusa.",
+    body: "Menya aho wishyurira mituweli n'uko bikorwa, Iwacu AI iragusobanurira ako kanya. Kwishyurira muri IWACU biraza vuba.",
+    ask: "Nishyura nte mituweli?",
   },
   {
     id: "irembo",
     tone: "green",
     Icon: FileCheck2,
-    label: "Irembo · Biraza vuba",
+    label: "Irembo",
     title: "Serivisi za leta, intambwe ku yindi.",
-    body: "Tuzagufasha kwikorera serivisi za Irembo utavunitse, uyobowe mu Kinyarwanda.",
+    body: "Menya Irembo icyo ari cyo n'uko uyikoresha, Iwacu AI iragusobanurira ako kanya. Kuyikoresha muri IWACU biraza vuba.",
+    ask: "Irembo ni iki kandi nyikoresha nte?",
   },
   {
     id: "amategeko",
@@ -54,6 +60,7 @@ const SLIDES: Slide[] = [
     label: "Amategeko · Biraza vuba",
     title: "Amategeko asobanutse.",
     body: "Iwacu AI izagusobanurira amategeko n'uburenganzira bwawe mu Kinyarwanda cyoroshye.",
+    ask: "Wamfasha gusobanukirwa amategeko?",
   },
   {
     id: "inzego",
@@ -61,7 +68,8 @@ const SLIDES: Slide[] = [
     Icon: Network,
     label: "Inzego z'ubuyobozi",
     title: "Kuva ku Mudugudu ukagera ku Gihugu.",
-    body: "Menya uko inzego zikurikirana, n'icyo buri rwego rukora.",
+    body: "Menya uko inzego zikurikirana n'uko zingana, kuva ku Ntara kugeza ku Mudugudu.",
+    ask: "U Rwanda rufite imidugudu ingahe?",
   },
   {
     id: "zose",
@@ -70,27 +78,11 @@ const SLIDES: Slide[] = [
     label: "Serivisi zose, hamwe",
     title: "Leta mu kiganza cyawe.",
     body: "Serivisi z'abaturage zizongerwamo uko tugenda twubaka, ngo buri wese azibone ahantu hamwe.",
+    ask: "Wamfasha iki?",
   },
 ];
 
-type Institution = { name: string; logo?: string };
-
-const INSTITUTIONS: Institution[] = [
-  { name: "MINALOC" },
-  { name: "RGB" },
-  { name: "MINICT" },
-  { name: "RISA" },
-  { name: "MINISANTE" },
-  { name: "Mutuelle de Santé" },
-  { name: "Irembo" },
-  { name: "MINEDUC" },
-  { name: "RSSB" },
-  { name: "NIDA" },
-  { name: "RDB" },
-  { name: "RRA" },
-];
-
-const ROTATE_MS = 5200;
+const ROTATE_MS = 10000;
 const REVEAL_MS = 1000;
 
 export function GovServicesShowcase() {
@@ -133,7 +125,11 @@ export function GovServicesShowcase() {
     return () => window.clearTimeout(timer);
   }, [previous, index]);
 
-  const strip = [...INSTITUTIONS, ...INSTITUTIONS];
+  const strip = [...GOV_INSTITUTIONS, ...GOV_INSTITUTIONS];
+
+  function askAi(question: string) {
+    window.dispatchEvent(new CustomEvent("iwacu:ask-ai", { detail: { question } }));
+  }
 
   return (
     <section
@@ -161,13 +157,25 @@ export function GovServicesShowcase() {
               <div className="iwacu-gs-copy">
                 <p className="iwacu-gs-label">{t(slide.label)}</p>
                 <h2 className="font-display mt-1.5 text-2xl font-semibold leading-[1.12] tracking-[-0.02em]">{t(slide.title)}</h2>
-                <p className="mt-2 text-sm leading-normal">{t(slide.body)}</p>
+                <p className="mt-1.5 text-sm leading-normal">{t(slide.body)}</p>
+                <p className="iwacu-gs-cta">
+                  {t("Kanda ubaze Iwacu AI")}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </p>
               </div>
               <div className="iwacu-gs-emblem" aria-hidden>
                 <span className="iwacu-gs-ring" />
                 <span className="iwacu-gs-diamond" />
                 <Icon className="iwacu-gs-icon" strokeWidth={1.6} />
               </div>
+              {state === "active" && (
+                <button
+                  type="button"
+                  className="iwacu-bare iwacu-gs-hit"
+                  aria-label={`${t(slide.title)} ${t("Kanda ubaze Iwacu AI")}`}
+                  onClick={() => askAi(slide.ask)}
+                />
+              )}
             </div>
           );
         })}
@@ -180,17 +188,30 @@ export function GovServicesShowcase() {
       <div className="iwacu-gs-foot" aria-label={t("Inzego z'igihugu")}>
         <div className="iwacu-gs-window">
         <div className="iwacu-gs-track">
-          {strip.map((item, i) => (
-            <span key={`${item.name}-${i}`} className="iwacu-gs-item" aria-hidden={i >= INSTITUTIONS.length}>
-              {item.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.logo} alt={item.name} height={22} className="h-[22px] w-auto" />
-              ) : (
-                item.name
-              )}
-              <i className="iwacu-gs-sep" aria-hidden />
-            </span>
-          ))}
+          {strip.map((item, i) => {
+            const copy = i >= GOV_INSTITUTIONS.length;
+            return (
+              <span key={`${item.name}-${i}`} className="iwacu-gs-item">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={copy ? -1 : 0}
+                  aria-hidden={copy}
+                  aria-label={copy ? undefined : `${item.name}: ${t("urubuga rwa nyarwo")}`}
+                  className="iwacu-bare iwacu-gs-link"
+                >
+                  {item.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.logo} alt="" height={22} className="h-[22px] w-auto" />
+                  ) : (
+                    item.name
+                  )}
+                </a>
+                <i className="iwacu-gs-sep" aria-hidden />
+              </span>
+            );
+          })}
         </div>
         </div>
       </div>
