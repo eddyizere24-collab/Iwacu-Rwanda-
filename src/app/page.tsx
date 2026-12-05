@@ -303,8 +303,6 @@ export default function HomePage() {
 
       <LocationChangeNotifications data={data} status={status} isLastKnown={isLastKnown} />
 
-      {status !== "success" && <GovServicesShowcase />}
-
       {/* 2. SEARCHING STATE (D1 section E) */}
       {(status === "requesting_gps" || status === "locating") && (
         <section
@@ -542,8 +540,13 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Government-services showcase: always below the locate, search and result sections (owner order), above Iwacu AI. */}
+      <div className="mt-10">
+        <GovServicesShowcase />
+      </div>
+
       {/* 5. AI SEARCH & QUESTIONS ASSISTANT */}
-      <div className="mt-12">
+      <div className="mt-6">
         <AiSearchAssistant location={assistantLocation} locationStatus={status} locationIsLastKnown={isLastKnown} onRequestLocation={handleLocateClick} />
       </div>
 

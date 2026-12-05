@@ -965,6 +965,17 @@ body {
 .iwacu-gs-stage {
   position: relative;
   display: grid;
+  cursor: pointer;
+  /* Tap changes the slide, a held finger reads it: no text selection, no long-press menu, no grey tap flash. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.iwacu-gs-stage:focus-visible {
+  outline: 2px solid #FAD201;
+  outline-offset: -4px;
 }
 .iwacu-gs-slide {
   grid-area: 1 / 1;
@@ -1026,7 +1037,10 @@ body {
 .iwacu-gs-diamond,
 .iwacu-gs-ring {
   position: absolute;
-  inset: 0.7rem;
+  top: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  left: 0.7rem;
   border: 1.5px solid currentColor;
   transform: rotate(45deg);
 }
@@ -1088,10 +1102,9 @@ body {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: iwacu-gs-run 42s linear infinite;
+  animation: iwacu-gs-run var(--gs-run, 106s) linear infinite;
 }
-.iwacu-gs:hover .iwacu-gs-track,
-.iwacu-gs:active .iwacu-gs-track {
+.iwacu-gs[data-held="true"] .iwacu-gs-track {
   animation-play-state: paused;
 }
 @keyframes iwacu-gs-run {
@@ -1118,33 +1131,31 @@ body {
 @media (min-width: 640px) {
   .iwacu-gs-slide { padding: 1.25rem 1.75rem 1.1rem; }
   .iwacu-gs-emblem { width: 5.5rem; height: 5.5rem; }
-  .iwacu-gs-diamond, .iwacu-gs-ring { inset: 0.9rem; }
+  .iwacu-gs-diamond, .iwacu-gs-ring { top: 0.9rem; right: 0.9rem; bottom: 0.9rem; left: 0.9rem; }
   .iwacu-gs-icon { width: 2rem; height: 2rem; }
   .iwacu-gs-dots { right: 1.75rem; bottom: 1.15rem; }
 }
 
-/* Tap target covering the active slide, and the call-to-action line (plain text with an arrow, not a box). */
-.iwacu-gs-hit {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.iwacu-gs-hit:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
-}
+/* The call-to-action line is a real button but drawn as plain text with an arrow (no box). */
 .iwacu-gs-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.5rem;
+  min-height: 40px;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 0.8125rem;
   font-weight: 800;
+  cursor: pointer;
+}
+button.iwacu-gs-cta:hover,
+button.iwacu-gs-cta:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .iwacu-gs-link {
   display: inline-flex;
@@ -1157,4 +1168,28 @@ body {
 .iwacu-gs-link:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* Reduced-motion phones (many low-end Androids report it in battery saver): the global rule above freezes every
+   animation, which stopped the showcase. The showcase stays alive, gently: slides fade instead of opening as a
+   diamond, the strip runs slowly, and touch or hover still holds it. */
+@media (prefers-reduced-motion: reduce) {
+  .iwacu-gs .iwacu-gs-track {
+    animation-duration: var(--gs-run-slow, 180s) !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: linear !important;
+  }
+  .iwacu-gs .iwacu-gs-slide[data-state="active"] {
+    animation-name: iwacu-gs-fade !important;
+    animation-duration: 0.9s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .iwacu-gs .iwacu-gs-ring {
+    animation-duration: 6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+@keyframes iwacu-gs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

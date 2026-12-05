@@ -107,9 +107,20 @@ test("home page: government showcase replaces the notification card", () => {
   assert.ok(page.includes("<GovServicesShowcase />"));
   assert.ok(!notifications.includes("Ubutumwa bw'aho uri n'imbibi z'imidugudu\"</h2>") && !/<section/.test(notifications), "notification card must not render");
   assert.match(showcase, /Biraza vuba/);
-  assert.match(showcase, /prefers-reduced-motion/);
+  assert.doesNotMatch(showcase, /setStill|still\b/, "showcase must keep moving on reduce-motion phones");
   assert.doesNotMatch(showcase, /ChevronLeft|ChevronRight|Pause|Play/, "showcase has no pause or arrow controls (owner order)");
   assert.match(showcase, /iwacu:ask-ai/);
+  assert.match(showcase, /TAP_MS/, "a quick tap changes the slide (owner order)");
+  assert.match(showcase, /setHeld\(true\)/, "a held finger or hover holds the slide (owner order)");
+  assert.match(showcase, /"PointerEvent" in window/, "legacy touch and mouse fallback for old browsers");
   assert.match(showcase, /ROTATE_MS = 10000/);
   assert.match(showcase, /GOV_INSTITUTIONS/);
+});
+
+test("showcase keeps moving under reduced motion and sits below the locate and result sections", () => {
+  const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
+  assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.iwacu-gs \.iwacu-gs-track \{\s*animation-duration: var\(--gs-run-slow, 180s\) !important/);
+  const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+  assert.ok(page.indexOf("<GovServicesShowcase />") > page.indexOf("{/* 2. SEARCHING STATE"), "showcase must come after the searching section");
+  assert.ok(page.indexOf("<GovServicesShowcase />") > page.indexOf("status === \"success\" && data && ("), "showcase must come after the results");
 });

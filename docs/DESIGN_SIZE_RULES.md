@@ -87,3 +87,12 @@ Tailwind mapping: `text-xs` 12 · `text-sm` 14 · `text-base` 16 · `text-lg` 18
 - Tapping a slide sends its ready question to Iwacu AI (window event `iwacu:ask-ai`), which scrolls into view and answers by itself.
 - The running strip lists institutions from `src/lib/gov-institutions.ts`; each name opens that institution's real website in a new tab. To add one: append `{ name, url }` (open the URL first to confirm it is the real site). `logo` is a slot for an official logo file the owner supplies in `/public/brand/gov/`; never fetch or redraw logos.
 - Truth rule: a service that is not built yet is labelled "Biraza vuba" / written in the future tense. The answers behind the slides live in `src/lib/assistant/services-knowledge.ts` (reviewed, source-bound; no premium amounts; says IWACU cannot take payments yet).
+
+### Showcase interaction (owner order, 2026-12-05)
+- The showcase sits below the locate, search and result sections (above Iwacu AI), so it never jumps to the top when auto-locating starts.
+- A quick tap anywhere on a slide changes it at once. A finger held down (or the mouse over it) holds the slide and pauses the strip so it can be read; the 10 s clock restarts after release.
+- "Kanda ubaze Iwacu AI" is the only button on a slide; it asks Iwacu AI the slide's ready question.
+- Motion keeps running on phones that report reduce-motion (slow strip, fade instead of diamond).
+- Works without PointerEvent (touch/mouse fallback); no `inset` shorthand in showcase CSS.
+- Every institution in `src/lib/gov-institutions.ts` must have its real site opened and confirmed before it is added.
+
