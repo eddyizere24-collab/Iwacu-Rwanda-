@@ -11,6 +11,8 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["Minisiteri y'Ubutegetsi bw'Igihugu ishinzwe iki?","ministry:minaloc"],
     ["Who is the Prime Minister of Rwanda?","prime_minister"],
     ["Umunyamabanga wa Leta ushinzwe Uburezi ni nde?","state:mineduc"],
+    ["Qui sont les ministres d’État du Rwanda ?","state_ministers"],
+    ["Who are Rwanda's ministers?","list"],
   ];
   for (const [query,expected] of cases) {
     assert.equal(isMinistriesKnowledgeQuery(query),true,query);
