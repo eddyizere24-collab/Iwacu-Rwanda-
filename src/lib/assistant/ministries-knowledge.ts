@@ -19,7 +19,7 @@ export interface MinistriesKnowledgeReply {topic:"rwanda_ministries";answer:stri
 const cabinetSource:AssistantSource={label:"Government of Rwanda — Cabinet",data_date:"2026-12-05",url:"https://www.gov.rw/cabinet",trust_tier:"official_government"};
 const pdfSource:AssistantSource={label:"The Ministries of the Government of Rwanda — Comprehensive Reference Guide (roster table, p. 5; snapshot 4 December 2026)",data_date:"2026-12-04",trust_tier:"other"};
 const mifotraSource:AssistantSource={label:"MIFOTRA — Ministry welcomes new Minister in official handover",data_date:null,url:"https://www.mifotra.gov.rw/news-detail/ministry-of-public-service-and-labour-welcomes-new-minister-in-official-handover",trust_tier:"official_government"};
-const constitutionSource:AssistantSource={label:"Constitution of the Republic of Rwanda, amended 2023 — Official Gazette n° Special of 04/08/2023",data_date:"2023-08-04",url:"https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",trust_tier:"official_government"};
+const constitutionSource:AssistantSource={label:"Constitution of the Republic of Rwanda, amended 2023 — Official Gazette n° Special of 04/08/2023, Articles 115–122, pp. 104–109",data_date:"2023-08-04",url:"https://www.parliament.gov.rw/fileadmin/user_upload/Parliament/STATUTORY_DOCUMENTS/The_Constitution_of_the_Republic_of_Rwanda.pdf",trust_tier:"official_government"};
 const reshuffleSource:AssistantSource={label:"The New Times — Kagame appoints new ministers, ambassadors, 11 June 2026",data_date:"2026-06-11",url:"https://www.newtimes.co.rw/article/36421/news/politics/kagame-appoints-new-ministers-ambassadors",trust_tier:"reputable_publisher"};
 const uwacuAppointmentSource:AssistantSource={label:"The New Times — Julienne Uwacu returns to Cabinet as Irembo gets new boss, 27 October 2026",data_date:"2026-10-27",url:"https://www.newtimes.co.rw/article/40013/news/rwanda/julienne-uwacu-returns-to-cabinet-as-irembo-gets-new-boss/amp",trust_tier:"reputable_publisher"};
 
@@ -102,7 +102,7 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  if(s==="government_framework"){
   const intro=l==="en"?"The Constitution of the Republic of Rwanda, in the version amended in 2023, explains the Government in Articles 115–122.":l==="fr"?"La Constitution de la République du Rwanda, dans sa version modifiée en 2023, présente le Gouvernement aux articles 115 à 122.":"Itegeko Nshinga rya Repubulika y’u Rwanda ryavuguruwe mu 2023 risobanura Guverinoma mu ngingo ya 115 kugeza ku ya 122.";
   const articleLabel=l==="rw"?"Ingingo ya ":"Article ";
-  const rows=ref.constitutional_framework.articles.map(a=>articleLabel+a.article+" — "+a.subject+": "+a[l]);
+  const rows=ref.constitutional_framework.articles.map(a=>articleLabel+a.article+" — "+(l==="rw"?a.subject_rw:l==="fr"?a.subject_fr:a.subject)+" (Official Gazette pp. "+a.gazette_print_pages+"): "+a[l]);
   return{...base,answer:intro+"\n\n"+rows.join("\n")};
  }
  if(s==="chronology"){
