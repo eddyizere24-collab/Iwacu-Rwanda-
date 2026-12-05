@@ -784,5 +784,63 @@
       ],
       "status": "official_ministry_handover_and_current_cabinet"
     }
+  ],
+  "government_roles": [
+    {
+      "id": "prime_minister",
+      "name": {
+        "rw": "Minisitiri w’Intebe",
+        "en": "Prime Minister",
+        "fr": "Premier ministre"
+      },
+      "description": {
+        "rw": "Minisitiri w’Intebe ayobora imikorere ya Guverinoma akurikije umurongo wa Perezida, akurikirana ishyirwa mu bikorwa ry’amategeko, ategura gahunda ya Guverinoma akabishyikiriza Inteko mu minsi 30, agena inshingano z’abandi bagize Guverinoma, ahamagaza akanayobora Inama y’Abaminisitiri uretse iyo Perezida ayirimo, kandi agena imiterere n’inshingano z’inzego za Leta ziri mu nshingano ze.",
+        "en": "The Prime Minister leads Government in accordance with the President’s main guidelines, follows up implementation of laws, prepares the Government programme and presents it to Parliament within 30 days, determines the duties of other Cabinet members, convenes and chairs Cabinet meetings unless the President is present, and issues orders defining the mission, responsibilities and organisational structure of public services under the Prime Minister’s authority.",
+        "fr": "Le Premier ministre dirige l’action du Gouvernement conformément aux grandes orientations du Président, suit l’exécution des lois, prépare le programme du Gouvernement et le présente au Parlement dans les 30 jours, détermine les attributions des autres membres du Gouvernement, convoque et préside le Conseil des ministres sauf en présence du Président, et prend des arrêtés définissant la mission, les attributions et la structure des services publics relevant de son autorité."
+      },
+      "legal_basis": "Constitution Articles 116 and 119; Official Gazette pp. 105–107"
+    },
+    {
+      "id": "minister",
+      "name": {
+        "rw": "Minisitiri",
+        "en": "Minister",
+        "fr": "Ministre"
+      },
+      "description": {
+        "rw": "Minisitiri ni umwe mu bagize Guverinoma kandi ayobora minisiteri cyangwa urwego rwahawe inshingano runaka. Perezida wa Repubulika amushyiraho amaze kugisha inama Minisitiri w’Intebe. Minisitiri w’Intebe ni we ugena inshingano za buri wese mu bagize Guverinoma, kandi Abaminisitiri bashyira mu bikorwa amategeko binyuze mu mateka igihe biri mu nshingano zabo.",
+        "en": "A Minister is a member of Cabinet who leads a ministry or assigned government portfolio. The President appoints Ministers after consulting the Prime Minister. The Prime Minister determines the duties of Cabinet members, and Ministers implement laws through orders within their respective responsibilities.",
+        "fr": "Un ministre est membre du Gouvernement et dirige un ministère ou un portefeuille gouvernemental déterminé. Le Président le nomme après consultation du Premier ministre. Le Premier ministre détermine les attributions des membres du Gouvernement, et les ministres exécutent les lois par voie d’arrêtés dans le cadre de leurs compétences."
+      },
+      "legal_basis": "Constitution Articles 115, 116, 119(d) and 121; Official Gazette pp. 104–109"
+    },
+    {
+      "id": "minister_of_state",
+      "name": {
+        "rw": "Umunyamabanga wa Leta",
+        "en": "Minister of State",
+        "fr": "Secrétaire d’État"
+      },
+      "description": {
+        "rw": "Umunyamabanga wa Leta na we ni umwe mu bagize Guverinoma. Perezida wa Repubulika amushyiraho amaze kugisha inama Minisitiri w’Intebe, kandi inshingano ze zigenwa na Minisitiri w’Intebe. Ashobora guhabwa inshingano zihariye mu rwego rwa minisiteri cyangwa urundi rwego rwa Guverinoma. Ntavangwe n’Umunyamabanga Uhoraho.",
+        "en": "A Minister of State is also a member of Cabinet. The President appoints the office-holder after consulting the Prime Minister, and the Prime Minister determines the duties. A Minister of State may be assigned a specific portfolio within a ministry or another area of Government. This is not the same role as a Permanent Secretary.",
+        "fr": "Un secrétaire d’État est également membre du Gouvernement. Le Président le nomme après consultation du Premier ministre, qui détermine ses attributions. Il peut se voir confier un portefeuille particulier au sein d’un ministère ou un autre domaine de l’action gouvernementale. Cette fonction n’est pas celle d’un secrétaire permanent."
+      },
+      "legal_basis": "Constitution Articles 115, 116, 119(d) and 121; Official Gazette pp. 104–109"
+    },
+    {
+      "id": "permanent_secretary",
+      "name": {
+        "rw": "Umunyamabanga Uhoraho",
+        "en": "Permanent Secretary",
+        "fr": "Secrétaire permanent"
+      },
+      "description": {
+        "rw": "Umunyamabanga Uhoraho ni umuyobozi mukuru wa Leta ukorera muri minisiteri. Itegeko Nshinga rimuvuga mu rutonde rw’abayobozi bakuru bashyirwaho kandi bakavanwa ku mirimo hakurikijwe amateka ya Perezida (Ingingo ya 112(4)(g)). Ntabwo ari Umunyamabanga wa Leta: Umunyamabanga wa Leta ari mu bagize Guverinoma, naho Umunyamabanga Uhoraho ni umuyobozi mukuru wa Leta muri minisiteri.",
+        "en": "A Permanent Secretary is a senior public official serving in a ministry. The Constitution lists Permanent Secretaries among senior officials whose appointment and termination are governed by Presidential Orders (Article 112(4)(g)). This is not the same as a Minister of State: a Minister of State is a Cabinet member, while a Permanent Secretary is a senior public official in a ministry.",
+        "fr": "Un secrétaire permanent est un haut fonctionnaire travaillant au sein d’un ministère. La Constitution le cite parmi les hauts cadres dont la nomination et la cessation de fonctions sont régies par des arrêtés présidentiels (article 112(4)(g)). Il ne s’agit pas d’un secrétaire d’État : le secrétaire d’État est membre du Gouvernement, tandis que le secrétaire permanent est un haut fonctionnaire du ministère."
+      },
+      "legal_basis": "Constitution Article 112(4)(g) and Article 115; Official Gazette pp. 102–104"
+    }
   ]
 }
