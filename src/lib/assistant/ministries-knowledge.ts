@@ -51,8 +51,8 @@ export function resolveMinistriesSubtopic(query:string,previousTopic?:string|nul
  if(/\b(parliament|inteko ishinga amategeko|senate|senat|chamber of deputies|abadepite)\b/.test(v))return null;
  if(/\b(constitution|itegeko nshinga|appointment of cabinet|how are ministers appointed|how is cabinet formed|collective responsibility|inshingano za guverinoma|abagize guverinoma|inshingano za minisitiri w intebe|ububasha bwa minisitiri w intebe|comment les ministres sont nommes|comment sont nommes les ministres|nomination des ministres|nomination du gouvernement|responsabilite collective)\b/.test(v))return "government_framework";
  if(/\b(chronology|timeline|amateka ya minisiteri|uko minisiteri zahindutse|minisiteri zahindutse|impinduka za minisiteri|ryari minisiteri|when was.*ministry|ministries changed|changes to ministries|changes in ministries|cabinet reshuffle|reorganisation|reorganization|remaniement)\b/.test(v))return "chronology";
- if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
  if(/\b(minister in the office of the prime minister|ministre aupres du premier ministre|minisitiri mu biro bya minisitiri w intebe|opm|minicaaf)\b/.test(v))return "minister_in_opm";
+ if(/\b(prime minister|minisitiri w intebe|premier ministre)\b/.test(v))return "prime_minister";
  if(/\b(rdb|rgb|rwanda development board|rwanda governance board)\b/.test(v))return "other_institutions";
  if(/\b(how many|count|number of|angahe|zingahe|zinganahe|tungahe|combien|nombre de)\b/.test(v)&&/\b(ministry|ministries|minisiteri|minister|minisitiri|ministere|ministres|cabinet)\b/.test(v))return "count";
  const state=/\b(ministers of state|state minister|secretary of state|ministre d etat|ministres d etat|ministre detat|ministres detat|umunyamabanga wa leta|abanyamabanga ba leta|minisitiri wa leta)\b/.test(v);
