@@ -53,7 +53,10 @@
         "finance",
         "imari",
         "igenamigambi",
-        "ministry of finance"
+        "ministry of finance",
+        "finances",
+        "planification economique",
+        "budget"
       ],
       "mandate": {
         "rw": "Guteza imbere ubukungu burambye, amahirwe y’iterambere n’imibereho myiza; kubungabunga ubukungu buhamye no kunoza igenamigambi n’ingengo y’imari.",
@@ -79,7 +82,10 @@
         "ububanyi n'amahanga",
         "ubutwererane",
         "diplomacy",
-        "ministry of foreign affairs"
+        "ministry of foreign affairs",
+        "affaires etrangeres",
+        "cooperation internationale",
+        "diplomatie"
       ],
       "mandate": {
         "rw": "Yubaka kandi ikabungabunga umubano n’ibindi bihugu hagamijwe amahoro, umutekano n’ituze; iteza imbere ubufatanye, ishoramari, ubukerarugendo, ikoranabuhanga n’ubucuruzi.",
@@ -152,7 +158,10 @@
         "uburinganire",
         "iterambere ry'umuryango",
         "women",
-        "children"
+        "children",
+        "genre",
+        "famille",
+        "promotion de la famille"
       ],
       "mandate": {
         "rw": "Ihuza ishyirwa mu bikorwa rya politiki zijyanye n’uburinganire, umuryango, guteza imbere abagore no kurengera abana.",
@@ -176,7 +185,9 @@
         "internal security",
         "umutekano mu gihugu",
         "umutekano w'imbere",
-        "ministry of interior"
+        "ministry of interior",
+        "interieur",
+        "securite interieure"
       ],
       "mandate": {
         "rw": "Ishinzwe umutekano w’imbere mu gihugu, amahoro n’ituze rusange.",
@@ -201,7 +212,9 @@
         "local government",
         "ubutegetsi bw'igihugu",
         "ubuyobozi bw'inzego z'ibanze",
-        "local administration"
+        "local administration",
+        "administration locale",
+        "collectivites territoriales"
       ],
       "mandate": {
         "rw": "Ihuza gahunda z’imiyoborere myiza n’ubuyobozi bw’inzego z’ifasi bifite ireme, hagamijwe iterambere ry’ubukungu, imibereho myiza na politiki.",
@@ -229,7 +242,9 @@
         "transport",
         "energy",
         "water and sanitation",
-        "housing"
+        "housing",
+        "infrastructures",
+        "assainissement"
       ],
       "mandate": {
         "rw": "Iteza imbere ibikorwa remezo birambye mu bwikorezi, ingufu, amazi n’isukura, amacumbi n’imiturire.",
@@ -256,7 +271,9 @@
         "ikoranabuhanga",
         "inovasiyo",
         "innovation",
-        "technology"
+        "technology",
+        "tic",
+        "technologies de l information"
       ],
       "mandate": {
         "rw": "Iteza imbere kandi igahuza politiki z’ikoranabuhanga n’itumanaho mu gushyigikira iterambere ry’ubukungu no kugabanya ubukene.",
@@ -306,7 +323,9 @@
         "civic engagement",
         "ubumwe bw'abanyarwanda",
         "inshingano mboneragihugu",
-        "unity"
+        "unity",
+        "unite nationale",
+        "engagement civique"
       ],
       "mandate": {
         "rw": "Ibungabunga amateka y’igihugu, ishimangira ubumwe bw’Abanyarwanda kandi iteza imbere uburere mboneragihugu n’umuco wo gukunda igihugu.",
@@ -360,7 +379,9 @@
         "hospital",
         "hospitals",
         "health services",
-        "ministry of health"
+        "ministry of health",
+        "sante",
+        "soins de sante"
       ],
       "mandate": {
         "rw": "Itanga kandi igahora inoze serivisi z’ubuzima zirimo gukumira indwara, kuvura no gufasha abarwayi gusubirana ubuzima.",
@@ -387,7 +408,10 @@
         "umurimo",
         "akazi",
         "employment",
-        "jobs"
+        "jobs",
+        "fonction publique",
+        "travail",
+        "emploi"
       ],
       "mandate": {
         "rw": "Ishyigikira kubahiriza amahame agenga umurimo, guhanga imirimo no kunoza imicungire y’abakozi ba Leta n’imikorere y’inzego za Leta n’iz’abikorera.",
@@ -412,7 +436,8 @@
         "ubucuruzi",
         "inganda",
         "commerce",
-        "business"
+        "business",
+        "industrie"
       ],
       "mandate": {
         "rw": "Iteza imbere ubukungu binyuze mu bufatanye n’abikorera n’imiryango ya sosiyete sivile, koroshya ubucuruzi, kwishyira hamwe kw’akarere no guteza imbere ba rwiyemezamirimo.",
@@ -436,7 +461,8 @@
         "ibidukikije",
         "climate",
         "climate change",
-        "conservation"
+        "conservation",
+        "environnement"
       ],
       "mandate": {
         "rw": "Ishinzwe kubungabunga, kurengera no guteza imbere ibidukikije, ubukungu bubungabunga ibidukikije no guhangana n’ihindagurika ry’ibihe.",
@@ -461,7 +487,10 @@
         "ibiza",
         "ubutabazi",
         "refugees",
-        "impunzi"
+        "impunzi",
+        "gestion des urgences",
+        "urgences",
+        "catastrophes"
       ],
       "mandate": {
         "rw": "Itegura uburyo bwo gukumira, kugabanya, gutabara, gukira no gukurikirana ingaruka z’ibiza; inita kuri politiki n’imicungire y’impunzi.",
@@ -513,7 +542,8 @@
         "urubyiruko",
         "ubuhanzi",
         "young people",
-        "ministry of youth"
+        "ministry of youth",
+        "jeunesse"
       ],
       "mandate": {
         "rw": "Ishyiraho uburyo bufasha urubyiruko kwiteza imbere mu bukungu no mu mibereho, kwihangira imirimo no kugira uruhare mu iterambere ry’igihugu.",
