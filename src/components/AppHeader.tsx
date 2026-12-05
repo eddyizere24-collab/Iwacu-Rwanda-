@@ -68,9 +68,9 @@ export function AppHeader() {
               event.preventDefault();
               window.location.assign("/");
             }}
-            className="iwacu-brand-link flex shrink-0 items-center select-none"
+            className="iwacu-brand-link flex min-w-0 max-w-[156px] shrink items-center select-none sm:max-w-[180px]"
           >
-            <IwacuRwandaLogo className="block h-[32px] w-auto max-w-[142px] sm:h-[38px] sm:max-w-[170px]" />
+            <IwacuRwandaLogo className="block h-[35px] w-auto max-w-full object-contain sm:h-[40px]" />
           </Link>
 
           {/* Navigation & Controls */}
