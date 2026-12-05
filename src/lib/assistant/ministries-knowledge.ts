@@ -115,7 +115,7 @@ export function getMinistriesKnowledgeReply(s:MinistriesSubtopic,q:string):Minis
  if(s==="state_ministers")return{...base,answer:listStates(l)};
  if(s==="other_institutions"){
   const title=l==="en"?"Other institutions shown on the Cabinet page, not ministries:":l==="fr"?"Autres institutions figurant sur la page, et non des ministères :":"Izindi nzego zigaragara kuri Cabinet ariko zitari minisiteri:";
-  return{...base,answer:title+"\n\n"+ref.other_cabinet_institutions.map(x=>x.name+" — "+x.role+": "+x.leader+". "+x.mandate[l]+"\\n"+x.ministerial_rank_note[l]).join("\n")};
+  return{...base,answer:title+"\n\n"+ref.other_cabinet_institutions.map(x=>x.name+" — "+x.role+": "+x.leader+". "+x.mandate[l]+"\n"+x.ministerial_rank_note[l]).join("\n")};
  }
  if(s.startsWith("state:")){
   const m=ref.ministries.find(x=>x.id===s.slice(6));
