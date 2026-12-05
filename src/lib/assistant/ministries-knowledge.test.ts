@@ -8,6 +8,8 @@ test("ministry and Cabinet questions are routed to the Phase 1 knowledge module 
     ["U Rwanda rufite minisiteri zingahe?","count"],
     ["Who is the Minister of Public Service and Labour?","ministry:mifotra"],
     ["Qui est le ministre de la Santé ?","ministry:moh"],
+    ["Qui est le ministre de l’Intérieur ?","ministry:mininter"],
+    ["Quel est le rôle du ministère de l’Environnement ?","ministry:moe"],
     ["Minisiteri y'Ubutegetsi bw'Igihugu ishinzwe iki?","ministry:minaloc"],
     ["Who is the Prime Minister of Rwanda?","prime_minister"],
     ["Umunyamabanga wa Leta ushinzwe Uburezi ni nde?","state:mineduc"],
