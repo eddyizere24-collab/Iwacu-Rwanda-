@@ -17,6 +17,8 @@ No separate model call is needed for these curated facts. The existing assistant
 
 ## Supported question groups
 
+- Constitutional distinctions between Ministers, Ministers of State and Permanent Secretaries (Articles 112 and 115–121).
+- Dedicated answer for the count of Ministers of State (12), separate from ministry counts.
 - Constitutional composition of Cabinet and appointment rules (Articles 115–116).
 - Government accountability, oath of office, Prime Minister powers, implementation of laws and collective responsibility (Articles 117–122).
 - Selected dated changes to ministry portfolios and leadership.
