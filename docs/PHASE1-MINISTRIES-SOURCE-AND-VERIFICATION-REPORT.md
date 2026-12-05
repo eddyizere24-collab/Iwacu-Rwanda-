@@ -42,6 +42,8 @@ The structured reference includes:
 - A verification note for the MIFOTRA change and a warning that the separate gov.rw Ministries directory may contain stale office holders.
 - Parliament, Senate, Chamber of Deputies and MPs explicitly reserved for Phase 2.
 
+The role guide distinguishes the Prime Minister, Ministers, Ministers of State and Permanent Secretaries. It explains that a Permanent Secretary is a senior public official in a ministry listed under Constitution Article 112(4)(g), while Ministers and Ministers of State are members of Cabinet under Article 115. It also records the separate responsibility of the Minister in the Office of the Prime Minister and warns that unverified Permanent Secretary names are not asserted as current facts.
+
 ## Source hierarchy
 
 1. **Government of Rwanda — Cabinet**  
