@@ -100,6 +100,11 @@ export interface Dictionary {
     conflictEndAndAdd: string;
     phoneInvalid: string;
     emptyList: string;
+    importTitle: string;
+    importHelp: string;
+    importRun: string;
+    importSummary: string;
+    importFailedLine: string;
   };
   myArea: {
     title: string;
@@ -250,6 +255,11 @@ export const rw: Dictionary = {
     conflictActiveHolder: "{name} ari mu mwanya w'uyu muyobozi ubu. Urifuza kurangiza manda ye hanyuma ushyireho uyu mushya?",
     conflictEndAndAdd: "Rangiza manda umushyireho uyu",
     phoneInvalid: "Nimuro ya telefoni ntago ari yo. Ikoreshwa: 07X XXX XXXX",
+    importTitle: "Injiza urutonde",
+    importHelp: "Andika umuyobozi umwe kuri buri murongo:\nAho ; Amazina ; Telefone ; Imeri\nUrugero: Gasabo > Kinyinya > Gasharu ; Uwimana Jean ; 0788123456",
+    importRun: "Injiza",
+    importSummary: "{created} bongeweho, {skipped} basanzwemo, {failed} binaniranye",
+    importFailedLine: "Umurongo {line}: {reason}",
     emptyList: "Nta muyobozi uraboneka. Kanda + wongere.",
   },
   myArea: {

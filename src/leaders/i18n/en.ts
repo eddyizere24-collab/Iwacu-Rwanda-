@@ -100,6 +100,11 @@ export const en: Dictionary = {
     conflictActiveHolder: "{name} currently holds this position. End their term and set this person instead?",
     conflictEndAndAdd: "End term and add this person",
     phoneInvalid: "That phone number doesn't look right. Use: 07X XXX XXXX",
+    importTitle: "Import a list",
+    importHelp: "Write one leader per line:\nPlace ; Name ; Phone ; Email\nExample: Gasabo > Kinyinya > Gasharu ; Uwimana Jean ; 0788123456",
+    importRun: "Import",
+    importSummary: "{created} added, {skipped} already had a leader, {failed} failed",
+    importFailedLine: "Line {line}: {reason}",
     emptyList: "No leader found yet. Tap + to add one.",
   },
   myArea: {

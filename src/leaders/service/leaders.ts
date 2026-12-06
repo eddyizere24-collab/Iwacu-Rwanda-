@@ -45,7 +45,7 @@ export async function getLeader(ctx: ServiceContext, id: string): Promise<Servic
 /** Loose validation on purpose (section 6: "validate loosely and format on display"). */
 export function isPlausibleRwandanPhone(phone: string): boolean {
   const digits = phone.replace(/[\s-]/g, "");
-  return /^0?7[0-9]{8}$/.test(digits);
+  return /^(\+?250)?0?7[0-9]{8}$/.test(digits);
 }
 
 export interface CreateLeaderInput {

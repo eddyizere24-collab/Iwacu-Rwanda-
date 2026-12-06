@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search, Phone, Plus } from "lucide-react";
+import { Search, Phone, Plus, ListPlus } from "lucide-react";
 import { useLang } from "./LangContext";
 import { api } from "./apiClient";
 import { SkeletonRows, ErrorState, EmptyState } from "./components/States";
 import { LeaderSheet } from "./LeaderSheet";
+import { BulkImportSheet } from "./BulkImportSheet";
 import { LeaderProfileSheet } from "./LeaderProfileSheet";
 import { getPosition } from "../positions";
 import type { Leader, LeaderLevel } from "../repo/types";
@@ -36,7 +37,7 @@ export function LeadersScreen({
   const [placeNames, setPlaceNames] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<Leader | null>(null);
-  const [sheet, setSheet] = useState<"add" | "edit" | null>(null);
+  const [sheet, setSheet] = useState<"add" | "edit" | "import" | null>(null);
 
   async function load() {
     setFailed(false);
@@ -133,12 +134,25 @@ export function LeadersScreen({
 
       <button
         type="button"
+        onClick={() => setSheet("import")}
+        aria-label={dict.leaders.importTitle}
+        className="fixed bottom-[9.5rem] right-4 z-30 flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#20603D] bg-white text-[#20603D] shadow-sm"
+      >
+        <ListPlus size={20} aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
         onClick={() => setSheet("add")}
         aria-label={dict.leaders.addLeader}
         className="fixed bottom-20 right-4 z-30 flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#20603D] text-white shadow-sm"
       >
         <Plus size={24} aria-hidden="true" />
       </button>
+
+      {sheet === "import" && (
+        <BulkImportSheet onClose={() => setSheet(null)} onDone={load} />
+      )}
 
       {selected && (
         <LeaderProfileSheet

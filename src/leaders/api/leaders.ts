@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 import { listLeaders, createLeader, replaceLeader, updateLeader, endLeaderTerm } from "../service/leaders";
+import { bulkImportLeaders, parseBulkText } from "../service/bulkImport";
 import { jsonOk, jsonErrFromServiceError, jsonErr, parseJsonBody, getSession, UNAUTHENTICATED_ERROR } from "./http";
 import type { ApiDeps } from "./deps";
 import type { ServiceContext } from "../service/context";
@@ -93,6 +94,19 @@ export async function postLeaderEnd(req: Request, deps: ApiDeps, id: string): Pr
   if (!id) return jsonErr({ code: "validation_failed", messageRw: "Ushaka ID.", messageEn: "Missing id." });
 
   const result = await endLeaderTerm(buildCtx(session, deps), id);
+  if (!result.ok) return jsonErrFromServiceError(result.error);
+  return jsonOk(result.data);
+}
+
+const importSchema = z.object({ text: z.string().max(200_000) });
+
+/** "Injiza urutonde": POST /leaders/import { text } — one leader per line, see service/bulkImport.ts. */
+export async function postLeadersImport(req: Request, deps: ApiDeps): Promise<Response> {
+  const session = getSession(req, deps.sessionSecret);
+  if (!session) return jsonErrFromServiceError(UNAUTHENTICATED_ERROR);
+  const body = await parseJsonBody(req, importSchema);
+  if (!body.ok) return jsonErrFromServiceError(body.error);
+  const result = await bulkImportLeaders(buildCtx(session, deps), parseBulkText(body.data.text));
   if (!result.ok) return jsonErrFromServiceError(result.error);
   return jsonOk(result.data);
 }
